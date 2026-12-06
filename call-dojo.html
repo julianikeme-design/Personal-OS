@@ -377,6 +377,7 @@ ol.callouts li{margin:6px 0}
       <label class="f">Provider type<select id="sp-org"></select></label>
       <label class="f">Call type<select id="sp-ct"><option value="cold">Cold call</option><option value="inbound">Inbound lead (they just opted in)</option><option value="meeting">Sales meeting (pitch the pilot)</option></select></label>
       <label class="f">Who answers<select id="sp-role"><option value="owner">The owner</option><option value="gatekeeper">Receptionist, then owner</option></select></label>
+      <label class="f">Receptionist style<select id="sp-gkstyle"><option value="friendly">Friendly</option><option value="formal">Formal and clipped</option><option value="protective">Protective, lots of questions</option></select></label>
       <label class="f">Mood<select id="sp-mood">
         <option value="busy">Busy, wants you off the phone</option>
         <option value="sceptical">Sceptical, burned by agencies</option>
@@ -399,6 +400,15 @@ ol.callouts li{margin:6px 0}
         <button class="btn primary" id="sp-send">Send</button>
       </div>
       <div id="sp-debrief"></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:16px;display:grid;gap:10px">
+    <div class="eyebrow">Clarity check: can a busy owner understand what you do?</div>
+    <p class="small muted" style="margin:0">Explain your service out loud in 30 seconds, as you would in a meeting. Claude marks how clear it is, flags jargon and gives you a simpler version in your own voice.</p>
+    <div class="composer" style="margin-top:0"><button class="mic" id="clar-mic" title="Speak your explanation" aria-label="Speak your explanation">🎙</button><textarea id="clar-text" placeholder="Speak or type: what do you do, and why would they need it?"></textarea></div>
+    <div class="row"><button class="btn primary" id="clar-go">Check clarity</button></div>
+    <div id="clar-out"></div>
+    <div hidden>
     </div>
   </div>
 </section>
@@ -487,6 +497,13 @@ ol.callouts li{margin:6px 0}
       <p class="small">Say your opener out loud three times, then start the clock. Dial before it hits zero.</p>
       <div class="row"><span class="timer" id="dial-timer">1:00</span><button class="btn live" id="dial-go">Start the 60-second clock</button></div>
     </div>
+  </div>
+  <div class="panel" style="margin-top:16px">
+    <div class="eyebrow">Tone trainer: upward vs downward</div>
+    <p class="small" style="margin:6px 0">An <b>upward</b> tone rises at the end, like a question: "Is Sarah about↗?" It sounds unsure, like you're asking permission. A <b>downward</b> tone drops at the end, like a full stop: "Is Sarah about↘." It sounds certain, like you're expected. Even a question can end downward.</p>
+    <p class="small muted" style="margin:0 0 8px">Press each pair, then say the downward one out loud three times. The computer voice only shows the idea roughly. Your own phone's voice-memo app is the best judge: record, listen back, check the last word drops.</p>
+    <div id="tone-pairs" style="display:grid;gap:6px"></div>
+    <ul class="small" style="margin-top:10px"><li><b>Full-stop test:</b> if the sentence still makes sense with a full stop, end it like one.</li><li><b>Hand down:</b> move your hand downward as you say the last word. Your voice follows.</li><li><b>Last word lower:</b> say the final word a little lower and slower than the rest.</li></ul>
   </div>
   <div class="panel" style="margin-top:16px">
     <div class="eyebrow">If you stutter or freeze</div>
@@ -854,6 +871,7 @@ const BASE=[
 ["md7","disc","(Discovery) What success looks like","If we spoke again in a month and this had worked, what would have happened?",[],"Gives you their definition of a win to present against.","Meeting","meeting"],
 ["md8","disc","(Discovery) Who decides","Apart from you, who else would be involved in deciding on something like this?",[],"Find the other decision-maker before the close, not after.","Meeting","meeting"],
 ["md9","disc","(Discovery) Ad budget","Have you run ads before? Roughly what would you be comfortable spending on ads for one intake?",[],"The pilot needs a spending cap they approve.","Pilot form","meeting"],
+["mp0","present","(Present) Plain English first","In plain terms: people are interested in [course], but some go quiet before they enrol. I bring more of the right people in and follow every one up fast, so more of them end up booked in with you.",[],"Say the simple version before any detail. If a 12-year-old wouldn't get it, it's too complicated. Detail comes only when they ask.","Charlie Morgan"],
 ["mp1","present","(Present) The pilot in one breath","Here's what I'd suggest: a 14-day pilot on [course]. We agree exactly who a suitable learner is. You pay Meta directly, with a spending cap you approve. I run the ads, follow up every enquiry fast, and book the right people in with your team. We measure it against your current numbers, with reviews on day 7 and day 14.",[],"One course, their cap, their numbers. Clear and low-risk.","Pilot form","meeting"],
 ["mp2","present","(Present) Tie it to what they said","You mentioned [their problem]. That's exactly what [part of the pilot] is for.",[],"People buy their own words played back, not features.","Meeting","meeting"],
 ["mp3","present","(Present) What you need from them","From your side I'd need access to the ad account, about an hour for setup, and someone to take the booked calls.",[],"Being clear about their part prevents surprises later.","Pilot form","meeting"],
@@ -896,7 +914,7 @@ x1:"South London. UK-wide. Happy to meet.",x2:"Only training providers. You get 
 b1:"Fair question.",b2:"Makes sense. What's behind that?",b3:"Let me think about that properly.",b4:"Interesting. Tell me more.",b5:"Totally fair. I'd ask the same.",b6:"What do you mean by [their word]?",b7:"Two questions first, then the right number.",b8:"What's going through your mind?",b9:"Let me back up a step.",b10:"You're right about that.",
 i1:"You just asked about [offer]. Two minutes?",i2:"You filled in our form earlier. Bad time?",i3:"Totally fine. What made you click?",i4:"What made you look into this now?",i5:"Next few weeks, or later?",i6:"Worth a proper look. [day], 15 mins?",i7:"Main thing you want to know? + pencil [day]",i8:"Two quick questions first.",i9:"Not the right fit. Won't waste your time.",i10:"Calling while it's fresh. Texting too.",
 ma1:"Questions, then the pilot, then we decide. Good?",ma2:"If it's not a fit, tell me.",ma3:"How's the week been?",md1:"Which course, when, how many places left?",md2:"Enquiries a month → how many enrol?",md3:"After an enquiry: who, how fast, then what?",md4:"Ideal learner? Time-waster?",md5:"Tried before? What happened?",md6:"Empty places cost you what?",md7:"A month from now, what's happened?",md8:"Who else decides?",md9:"Run ads before? Comfortable spend?",
-mp1:"14 days, one course, your cap, your numbers.",mp2:"You said [X]. That's what [Y] fixes.",mp3:"Ad account, an hour, someone on calls.",mp4:"How does that sound so far?",mp5:"[pilot price] + your ad spend. Then silence.",
+mp0:"Interested → go quiet → I fill the gap.",mp1:"14 days, one course, your cap, your numbers.",mp2:"You said [X]. That's what [Y] fixes.",mp3:"Ad account, an hour, someone on calls.",mp4:"How does that sound so far?",mp5:"[pilot price] + your ad spend. Then silence.",
 mo1:"Price, timing, or whether it'll work?",mo2:"How many enrolments to pay for itself?",mo3:"What will they ask? Book them in.",mo4:"14 days, your cap, day-7 review.",mo5:"One of my first. Priced for it.",mo6:"What went wrong last time?",mo7:"When does recruitment start?",mo8:"No. I commit to the work and honest numbers.",
 mc1:"Pilot makes sense. Shall we go ahead?",mc2:"Setup call, discovery form. [day]?",mc3:"Agreement and invoice today.",mc4:"What would you need to see? Book [day].",mn1:"Recap: course, 14 days, £[cap], setup [day].",mn2:"Who else runs courses?"};
 /* Phrases that trigger each response in Listen mode */
@@ -1106,8 +1124,8 @@ function startDict(owner,btn){
 }
 let partialBuf="";
 CL.use("dictation").then(d=>{if(!d)return;
-  d.onPartial(({text})=>{partialBuf=text;if(dictOwner==="live"){const t=(heardBuf+" "+text).trim();showHeard(t);matchHeard(t)}if(dictOwner==="spar")$("#sp-input").value=(sparDraft+" "+text).trim();if(dictOwner==="drill"){const s=$("#dr-said");if(s)s.innerHTML=`<div class="said">${esc((drillSaid+" "+text).trim())}</div>`}});
-  d.onFinal(({text})=>{partialBuf="";if(dictOwner==="live"){heardBuf=(heardBuf+" "+text).trim().split(/\s+/).slice(-60).join(" ");showHeard(heardBuf);matchHeard(heardBuf)}if(dictOwner==="spar"){sparDraft=(sparDraft+" "+text).trim();$("#sp-input").value=sparDraft}if(dictOwner==="drill"){drillSaid=(drillSaid+" "+text).trim();const s=$("#dr-said");if(s)s.innerHTML=`<div class="said">${esc(drillSaid)}</div>`}});
+  d.onPartial(({text})=>{partialBuf=text;if(dictOwner==="live"){const t=(heardBuf+" "+text).trim();showHeard(t);matchHeard(t)}if(dictOwner==="spar")$("#sp-input").value=(sparDraft+" "+text).trim();if(dictOwner==="clar")$("#clar-text").value=(clarDraft+" "+text).trim();if(dictOwner==="drill"){const s=$("#dr-said");if(s)s.innerHTML=`<div class="said">${esc((drillSaid+" "+text).trim())}</div>`}});
+  d.onFinal(({text})=>{partialBuf="";if(dictOwner==="clar"){clarDraft=(clarDraft+" "+text).trim();$("#clar-text").value=clarDraft}if(dictOwner==="live"){heardBuf=(heardBuf+" "+text).trim().split(/\s+/).slice(-60).join(" ");showHeard(heardBuf);matchHeard(heardBuf)}if(dictOwner==="spar"){sparDraft=(sparDraft+" "+text).trim();$("#sp-input").value=sparDraft}if(dictOwner==="drill"){drillSaid=(drillSaid+" "+text).trim();const s=$("#dr-said");if(s)s.innerHTML=`<div class="said">${esc(drillSaid)}</div>`}});
   d.onState(({state})=>{const on=state==="listening"||state==="starting";$("#sp-mic").classList.toggle("on",on&&dictOwner==="spar");const m=$("#dr-mic");if(m)m.classList.toggle("on",on&&dictOwner==="drill");
     if(dictOwner==="live"){$("#listen-go").textContent=on?"Stop listening":"Start listening";$("#listen-state").textContent=on?"Listening…":"Mic off"}
     if(state==="idle"&&dictOwner==="spar"&&sparAuto&&$("#sp-input").value.trim()){sparSend()}});
@@ -1122,7 +1140,8 @@ function personaPrompt(){
   const o=ORGS[$("#sp-org").value]||null;let mood=$("#sp-mood").value;
   if(mood==="random")mood=["busy","sceptical","friendly","hostile","interested"][Math.floor(Math.random()*5)];
   const pf=P();const diff=["","Go easy: give the caller openings, and agree to a meeting if he asks clearly.","Be realistic: raise one or two genuine objections, and only agree to a meeting if he handles them and asks for a specific time.","Be tough: interrupt, raise several objections, test whether he can explain clearly, and hang up if he rambles for more than about three sentences or sounds scripted and pushy."][+$("#sp-diff").value];
-  const gk=$("#sp-role").value==="gatekeeper"?"The call is first answered by a receptionist, who screens it. Only put ${pf.name} through to the decision-maker if he's polite, clear and gives a reason. Once through, play the owner.":"The owner answers directly.";
+  const gkStyle={friendly:"warm and chatty",formal:"formal, clipped and well-spoken, with little patience for callers",protective:"protective of the owner's time, asking several screening questions"}[$("#sp-gkstyle").value]||"warm";
+  const gk=$("#sp-role").value==="gatekeeper"?`The call is first answered by a receptionist (${gkStyle}), who screens it. Only put ${pf.name} through to the decision-maker if they're polite, clear and give a true reason. Once through, play the owner.`:"The owner answers directly.";
   const ct=$("#sp-ct").value;
   const scene=ct==="inbound"?`This is an INBOUND lead call: a few minutes ago you filled in a form on an ad from ${pf.biz} (about: ${pf.offer}). You're curious but distracted and half-forgot about it. Agree to a meeting only if they're quick, relevant and ask good questions.`:ct==="meeting"?`This is a booked SALES MEETING you agreed to with ${pf.name} from ${pf.biz}. You have real needs and real doubts: price, time, trust, and whether it will work for you. You can be won over if they set an agenda, ask good questions, connect the offer to what you said, handle objections honestly and ask for the decision. If they pitch too early or ramble, get cooler. If you agree to buy or to a firm paid next step, end with [DEAL AGREED].`:"This is a COLD CALL: you weren't expecting it.";
   return `You are role-playing a prospect so a salesperson can practise. Stay in character at all times.
@@ -1218,11 +1237,34 @@ ${txt.slice(0,60000)}`,{modelTier:"default"});
   }catch(e){out.innerHTML=`<p class="muted small">Couldn't extract lines (${esc(e.code||"error")}). Try a shorter transcript.</p>`}
   $("#mine-go").disabled=false});
 
+/* ============ CLARITY CHECK ============ */
+let clarDraft="";
+$("#clar-mic").addEventListener("click",e=>{clarDraft=$("#clar-text").value.trim();startDict("clar",e.currentTarget)});
+$("#clar-go").addEventListener("click",async()=>{const t=$("#clar-text").value.trim();if(!t){toast("Say or type your explanation first");return}if(!sample){toast("This needs Claude. Open the Dojo on claude.ai.");return}
+  const out=$("#clar-out"),b=$("#clar-go");b.disabled=true;out.innerHTML=`<p class="small muted">Checking…</p>`;
+  try{const r=await sample.json(`You are a sales coach. The caller's business: ${profileText()}
+Below is how they explain their service to a busy prospect (spoken, so ignore small slips). Judge it as that prospect would.
+Reply with only JSON: {"clarity":0-10,"understood":"what a busy owner would think this person does, in one sentence","jargon":["words or phrases a non-marketer wouldn't get"],"missing":"what's missing: the problem, what they do, or the result for the prospect","simpler":"a clearer version in their own voice, under 45 words, plain English","structure":"one tip"}
+
+THEIR EXPLANATION:
+${t.slice(0,4000)}`);
+    out.innerHTML=`<h3 style="font-size:20px;margin:6px 0">${esc(r.clarity)}/10 for clarity</h3>
+     <p class="small"><b>A busy owner would hear:</b> ${esc(r.understood||"")}</p>
+     ${(r.jargon||[]).length?`<p class="small"><b>Jargon to swap out:</b> ${r.jargon.map(esc).join(", ")}</p>`:""}
+     <p class="small"><b>Missing:</b> ${esc(r.missing||"")}</p>
+     <div class="fix"><b>Try:</b> “${esc(r.simpler||"")}”</div>
+     <p class="small muted">${esc(r.structure||"")}</p>`;
+  }catch(e){out.innerHTML=`<p class="small muted">Couldn't check it (${esc(e.code||"error")}).</p>`}
+  b.disabled=false});
+
 /* ============ WARM-UP ============ */
-const VOICE=[["Hum for 20 seconds with your lips closed. Feel the buzz in your chest, not your throat.","This moves your voice down out of your throat."],["Five lip trills (brrrr), sliding from high to low.","This loosens the jaw and the breath."],["Say your opener at half speed, with your hand on your chest.","If your hand doesn't vibrate, you're speaking from your throat. Drop the pitch."],["Stand up for every call.","Your diaphragm works better and you sound more certain."],["Smile before you dial.","People can hear it."]];
-const REFRAMES=[["The gatekeeper is the way, not in the way.","They decide in seconds from what you say, why you're calling and how you sound. Short, true and certain gets put through."],["My voice belongs on this call.","You don't need to sound like them. You need to sound clear and certain. The owner wants enquiries filled, whoever's calling."],["Calling is how I get articulate.","Charlie says cold calling made him fluent: talking under pressure every day teaches you what to say in every situation. Every dial is speaking practice."],["I'm finding, not selling.","Cold calling is marketing. Each call's only job is to find out whether they're a fit. Not winning them is not losing."],["Make more pots.","In the clay pot study, the class told to make as many pots as possible also made the best ones. The learning is in the doing, not the research."],["It's me against me.","Never compare your chapter 1 with someone else's chapter 20. Beat last week's numbers, that's all."],["I'm the doctor, not the beggar.","They have a problem with empty places. You're calling to diagnose it. Doctors ask questions; beggars plead."],["Every no is a rep.","A no isn't a verdict on you. It's the weight on the bar. Collect them."],["They're a person running a small business who's worried about filling a course.","Owners aren't above you. Many of them are as stretched and uncertain as you are."],["I'm qualifying them, not chasing them.","You only want providers who are a fit. You are choosing as much as they are."],["The goal of this call is a calm conversation, not a sale.","Booking a meeting follows from a good conversation, so aim for that."],["In 100 years we'll all be gone. Dial.","Your words. The fear is temporary and the regret would be permanent."]];
+const VOICE=[["Session uniform on: one clean top you keep only for calling, shoes on, face washed.","It doesn't need to be new or expensive. It's a switch that tells your brain it's work time."],["Hum for 20 seconds with your lips closed. Feel the buzz in your chest, not your throat.","This moves your voice down out of your throat."],["Five lip trills (brrrr), sliding from high to low.","This loosens the jaw and the breath."],["Say your opener at half speed, with your hand on your chest.","If your hand doesn't vibrate, you're speaking from your throat. Drop the pitch."],["Stand up for every call.","Your diaphragm works better and you sound more certain."],["Smile before you dial.","People can hear it."]];
+const REFRAMES=[["Objections mean they're listening.","Someone who objects is engaging with you. Someone who isn't interested just hangs up."],["The gatekeeper is the way, not in the way.","They decide in seconds from what you say, why you're calling and how you sound. Short, true and certain gets put through."],["My voice belongs on this call.","You don't need to sound like them. You need to sound clear and certain. The owner wants enquiries filled, whoever's calling."],["Calling is how I get articulate.","Charlie says cold calling made him fluent: talking under pressure every day teaches you what to say in every situation. Every dial is speaking practice."],["I'm finding, not selling.","Cold calling is marketing. Each call's only job is to find out whether they're a fit. Not winning them is not losing."],["Make more pots.","In the clay pot study, the class told to make as many pots as possible also made the best ones. The learning is in the doing, not the research."],["It's me against me.","Never compare your chapter 1 with someone else's chapter 20. Beat last week's numbers, that's all."],["I'm the doctor, not the beggar.","They have a problem with empty places. You're calling to diagnose it. Doctors ask questions; beggars plead."],["Every no is a rep.","A no isn't a verdict on you. It's the weight on the bar. Collect them."],["They're a person running a small business who's worried about filling a course.","Owners aren't above you. Many of them are as stretched and uncertain as you are."],["I'm qualifying them, not chasing them.","You only want providers who are a fit. You are choosing as much as they are."],["The goal of this call is a calm conversation, not a sale.","Booking a meeting follows from a good conversation, so aim for that."],["In 100 years we'll all be gone. Dial.","Your words. The fear is temporary and the regret would be permanent."]];
 const STUTTER=["Start the first word gently, with an easy breath out first ('…hi, is that Sarah?'). Hard starts trigger blocks.","Pause instead of pushing through. A pause sounds confident; filler and rushing sound nervous.","If you block on a word, swap it: 'enquiries' becomes 'people asking about the course'.","Slow down by 20%. Nerves speed you up, and slower always reads as more senior.","Use the reset line: 'Sorry, let me say that properly.' Then carry on. Nobody minds.","Record your calls if the law and their consent allow it, and listen to one per day. You'll hear you sound better than you feel."];
 $("#voice-checks").innerHTML=VOICE.map((v,i)=>`<label class="check"><input type="checkbox" id="vc${i}"><span><b>${esc(v[0])}</b><br><span class="small muted">${esc(v[1])}</span></span></label>`).join("");
+const TONE=["Hi, is Sarah about","Julian","Learner enquiries for your January course","Would Tuesday at ten work for you","The pilot is fourteen days, on one course"];
+$("#tone-pairs").innerHTML=TONE.map((t,i)=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0"><span>${esc(t)}</span><span class="row"><button class="btn sm ghost" data-tone="${i}" data-dir="up">Hear ↗ upward</button><button class="btn sm" data-tone="${i}" data-dir="down">Hear ↘ downward</button></span></div>`).join("");
+$("#tone-pairs").addEventListener("click",e=>{const b=e.target.closest("[data-tone]");if(!b)return;const t=TONE[+b.dataset.tone];speak(b.dataset.dir==="up"?t+"?":t+".","buttery")});
 $("#reframes").innerHTML=REFRAMES.map(r=>`<div class="reframe">${esc(r[0])}<small>${esc(r[1])}</small></div>`).join("");
 $("#stutter").innerHTML=STUTTER.map(s=>`<li>${esc(s)}</li>`).join("");
 let breathT=null;$("#breath-go").addEventListener("click",()=>{const b=$("#breath");if(breathT){clearInterval(breathT);breathT=null;b.textContent="Ready";b.classList.remove("in");$("#breath-go").textContent="Start breathing";return}
