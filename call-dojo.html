@@ -302,6 +302,7 @@ ol.callouts li{margin:6px 0}
     <div class="panel"><div class="eyebrow">Last 7 days of dialling</div><div class="week" id="week" style="margin-top:10px"></div><p class="small muted" style="margin:8px 0 0">Green: target hit. Amber: some dials. Grey: none.</p></div>
     <div class="panel"><div class="eyebrow">Your weakest skill right now</div><div id="focus" style="margin-top:8px"></div></div>
   </div>
+  <div class="panel" style="margin-top:16px"><div class="eyebrow">Follow-ups due</div><div id="due" style="margin-top:8px"></div></div>
 </section>
 
 <!-- LIVE -->
@@ -314,6 +315,7 @@ ol.callouts li{margin:6px 0}
     <label class="f">Course<input type="text" id="cx-course" placeholder="Level 3 Lash course"></label>
     <label class="f">Area<input type="text" id="cx-area" placeholder="Croydon"></label>
     <label class="f">Meeting slot<input type="text" id="cx-day" placeholder="Tuesday at 10"></label>
+    <label class="f">Trigger to mention<input type="text" id="cx-trig" placeholder="e.g. your January intake has spaces"></label>
     <label class="f">Provider type<select id="cx-org"></select></label>
     <label class="f">Call type<select id="cx-ct"><option value="cold">Cold call</option><option value="inbound">Inbound lead (speed to lead)</option><option value="meeting">Sales meeting</option></select></label>
   </div>
@@ -324,7 +326,7 @@ ol.callouts li{margin:6px 0}
       <div class="say" id="say"></div>
       <div class="eyebrow" style="margin-top:14px">Buffers: say one to buy two seconds</div>
       <div class="bufs" id="buffers"></div>
-      <div class="calm"><span>Slow the first word</span><span>Breathe from the belly</span><span>Smile as you speak</span><span>Ask, then stop talking</span></div>
+      <div class="calm"><span style="background:var(--warn-soft);color:var(--warn)">Smile first: they can hear it</span><span>Slow the first word</span><span>Breathe from the belly</span><span>Smile as you speak</span><span>Ask, then stop talking</span></div>
       <div class="orgnote" id="orgnote"></div>
     </div>
     <div id="tap-side">
@@ -342,6 +344,11 @@ ol.callouts li{margin:6px 0}
   </div>
   <div class="eyebrow" style="margin-top:22px">Log this dial</div>
   <div class="outcomes" id="outcomes"></div>
+  <form class="panel" id="later-form" hidden style="margin-top:12px;display:grid;gap:8px">
+    <div class="eyebrow">Add to your follow-up pipeline</div>
+    <div class="grid-ctx"><label class="f">Who / business<input type="text" id="lt-who"></label><label class="f">Why not now<input type="text" id="lt-why" placeholder="e.g. full until spring, recruiting for September"></label><label class="f">Call back in<input type="month" id="lt-month"></label></div>
+    <div class="row"><button class="btn primary sm" type="submit">Save follow-up</button><button class="btn ghost sm" type="button" id="lt-cancel">Skip</button></div>
+  </form>
   <div class="nerves" id="nerves" hidden><span>How nervous were you on that call?</span><button data-nv="1">1</button><button data-nv="2">2</button><button data-nv="3">3</button><button data-nv="4">4</button><button data-nv="5">5</button><span class="muted">1 = calm · 5 = terrified</span></div>
 </section>
 
@@ -349,7 +356,7 @@ ol.callouts li{margin:6px 0}
 <section class="view" id="v-drill" hidden>
   <div class="h2row"><h2>Drill</h2><span class="small muted" id="drill-count"></span></div>
   <p class="lede">Spaced repetition. You see what the prospect says, answer out loud, then check. Lines you miss come back tomorrow; lines you know come back in days, then weeks. Ten minutes a day puts the whole library into your memory.</p>
-  <div class="row" style="margin-bottom:14px"><div class="modes" id="drill-modes" role="group" aria-label="Training type"><button data-g="fc" aria-pressed="true">Flashcards</button><button data-g="match">Match</button><button data-g="quiz">Quiz</button><button data-g="cloze">Fill the gap</button></div></div>
+  <div class="row" style="margin-bottom:14px"><div class="modes" id="drill-modes" role="group" aria-label="Training type"><button data-g="fc" aria-pressed="true">Flashcards</button><button data-g="match">Match</button><button data-g="quiz">Quiz</button><button data-g="cloze">Fill the gap</button><button data-g="why">Why?</button></div></div>
   <div class="drill-top">
     <label class="f" style="min-width:180px">Deck<select id="drill-deck"></select></label>
     <label class="row small" style="margin-top:16px"><input type="checkbox" id="drill-rapid"> Rapid fire (5-second clock)</label>
@@ -488,13 +495,18 @@ ol.callouts li{margin:6px 0}
 
 <!-- REPS -->
 <section class="view" id="v-reps" hidden>
-  <div class="h2row"><h2>Reps</h2><label class="row small">Daily dial target <input type="number" id="target" min="5" max="300" style="width:80px"></label></div>
+  <div class="h2row"><h2>Reps</h2><div class="row small"><label class="row">Daily dials <input type="number" id="target" min="5" max="300" style="width:80px"></label><label class="row">Daily conversations <input type="number" id="ctarget" min="1" max="100" style="width:70px"></label></div></div>
   <p class="lede">Count reps the way you would at the gym. Dials are the reps and every "no" counts as a set. Meetings follow from the reps, so judge each day on the dials you made.</p>
   <div class="stats" id="stats"></div>
   <div class="two" style="margin-top:16px">
     <div class="panel"><div class="eyebrow">Last 14 days</div><div class="tblwrap"><table id="days"></table></div></div>
     <div class="panel"><div class="eyebrow">The ramp</div><ol class="ramp small" id="ramp"></ol></div>
   </div>
+  <div class="two" style="margin-top:16px">
+    <div class="panel"><div class="eyebrow">Where your calls convert</div><div class="tblwrap"><table id="funnel"></table></div><p class="small muted" style="margin:8px 0 0">There are no reliable public averages for UK training-provider cold calls, so your own first 100 dials become your benchmark. You against you.</p></div>
+    <div class="panel"><div class="eyebrow">This week vs last week</div><div class="tblwrap"><table id="wow"></table></div></div>
+  </div>
+  <div class="panel" style="margin-top:16px"><div class="eyebrow">Follow-up pipeline ("not now, but…")</div><p class="small muted" style="margin:4px 0 8px">Intakes repeat, so today's "not now" is next term's lead. Each one shows on Today in the month it's due.</p><div id="pipe"></div></div>
 </section>
 
 <!-- RANK -->
@@ -598,6 +610,7 @@ ol.callouts li{margin:6px 0}
   <ul>
     <li><b>Match</b>: 6 things prospects say and 6 cues, shuffled. Tap a pair to clear it. Beat your best time. A wrong pair adds 2 seconds.</li>
     <li><b>Quiz</b>: 10 questions. Pick the right response out of four.</li>
+    <li><b>Why?</b>: see a line and pick why it works. Knowing why you say something is what lets you say it in your own words.</li>
     <li><b>Fill the gap</b>: 10 cues with the key word missing. Type it. This is the hardest, because you have to produce the word rather than recognise it.</li>
   </ul>
 
@@ -733,6 +746,9 @@ const BASE=[
 ["op10","op","(You want a different angle) Local partner opener","You're based in [area], is that right? … I'm in South London, and I'm looking to work with a training provider in [area] that wants more suitable enquiries for [course]. Is that you, or are your intakes already full?",[],"Local and specific. Don't imply exclusivity you're not offering.","Jordan"],
 ["op11","op","(Angle) Observation opener","Hi [name], Julian from Princeps Digital. I was looking at your [course] page and noticed [something real]. Quick one: what happens to people who enquire but don't enrol straight away?",[],"Shows you did homework. Only use observations you've verified.","Jordan"],
 ["op12","op","(Angle) Demo opener","Hi [name], Julian from Princeps Digital. I saw you run [course]. I've built a demo that follows up with people who enquire about a course and helps them book a call with your team. Is that something you'd even want to see?",[],"Offer something they can see. Only use it once the demo exists.","Pavlo"],
+["op13","op","(No-question opener) Intake angle","Hi [name], it's Julian from Princeps Digital. I'm guessing your next intake's already full and you're not looking for more learners, is that right?",[],"A no here means they need learners. People enjoy correcting a wrong guess more than agreeing to a pitch. Say it lightly, with a smile.","Brandon Mulrenin"],
+["op14","op","(No-question opener) Enquiries angle","Hi [name], Julian from Princeps Digital. I'm assuming you've got enquiries completely sorted and nobody slips through the cracks, am I right?",[],"Invites them to admit the leak themselves. Use one of these per call, never two in a row.","Brandon Mulrenin"],
+["op15","op","Not interested (a reflex, in the first 10 seconds)","Fair enough. So every course is full right through to next year?",[],"An early 'not interested' is usually a reflex, like 'just looking' in a shop. The absolute invites them to correct you.","Brandon Mulrenin"],
 
 ["p1","pitch","What do you do exactly?","Short version: I install what I call an Enquiry-to-Enrolment Pipeline. New interest comes in, every enquiry gets followed up quickly, and the right people get booked in to speak with your team. Filling an intake becomes planned instead of a last-minute scramble.",["We help training providers fill courses with the right learners, predictably, without relying on referrals."],"Name the mechanism and leave the how for the meeting.","NSVP"],
 ["p2","pitch","How does it work?","Say someone fills in your form about [course]. Within minutes they get a reply, they're asked which intake and whether it fits around work, and they're offered a time to speak with you. Your team just takes the calls. Is that roughly how it works for you now?",[],"One picture they can see, then a question back.","Pavlo"],
@@ -864,7 +880,7 @@ const ORGS={
 };
 /* Short cues: what you glance at mid-call. Read the cue, say the line in your own words. */
 const CUES={gk1:"Julian, Princeps Digital. Is [name] about?",gk2:"Learner enquiries for [course]. Are they about?",gk3:"It is. Quick one. Are they about?",gk4:"When's best: mornings or after classes?",gk5:"Leave message + get direct line",gk6:"Who should I address it to?",gk7:"Fair. Who handles enrolments?",gk8:"Perfect! What happens after someone enquires?",gk9:"Who looks after filling courses?",
-op1:"Quick one: intakes full, or still looking?",op2:"Learner enquiries. Are your intakes full?",op3:"It's on your website. Bad time?",op4:"Bad time. Would [day] be better?",op5:"It is. 30 seconds, then you decide. Fair?",op6:"Just the next one, or after that too?",op7:"How are you handling enquiries now?",op8:"What's driving it: referrals or ads?",op9:"Not yet. Honest cold call. 30 seconds?",op10:"Based in [area]? Want a local provider.",op11:"Saw [detail]. What about non-enrolers?",op12:"Built a demo. Want to see it?",
+op13:"Guessing your intake's full, not looking. Right?",op14:"Enquiries all sorted, nothing slips. Right?",op15:"So every course is full till next year?",op1:"Quick one: intakes full, or still looking?",op2:"Learner enquiries. Are your intakes full?",op3:"It's on your website. Bad time?",op4:"Bad time. Would [day] be better?",op5:"It is. 30 seconds, then you decide. Fair?",op6:"Just the next one, or after that too?",op7:"How are you handling enquiries now?",op8:"What's driving it: referrals or ads?",op9:"Not yet. Honest cold call. 30 seconds?",op10:"Based in [area]? Want a local provider.",op11:"Saw [detail]. What about non-enrolers?",op12:"Built a demo. Want to see it?",
 p1:"Enquiry-to-Enrolment Pipeline: planned, not scramble",p2:"Form → fast reply → booked call. Like yours?",p3:"Ads aren't enough. Which part's harder?",p4:"Automation for speed, people for judgement",p5:"Early stage, pilot terms. Show you in 15",p6:"No honest guarantee. I commit to the process",p7:"Only training providers. You get me",p8:"Easier to show you. [day]?",
 d1:"What happens next, and how fast?",d2:"Which course, and when does it start?",d3:"What happens when referrals go quiet?",d4:"How fast? What about second attempts?",d5:"All funded, or paid courses too?",d6:"What went wrong?",d7:"Too few, wrong people, or didn't enrol?",d8:"Tell me more about that.",d9:"Places left? What's one worth?",d10:"So if I've got this right… fair?",
 o1:"Full, or someone handling it?",o2:"What matters most: how, examples, cost?",o3:"Is that when recruiting starts?",o4:"No spend today. 15 mins to check fit",o5:"Depends on scope. That's the 15 mins",o6:"Do they handle follow-up too?",o7:"Do enquiries slip when it's busy?",o8:"Who else? Book it when they can join",o9:"Adding courses, or happy at this size?",o10:"Small is exactly who I work with",o11:"Fair. I'll show you before you commit",o12:"If it fits, yes. First: is there a fit?",o13:"When will things settle?",o14:"Apologies. Off my list. Next dial.",o15:"[website]. What will you look for?",o16:"What happens when referrals dip?",
@@ -886,7 +902,7 @@ o1:["not interested","no thanks","no thank you"],o2:["send me an email","send an
 c5:["that works","sounds good","let's do it","go on then","book it in","yeah okay"],c6:["what will we cover","what's the call about","what would we talk about","what's the meeting"],c7:["tell me now","just tell me","over the phone"],c8:["maybe","think about it","not sure","let me think"],
 r6:["prince","princess","what digital","say that again"],r7:["are you a robot","are you real","is this ai","is this a recording"],
 x1:["where are you based","where are you from","whereabouts are you"],x2:["how long have you","how long you been"],x3:["why training"],x4:["website","seo","social media"],x5:["looking for marketing","been looking for","need marketing","perfect timing"],x6:["my colleague","speak to my colleague","call my"],x8:["your name again","what's your name","what was your name"]};
-const GLANCES={cold:["op1","op6","op7","op4","p1","p2","d1","o1","o2","o3","o5","o6","p5","c1","c8","r1"],inbound:["i1","i2","i3","i4","i5","i6","i7","i8","i9","i10"],meeting:["ma1","md1","md2","md3","md6","md7","md8","mp1","mp4","mp5","mo1","mo2","mo3","mo4","mo5","mc1","mc2","mn1"]};
+const GLANCES={cold:["op13","op15","op1","op6","op7","op4","p1","p2","d1","o1","o2","o3","o5","o6","p5","c1","c8","r1"],inbound:["i1","i2","i3","i4","i5","i6","i7","i8","i9","i10"],meeting:["ma1","md1","md2","md3","md6","md7","md8","mp1","mp4","mp5","mo1","mo2","mo3","mo4","mo5","mc1","mc2","mn1"]};
 
 /* ============ RANKS ============ */
 // gate(m) returns null when met, else a sentence describing what's still needed
@@ -941,7 +957,7 @@ const FIRST={cold:"op1",inbound:"i1",meeting:"ma1"};
 const START={cold:"op",inbound:"op",meeting:"agenda"};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function fill(t){const c=S.ctx||{};return t.replace(/\[(first name|name)\]/gi,c.name||"[name]").replace(/\[course\]/gi,c.course||"[course]").replace(/\[area\]/gi,c.area||"[area]").replace(/\[day\]/gi,c.day||"[day]")}
+function fill(t){const c=S.ctx||{};return t.replace(/\[(first name|name)\]/gi,c.name||"[name]").replace(/\[course\]/gi,c.course||"[course]").replace(/\[area\]/gi,c.area||"[area]").replace(/\[day\]/gi,c.day||"[day]").replace(/\[(something real|detail|trigger)\]/gi,c.trig||"[$1]")}
 function hl(t){return esc(fill(t)).replace(/\[([^\]]+)\]/g,'<span style="color:var(--accent);font-weight:600">[$1]</span>')}
 function toast(m){const d=document.createElement("div");d.className="toast";d.textContent=m;document.body.append(d);setTimeout(()=>d.remove(),1800)}
 const today=()=>new Date().toISOString().slice(0,10);
@@ -951,7 +967,7 @@ const VIEWS=["today","live","drill","spar","library","know","warmup","reps","ran
 function route(){const h=(location.hash||"#today").slice(1);const v=VIEWS.includes(h)?h:"today";
   VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v});
   document.querySelectorAll("nav.tabs a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+v?"page":"false"));
-  if(v==="drill")drillNext();if(v==="reps")renderReps();if(v==="library")renderLib();if(v==="rank")renderRank();if(v==="today")renderToday();if(v==="know")renderKnow();}
+  if(v==="drill")drillNext();if(v==="reps")renderReps();if(v==="library")renderLib();if(v==="rank")renderRank();if(v==="today"){renderToday();renderPipe()}if(v==="know")renderKnow();}
 addEventListener("hashchange",route);
 
 /* ============ LIVE ============ */
@@ -1002,11 +1018,12 @@ $("#listen-go").addEventListener("click",e=>{
   heardBuf="";lastMatch=null;startDict("live",e.currentTarget)});
 $("#listen-alts").addEventListener("click",ev=>{const b=ev.target.closest("[data-id]");if(!b)return;liveSel=b.dataset.id;lastMatch=b.dataset.id;renderLive()});
 
-const OUTCOMES=[["noanswer","No answer"],["vm","Voicemail"],["gk","Gatekeeper"],["convo","Conversation"],["callback","Callback booked"],["no","Not interested"],["meeting","Meeting booked"]];
+const OUTCOMES=[["noanswer","No answer"],["vm","Voicemail"],["gk","Gatekeeper"],["convo","Conversation"],["callback","Callback booked"],["no","Not interested"],["later","Not now: follow up later"],["meeting","Meeting booked"]];
 $("#outcomes").innerHTML=OUTCOMES.map(([k,l])=>`<button data-out="${k}" class="${k==="meeting"?"win":""}">${l}</button>`).join("");
 $("#outcomes").addEventListener("click",ev=>{const b=ev.target.closest("[data-out]");if(!b)return;
   S.log.push({d:today(),t:Date.now(),o:b.dataset.out,org:S.ctx.org||""});save();
   $("#nerves").hidden=["noanswer","vm"].includes(b.dataset.out);
+  if(b.dataset.out==="later")openLater();
   const n=S.log.filter(x=>x.d===today()).length;
   toast(b.dataset.out==="meeting"?`Meeting booked. Dial ${n} today.`:b.dataset.out==="no"?`That's one more no collected. Dial ${n}.`:`Logged. Dial ${n} of ${S.target}.`);
   liveSel=null;liveStage=START[curCt()];liveQuery="";lastMatch=null;$("#live-search").value="";renderLive();renderGame(true);});
@@ -1015,7 +1032,7 @@ $("#live-stages").addEventListener("click",ev=>{const b=ev.target.closest("[data
   const first=all().find(e=>e.stage===liveStage&&ctOk(e));liveSel=first?first.id:null;renderLive()});
 $("#triggers").addEventListener("click",ev=>{const b=ev.target.closest("[data-id]");if(!b)return;liveSel=b.dataset.id;renderLive();if(innerWidth<820)$("#say").scrollIntoView({behavior:"smooth",block:"start"})});
 $("#live-search").addEventListener("input",e=>{liveQuery=e.target.value.trim();renderLive()});
-["name","course","area","day"].forEach(k=>{const el=$("#cx-"+k);el.addEventListener("input",()=>{S.ctx[k]=el.value;save();renderLive()})});
+["name","course","area","day","trig"].forEach(k=>{const el=$("#cx-"+k);el.addEventListener("input",()=>{S.ctx[k]=el.value;save();renderLive()})});
 orgOptions($("#cx-org"));$("#cx-ct").addEventListener("change",e=>{S.ctx.ct=e.target.value;save();liveStage=START[curCt()];liveSel=FIRST[curCt()];liveQuery="";lastMatch=null;renderLive()});$("#cx-org").addEventListener("change",e=>{S.ctx.org=e.target.value;save();renderLive()});
 addEventListener("keydown",e=>{
   if($("#v-live").hidden)return;const tag=(e.target.tagName||"").toLowerCase();
@@ -1139,8 +1156,9 @@ async function endCall(){if(!sparOn)return;sparOn=false;sparCtl&&sparCtl.abort()
 Be direct and specific, and encourage them without flattering.
 Call type: ${CALLTYPES[$("#sp-ct").value]}. For a sales meeting, read "opener" as agenda-setting and rapport, and "close" as asking for the decision.
 Score this practice call. Reply with only JSON:
-{"overall":0-10,"scores":{"opener":0-10,"clarity":0-10,"questions":0-10,"objections":0-10,"close":0-10,"brevity":0-10,"confidence":0-10},"outcome":"short phrase","best_moment":"quote + why","fixes":[{"moment":"what the prospect said","you_said":"his words","try":"a better line in his voice, UK English"}],"habit":"one thing to practise next call","new_cards":[{"stage":"buf|gk|agenda|op|pitch|disc|present|obj|close|next|rec|curve","trig":"what the prospect said","say":"ideal response","why":"short principle"}]}
+{"overall":0-10,"scores":{"opener":0-10,"clarity":0-10,"questions":0-10,"listening":0-10,"objections":0-10,"close":0-10,"brevity":0-10,"confidence":0-10},"outcome":"short phrase","best_moment":"quote + why","fixes":[{"moment":"what the prospect said","you_said":"his words","try":"a better line in his voice, UK English"}],"habit":"one thing to practise next call","new_cards":[{"stage":"buf|gk|agenda|op|pitch|disc|present|obj|close|next|rec|curve","trig":"what the prospect said","say":"ideal response","why":"short principle"}]}
 Give 2-4 fixes and 1-3 new_cards, for situations from this call that his library may not cover.
+Scoring "listening": did they pick up on what the prospect actually said and use it in their next line, or carry on with the script regardless? Use it, ask about it, play their words back = high.
 Scoring "confidence" from words only: penalise hedging (just, sort of, maybe, I think, sorry, if that's okay), apologising for calling, rambling, and asking permission repeatedly; reward short assertive statements, a direct ask for a specific time, calm recovery after a no, and holding his ground politely. Score 10s rarely. A 10 means elite professional level.
 
 TRANSCRIPT:
@@ -1191,7 +1209,7 @@ ${txt.slice(0,60000)}`,{modelTier:"default"});
 
 /* ============ WARM-UP ============ */
 const VOICE=[["Hum for 20 seconds with your lips closed. Feel the buzz in your chest, not your throat.","This moves your voice down out of your throat."],["Five lip trills (brrrr), sliding from high to low.","This loosens the jaw and the breath."],["Say your opener at half speed, with your hand on your chest.","If your hand doesn't vibrate, you're speaking from your throat. Drop the pitch."],["Stand up for every call.","Your diaphragm works better and you sound more certain."],["Smile before you dial.","People can hear it."]];
-const REFRAMES=[["I'm the doctor, not the beggar.","They have a problem with empty places. You're calling to diagnose it. Doctors ask questions; beggars plead."],["Every no is a rep.","A no isn't a verdict on you. It's the weight on the bar. Collect them."],["They're a person running a small business who's worried about filling a course.","Owners aren't above you. Many of them are as stretched and uncertain as you are."],["I'm qualifying them, not chasing them.","You only want providers who are a fit. You are choosing as much as they are."],["The goal of this call is a calm conversation, not a sale.","Booking a meeting follows from a good conversation, so aim for that."],["In 100 years we'll all be gone. Dial.","Your words. The fear is temporary and the regret would be permanent."]];
+const REFRAMES=[["Make more pots.","In the clay pot study, the class told to make as many pots as possible also made the best ones. The learning is in the doing, not the research."],["It's me against me.","Never compare your chapter 1 with someone else's chapter 20. Beat last week's numbers, that's all."],["I'm the doctor, not the beggar.","They have a problem with empty places. You're calling to diagnose it. Doctors ask questions; beggars plead."],["Every no is a rep.","A no isn't a verdict on you. It's the weight on the bar. Collect them."],["They're a person running a small business who's worried about filling a course.","Owners aren't above you. Many of them are as stretched and uncertain as you are."],["I'm qualifying them, not chasing them.","You only want providers who are a fit. You are choosing as much as they are."],["The goal of this call is a calm conversation, not a sale.","Booking a meeting follows from a good conversation, so aim for that."],["In 100 years we'll all be gone. Dial.","Your words. The fear is temporary and the regret would be permanent."]];
 const STUTTER=["Start the first word gently, with an easy breath out first ('…hi, is that Sarah?'). Hard starts trigger blocks.","Pause instead of pushing through. A pause sounds confident; filler and rushing sound nervous.","If you block on a word, swap it: 'enquiries' becomes 'people asking about the course'.","Slow down by 20%. Nerves speed you up, and slower always reads as more senior.","Use the reset line: 'Sorry, let me say that properly.' Then carry on. Nobody minds.","Record your calls if the law and their consent allow it, and listen to one per day. You'll hear you sound better than you feel."];
 $("#voice-checks").innerHTML=VOICE.map((v,i)=>`<label class="check"><input type="checkbox" id="vc${i}"><span><b>${esc(v[0])}</b><br><span class="small muted">${esc(v[1])}</span></span></label>`).join("");
 $("#reframes").innerHTML=REFRAMES.map(r=>`<div class="reframe">${esc(r[0])}<small>${esc(r[1])}</small></div>`).join("");
@@ -1202,26 +1220,55 @@ let breathT=null;$("#breath-go").addEventListener("click",()=>{const b=$("#breat
 let dialT=null;$("#dial-go").addEventListener("click",()=>{clearInterval(dialT);let s=60;if(document.querySelectorAll("#voice-checks input:checked").length>=3){S.warm=S.warm||[];S.warm.push(today());save();renderGame(true)}const el=$("#dial-timer");el.textContent="1:00";
   dialT=setInterval(()=>{s--;el.textContent=`0:${String(s).padStart(2,"0")}`;if(s<=0){clearInterval(dialT);el.textContent="DIAL";location.hash="#live"}},1000)});
 
+/* ============ PIPELINE ============ */
+const ym=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;
+function openLater(){const f=$("#later-form");f.hidden=false;const c=S.ctx;$("#lt-who").value=[c.name,c.course].filter(Boolean).join(", ");$("#lt-why").value="";const d=new Date();d.setMonth(d.getMonth()+2);$("#lt-month").value=ym(d);$("#lt-why").focus()}
+$("#later-form").addEventListener("submit",e=>{e.preventDefault();const who=$("#lt-who").value.trim();if(!who){$("#lt-who").focus();return}
+  S.pipe=S.pipe||[];S.pipe.push({id:"f"+Date.now().toString(36),who,why:$("#lt-why").value.trim(),month:$("#lt-month").value||ym(new Date()),d:today(),done:false});save();$("#later-form").hidden=true;toast("Saved. It'll show on Today when it's due.")});
+$("#lt-cancel").addEventListener("click",()=>{$("#later-form").hidden=true});
+function pipeRow(f,due){const m=new Date(f.month+"-01T12:00:00");return `<div class="entry"><div class="row" style="justify-content:space-between"><b>${esc(f.who)}</b><span class="chip"${due?' style="background:var(--warn-soft);color:var(--warn)"':""}>${m.toLocaleDateString("en-GB",{month:"short",year:"numeric"})}</span></div>${f.why?`<div class="small muted">${esc(f.why)}</div>`:""}<div class="row" style="margin-top:6px">${f.done?`<span class="chip" style="background:var(--good-soft);color:var(--good)">Followed up</span>`:`<button class="btn sm" data-fdone="${f.id}">Mark followed up</button>`}<button class="btn sm ghost" data-fdel="${f.id}">Remove</button></div></div>`}
+function renderPipe(){const P=(S.pipe||[]).slice().sort((a,b)=>a.month.localeCompare(b.month)),now=ym(new Date());
+  $("#pipe").innerHTML=P.length?P.map(f=>pipeRow(f,!f.done&&f.month<=now)).join(""):`<p class="small muted">Empty. On a call, press "Not now: follow up later" when someone says "try me before the next intake".</p>`;
+  const due=P.filter(f=>!f.done&&f.month<=now);$("#due").innerHTML=due.length?due.map(f=>pipeRow(f,true)).join(""):`<p class="small muted" style="margin:0">Nothing due this month.</p>`}
+document.addEventListener("click",e=>{const d=e.target.closest("[data-fdone]"),x=e.target.closest("[data-fdel]");if(!d&&!x)return;
+  const id=(d||x).dataset[d?"fdone":"fdel"];if(d){const f=(S.pipe||[]).find(f=>f.id===id);if(f)f.done=true}else S.pipe=(S.pipe||[]).filter(f=>f.id!==id);save();renderPipe()});
+
 /* ============ REPS ============ */
 $("#target").value=S.target;$("#target").addEventListener("change",e=>{S.target=Math.max(5,+e.target.value||30);save();renderReps()});
+$("#ctarget").value=S.ctarget||5;$("#ctarget").addEventListener("change",e=>{S.ctarget=Math.max(1,+e.target.value||5);save();renderReps()});
 function renderReps(){const t=today(),L=S.log||[];const td=L.filter(x=>x.d===t);
   const cnt=(arr,o)=>arr.filter(x=>o.includes(x.o)).length;
-  const convs=["convo","callback","no","meeting"];
+  const convs=["convo","callback","no","later","meeting"];
   const days=[...new Set(L.map(x=>x.d))].sort();let streak=0;{let d=new Date();for(;;){const k=d.toISOString().slice(0,10);if(days.includes(k)){streak++;d.setDate(d.getDate()-1)}else if(k===t){d.setDate(d.getDate()-1)}else break}}
   const pct=Math.min(100,Math.round(td.length/S.target*100));
   $("#stats").innerHTML=`<div class="stat"><span>Dials today</span><strong>${td.length}</strong><div class="meter"><i style="width:${pct}%"></i></div><span>${pct}% of ${S.target}</span></div>
-  <div class="stat"><span>Conversations</span><strong>${cnt(td,convs)}</strong></div>
+  <div class="stat"><span>Conversations</span><strong>${cnt(td,convs)}</strong><div class="meter"><i style="width:${Math.min(100,Math.round(cnt(td,convs)/(S.ctarget||5)*100))}%"></i></div><span>of ${S.ctarget||5} target</span></div>
   <div class="stat"><span>No's collected</span><strong>${cnt(td,["no"])}</strong></div>
   <div class="stat"><span>Meetings today</span><strong>${cnt(td,["meeting"])}</strong></div>
   <div class="stat"><span>Meetings all-time</span><strong>${cnt(L,["meeting"])}</strong></div>
   <div class="stat"><span>Dial streak</span><strong>${streak}</strong><span>days</span></div>
   <div class="stat"><span>Lines mastered</span><strong>${Object.values(S.srs).filter(r=>r.box>=4).length}</strong><span>of ${all().length}</span></div>`;
   const rows=[];for(let i=0;i<14;i++){const d=new Date();d.setDate(d.getDate()-i);const k=d.toISOString().slice(0,10);const x=L.filter(y=>y.d===k);rows.push(`<tr><td>${d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}</td><td>${x.length}</td><td>${cnt(x,convs)}</td><td>${cnt(x,["callback"])}</td><td>${cnt(x,["meeting"])}</td></tr>`)}
-  $("#days").innerHTML=`<thead><tr><th>Day</th><th>Dials</th><th>Convos</th><th>Callbacks</th><th>Meetings</th></tr></thead><tbody>${rows.join("")}</tbody>`;}
+  $("#days").innerHTML=`<thead><tr><th>Day</th><th>Dials</th><th>Convos</th><th>Callbacks</th><th>Meetings</th></tr></thead><tbody>${rows.join("")}</tbody>`;
+  const ratio=(a,b)=>b?`${Math.round(a/b*100)}%`:"–",oneIn=(a,b)=>a?`1 in ${Math.round(b/a*10)/10}`:"–";
+  const F=arr=>{const d=arr.length,c=cnt(arr,convs),i=cnt(arr,["callback","later","meeting"]),m=cnt(arr,["meeting"]);return {d,c,i,m}};
+  const all7=L.filter(x=>Date.now()-x.t<7*864e5),A=F(L),W=F(all7);
+  $("#funnel").innerHTML=`<thead><tr><th>Step</th><th>All time</th><th>Rate</th><th>Last 7 days</th><th>Rate</th></tr></thead><tbody>
+   <tr><td>Dials</td><td>${A.d}</td><td></td><td>${W.d}</td><td></td></tr>
+   <tr><td>Conversations</td><td>${A.c}</td><td>${ratio(A.c,A.d)} · ${oneIn(A.c,A.d)} dials</td><td>${W.c}</td><td>${ratio(W.c,W.d)}</td></tr>
+   <tr><td>Interested (callback, later, meeting)</td><td>${A.i}</td><td>${ratio(A.i,A.c)} of convos</td><td>${W.i}</td><td>${ratio(W.i,W.c)}</td></tr>
+   <tr><td>Meetings booked</td><td>${A.m}</td><td>${ratio(A.m,A.c)} of convos · ${oneIn(A.m,A.d)} dials</td><td>${W.m}</td><td>${ratio(W.m,W.c)}</td></tr></tbody>`;
+  const wk=o=>L.filter(x=>{const a=(Date.now()-x.t)/864e5;return a>=o&&a<o+7}),T=F(wk(0)),P=F(wk(7));
+  const dl=(a,b)=>{const v=a-b;return v>0?`<span class="up">▲${v}</span>`:v<0?`<span class="down">▼${-v}</span>`:"·"};
+  $("#wow").innerHTML=`<thead><tr><th></th><th>This week</th><th>Last week</th><th>Change</th></tr></thead><tbody>
+   <tr><td>Dials</td><td>${T.d}</td><td>${P.d}</td><td>${dl(T.d,P.d)}</td></tr><tr><td>Conversations</td><td>${T.c}</td><td>${P.c}</td><td>${dl(T.c,P.c)}</td></tr>
+   <tr><td>Interested</td><td>${T.i}</td><td>${P.i}</td><td>${dl(T.i,P.i)}</td></tr><tr><td>Meetings</td><td>${T.m}</td><td>${P.m}</td><td>${dl(T.m,P.m)}</td></tr>
+   <tr><td>Conversation rate</td><td>${ratio(T.c,T.d)}</td><td>${ratio(P.c,P.d)}</td><td></td></tr></tbody>`;
+  renderPipe();}
 $("#ramp").innerHTML=["<b>Days 1–3:</b> 20 dials a day. The only goal is to dial. Outcomes don't count.","<b>Days 4–7:</b> 30 dials a day. Goal: five real conversations a day. Spar for 10 minutes before each block.","<b>Week 2:</b> 40–50 dials a day in two blocks (9–10:30am and 4–5:30pm). Goal: first meeting booked.","<b>Week 3–4:</b> 60+ dials a day. Track connect rate → conversation rate → meeting rate. Fix the weakest step, one at a time.","<b>Every Friday:</b> listen back to two calls, add every new objection you heard to the Library, and drill it.","<b>Rule:</b> no dials means no judging yourself. Dials made means the day was a win, whatever happened on them."].map(x=>`<li>${x}</li>`).join("");
 
 /* ============ GAME ENGINE ============ */
-const SKILLS=["opener","clarity","questions","objections","close","brevity","confidence"];
+const SKILLS=["opener","clarity","questions","listening","objections","close","brevity","confidence"];
 function streakOf(L){const days=new Set(L.map(x=>x.d));let s=0,d=new Date();const t=today();
   for(let i=0;i<4000;i++){const k=d.toISOString().slice(0,10);if(days.has(k))s++;else if(k!==t)break;d.setDate(d.getDate()-1)}return s}
 function allEvals(){return (S.evals||[]).map(e=>Object.assign({src:"You"},e)).concat(COACH.map(e=>Object.assign({},e,{src:"Claude (coach)"})))}
@@ -1229,13 +1276,13 @@ function metrics(){const L=S.log||[],c=o=>L.filter(x=>o.includes(x.o)).length;
   const byDay={};L.forEach(x=>{byDay[x.d]=(byDay[x.d]||0)+1});
   const sp=S.spars||[];const last5=sp.slice(-5).map(s=>+((s.scores||{}).objections)||0);
   const warmDays={};(S.warm||[]).forEach(d=>{warmDays[d]=Math.min(2,(warmDays[d]||0)+1)});
-  return {L,dials:L.length,convs:c(["convo","callback","no","meeting"]),convo:c(["convo"]),nos:c(["no"]),callbacks:c(["callback"]),meetings:c(["meeting"]),
+  return {L,dials:L.length,convs:c(["convo","callback","no","later","meeting"]),later:c(["later"]),convo:c(["convo"]),nos:c(["no"]),callbacks:c(["callback"]),meetings:c(["meeting"]),
     nv:L.filter(x=>x.nv).length,days:Object.keys(byDay).length,daysHit:Object.values(byDay).filter(n=>n>=S.target).length,
     early:L.some(x=>new Date(x.t).getHours()<9),calm:L.some(x=>x.nv&&x.nv<=2),streak:streakOf(L),
     sparObj:last5.length>=3?last5.reduce((a,b)=>a+b,0)/last5.length:0,spars:sp,rev:S.rev||{n:0,nailed:0},
     warm:Object.values(warmDays).reduce((a,b)=>a+b,0),games:S.games||{done:0,pts:0},mined:S.mined||0,kb:(S.kb||[]).length,evals:allEvals(),wins:(S.wins||[]).length,
     mastered:Object.values(S.srs).filter(r=>r.box>=4).length,masteredBase:BASE.filter(b=>(S.srs[b[0]]||{}).box>=4).length};}
-function xpOf(m){return m.dials*5+m.convo*10+m.nos*10+m.callbacks*20+m.meetings*100+m.nv*2+m.days*10+m.daysHit*50
+function xpOf(m){return m.dials*5+m.convo*10+m.nos*10+m.callbacks*20+m.later*20+m.meetings*100+m.nv*2+m.days*10+m.daysHit*50
   +m.rev.n*2+m.rev.nailed*3+(m.games.done||0)*10+(m.games.pts||0)+m.spars.reduce((a,s)=>a+20+3*(+s.overall||0)+(s.booked?30:0),0)+m.warm*15+m.mined*10+m.kb*10
   +m.evals.reduce((a,e)=>a+50+10*(+e.overall||0),0)+m.wins*500}
 function levelOf(m,xp){let lv=0,blocked=null;
@@ -1297,9 +1344,10 @@ $("#ev-go").addEventListener("click",async()=>{const txt=$("#ev-text").value.tri
   try{const r=await sample.json(`You are an elite sales coach assessing ${P().name}. Their business: ${profileText()}${lessonsText()}
 This is a REAL ${$("#ev-type").value} transcript. Assess it honestly against elite professional standards.
 For a sales meeting, read "opener" as rapport and agenda-setting and "close" as asking for the next step or the sale.
+"listening" is whether he picked up on what the prospect said and used it, rather than carrying on with a script.
 "confidence" is judged from his words: hedging, apologising, rambling and over-explaining lower it; assertive questions, comfortable silences, clear asks and holding ground politely raise it.
 "level" is which rank he is playing at on this ladder: 1 Recruit, 2 Dialler, 3 Opener, 4 Conversationalist, 5 Objection Handler, 6 Appointment Setter, 7 Closer, 8 Rainmaker, 9 Princeps, 10 Legend.
-Reply with only JSON: {"overall":0-10,"level":1-10,"scores":{"opener":0-10,"clarity":0-10,"questions":0-10,"objections":0-10,"close":0-10,"brevity":0-10,"confidence":0-10},"summary":"2 sentences","strengths":["..",".."],"fixes":["specific thing to change, with a better line",".."]}
+Reply with only JSON: {"overall":0-10,"level":1-10,"scores":{"opener":0-10,"clarity":0-10,"questions":0-10,"listening":0-10,"objections":0-10,"close":0-10,"brevity":0-10,"confidence":0-10},"summary":"2 sentences","strengths":["..",".."],"fixes":["specific thing to change, with a better line",".."]}
 
 TRANSCRIPT:
 ${txt.slice(0,60000)}`);
@@ -1318,7 +1366,7 @@ function renderToday(){const t=today(),L=S.log||[];const dials=L.filter(x=>x.d==
   const steps=[["Warm-up","--c-warm","#warmup","Breathe, voice into your chest, reframes, 60-second clock.",warm>0,warm>0?"Done":"5 min"],
    ["Drill","--c-drill","#drill",due?`${due} lines due. Do flashcards until clear, or play two brain games.`:"Nothing due. Play a brain game to stay sharp.",drillPts>=10||(due===0&&(rev>0||games>0)),`${Math.min(drillPts,10)}/10`],
    ["Spar","--c-spar","#spar","Two practice calls with the AI prospect. Read the debrief.",spars>=2,`${Math.min(spars,2)}/2`],
-   ["Dial","--c-live","#live","Real calls with Live call open. Log every one.",dials.length>=S.target,`${dials.length}/${S.target}`],
+   ["Dial","--c-live","#live",`Real calls with Live call open. Log every one. Conversations today: ${dials.filter(x=>["convo","callback","no","later","meeting"].includes(x.o)).length} of ${S.ctarget||5}.`,dials.length>=S.target||dials.filter(x=>["convo","callback","no","later","meeting"].includes(x.o)).length>=(S.ctarget||5),`${dials.length}/${S.target}`],
    ["Reflect","--c-reps","#rank","Rate your nerves after a conversation, then check your Rank.",nv,nv?"Done":"2 min"]];
   const next=steps.findIndex(s=>!s[4]);
   $("#steps").innerHTML=steps.map((s,i)=>`<a class="step ${s[4]?"done":""} ${i===next?"next":""}" href="${s[2]}" style="--sc:var(${s[1]})"><span class="num">${s[4]?"✓":i+1}</span><span><h3>${s[0]}</h3><p>${esc(s[3])}</p></span><span class="st">${s[5]}</span></a>`).join("");
@@ -1327,7 +1375,7 @@ function renderToday(){const t=today(),L=S.log||[];const dials=L.filter(x=>x.d==
   $("#week").innerHTML=wk.join("");
   const sp=(S.spars||[]).slice(-5).filter(x=>x.scores);
   if(sp.length){const avgs=SKILLS.map(k=>[k,avg(sp.map(x=>+x.scores[k]).filter(v=>!isNaN(v)))]).filter(x=>x[1]!==null).sort((a,b)=>a[1]-b[1]);const w=avgs[0];
-    $("#focus").innerHTML=`<p style="margin:0"><b style="font-size:20px">${w[0][0].toUpperCase()+w[0].slice(1)}</b> · ${w[1].toFixed(1)}/10 over your last ${sp.length} spars.</p><p class="small muted">Focus on this in today's spars. ${({objections:"Drill the Objections deck first.",close:"Drill the Close deck, and ask for a specific day and time every call.",questions:"Ask one more question before you pitch.",brevity:"Keep every line under two sentences, then stop.",confidence:"Cut 'just', 'sorry' and 'maybe'. Make statements and ask for the meeting directly.",opener:"Drill the Opener deck with Rapid fire on.",clarity:"Use the Glance cues word for word for a day."})[w[0]]||""}</p>`}
+    $("#focus").innerHTML=`<p style="margin:0"><b style="font-size:20px">${w[0][0].toUpperCase()+w[0].slice(1)}</b> · ${w[1].toFixed(1)}/10 over your last ${sp.length} spars.</p><p class="small muted">Focus on this in today's spars. ${({objections:"Drill the Objections deck first.",listening:"After they answer, use one of their words in your next line before you move on.",close:"Drill the Close deck, and ask for a specific day and time every call.",questions:"Ask one more question before you pitch.",brevity:"Keep every line under two sentences, then stop.",confidence:"Cut 'just', 'sorry' and 'maybe'. Make statements and ask for the meeting directly.",opener:"Drill the Opener deck with Rapid fire on.",clarity:"Use the Glance cues word for word for a day."})[w[0]]||""}</p>`}
   else $("#focus").innerHTML=`<p class="small muted" style="margin:0">Finish a Spar call and your weakest skill shows here, with what to practise.</p>`;
   $("#newbie").hidden=!!(L.length||(S.spars||[]).length||(S.rev||{}).n);}
 
@@ -1340,7 +1388,7 @@ function gameDone(pts,msg){S.games=S.games||{done:0,pts:0,days:{}};S.games.done+
   $("#game").insertAdjacentHTML("beforeend",`<div class="panel" style="margin-top:14px"><b>${msg}</b> <span class="muted">+${10+pts} XP</span><div class="row" style="margin-top:8px"><button class="btn primary" data-again>Play again</button></div></div>`)}
 function setGame(m){gMode=m;clearInterval(gTimer);document.querySelectorAll("#drill-modes [data-g]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g===m));
   $("#fc-wrap").hidden=m!=="fc";$("#game").hidden=m==="fc";$("#drill-rapid").parentNode.hidden=m!=="fc";$("#drill-listen").hidden=m!=="fc";
-  if(m==="fc"){drillNext();return}if(m==="match")startMatch();if(m==="quiz")startQuiz();if(m==="cloze")startCloze()}
+  if(m==="fc"){drillNext();return}if(m==="match")startMatch();if(m==="quiz")startQuiz();if(m==="cloze")startCloze();if(m==="why")startWhy()}
 $("#drill-modes").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(b)setGame(b.dataset.g)});
 $("#game").addEventListener("click",e=>{if(e.target.closest("[data-again]"))setGame(gMode)});
 function startMatch(){const pick=shuffle(gamePool()).slice(0,6);const tiles=shuffle(pick.flatMap(e=>[{id:e.id,k:"t",x:e.trig},{id:e.id,k:"c",x:cueOf(e)}]));
@@ -1439,7 +1487,15 @@ ${LEARN_SCHEMA}`,{modelTier:"default"});
   catch(e){$("#kb-progress").textContent="Couldn't write the pack just now. Try again in a minute."}
   b.disabled=false});
 
+function startWhy(){const pool=gamePool().filter(e=>e.why&&e.why.length>15);gState={qs:shuffle(pool).slice(0,10),i:0,score:0};whyQ()}
+function whyQ(){const {qs,i}=gState;if(i>=qs.length){gameDone(gState.score,`Why?: ${gState.score}/${qs.length}`);return}
+  const q=qs[i];const wrong=shuffle(all().filter(e=>e.id!==q.id&&e.why&&e.why.length>15&&e.why!==q.why)).slice(0,3);const opts=shuffle([q,...wrong]);
+  $("#game").innerHTML=`<div class="gbar"><span><b>Why am I saying this?</b> <span class="muted small">${i+1} of ${qs.length}</span></span><span class="timer">${gState.score}</span></div><div class="card" style="min-height:0"><div class="eyebrow">They say: ${esc(q.trig)}</div><div class="prompt" style="font-size:22px">${hl(q.cue||q.say)}</div><div class="eyebrow">Why does this line work?</div><div class="opts">${opts.map(o=>`<button class="opt" style="font-weight:500;font-size:15px" data-id="${o.id}">${esc(o.why)}</button>`).join("")}</div><div id="q-after"></div></div>`;
+  $("#game").querySelector(".opts").onclick=e=>{const b=e.target.closest(".opt");if(!b||gState.answered===i)return;gState.answered=i;const ok=b.dataset.id===q.id;if(ok)gState.score++;
+    b.classList.add(ok?"right":"wrong");$("#game").querySelector(`.opt[data-id="${q.id}"]`).classList.add("right");
+    $("#q-after").innerHTML=`<button class="btn primary" id="q-next">Next</button>`;$("#q-next").onclick=()=>{gState.i++;whyQ()};$("#q-next").focus()}}
+
 /* ============ BOOT ============ */
-function renderAll(){liveStage=START[curCt()];["name","course","area","day"].forEach(k=>$("#cx-"+k).value=S.ctx[k]||"");$("#cx-org").value=S.ctx.org||"beauty";$("#cx-ct").value=curCt();$("#target").value=S.target;renderLive();renderGame(false);route()}
+function renderAll(){liveStage=START[curCt()];["name","course","area","day","trig"].forEach(k=>$("#cx-"+k).value=S.ctx[k]||"");$("#cx-org").value=S.ctx.org||"beauty";$("#cx-ct").value=curCt();$("#target").value=S.target;renderLive();renderGame(false);route()}
 renderAll();
 </script>
