@@ -326,7 +326,7 @@ ol.callouts li{margin:6px 0}
       <div class="say" id="say"></div>
       <div class="eyebrow" style="margin-top:14px">Buffers: say one to buy two seconds</div>
       <div class="bufs" id="buffers"></div>
-      <div class="calm"><span style="background:var(--warn-soft);color:var(--warn)">Smile first: they can hear it</span><span>Slow the first word</span><span>Breathe from the belly</span><span>Smile as you speak</span><span>Ask, then stop talking</span></div>
+      <div class="calm"><span style="background:var(--warn-soft);color:var(--warn)">Smile first: they can hear it</span><span>Slow the first word</span><span>Breathe from the belly</span><span>Ask, then stop talking</span></div>
       <div class="orgnote" id="orgnote"></div>
     </div>
     <div id="tap-side">
@@ -342,13 +342,14 @@ ol.callouts li{margin:6px 0}
       <div class="triggers" id="listen-alts"></div>
     </div>
   </div>
-  <div class="eyebrow" style="margin-top:22px">Log this dial</div>
+  <div class="row" style="margin-top:22px;justify-content:space-between;gap:12px"><div class="eyebrow">Log this dial</div><div class="row small"><span class="muted">A booked meeting happened?</span><button class="btn sm" data-mtg="held">Meeting held</button><button class="btn sm ghost" data-mtg="noshow">No-show</button></div></div>
   <div class="outcomes" id="outcomes"></div>
   <form class="panel" id="later-form" hidden style="margin-top:12px;display:grid;gap:8px">
     <div class="eyebrow">Add to your follow-up pipeline</div>
     <div class="grid-ctx"><label class="f">Who / business<input type="text" id="lt-who"></label><label class="f">Why not now<input type="text" id="lt-why" placeholder="e.g. full until spring, recruiting for September"></label><label class="f">Call back in<input type="month" id="lt-month"></label></div>
     <div class="row"><button class="btn primary sm" type="submit">Save follow-up</button><button class="btn ghost sm" type="button" id="lt-cancel">Skip</button></div>
   </form>
+  <div class="nerves" id="reach" hidden><span>How far did it get?</span><button class="btn sm" style="width:auto;border-radius:8px" data-reach="opener">Ended at my opener</button><button class="btn sm" style="width:auto;border-radius:8px" data-reach="past">Got past the opener</button><button class="btn sm" style="width:auto;border-radius:8px" data-reach="reason">They gave their reason</button></div>
   <div class="nerves" id="nerves" hidden><span>How nervous were you on that call?</span><button data-nv="1">1</button><button data-nv="2">2</button><button data-nv="3">3</button><button data-nv="4">4</button><button data-nv="5">5</button><span class="muted">1 = calm · 5 = terrified</span></div>
 </section>
 
@@ -642,6 +643,8 @@ ol.callouts li{margin:6px 0}
     <li><b>The cue.</b> Read the big words, not the paragraph. The paragraph is there if you blank.</li>
     <li><b>What they said.</b> In Tap view, press the number. In Listen view, the matches update by themselves.</li>
     <li><b>Log the dial</b> the second you hang up. This feeds Reps, Rank and your streak.</li>
+    <li><b>How far did it get?</b> After a conversation, tap whether it ended at your opener, got past it, or they gave their reason. Reps then shows which of the three steps (opener, their reason, booking) is losing you the most calls.</li>
+    <li><b>Meeting held / No-show.</b> When a booked meeting happens (or doesn't), tap the button above the outcomes. It isn't counted as a dial. Reps shows your show-up rate.</li>
     <li><b>Nerves.</b> After any conversation, tap how nervous you felt. Watching this number fall is the proof the fear is going.</li>
   </ol>
   <p><b>Call type</b> (in the call details): <b>Cold call</b>, <b>Inbound lead</b> (someone just opted in and you call within minutes) or <b>Sales meeting</b> (agenda, discovery from the Pilot Discovery Form, presenting the pilot, objections and the close). The stages, Glance cards and Listen matches all switch to suit. <b>Buffers</b> are always on screen under the cue: short phrases like "Fair question." that buy you two seconds to think, so you never sound like you're reading.</p>
@@ -770,7 +773,7 @@ const BASE=[
 ["d9","disc","(They describe a problem) Quantify it","Roughly how many places did you have left on the last intake? And what's one place worth to you?",[],"Turns a vague pain into money. Do it gently.","Mine"],
 ["d10","disc","(Before closing) Summarise","So if I've got this right: [summary]. Is that fair?",[],"People say yes to their own words. A summary sets up the close.","Mine"],
 
-["o1","obj","Not interested","Understood. Out of curiosity, is that because your intakes are full, or because someone's already handling this?",["No problem. Thanks for your time, have a good day."],"One gentle probe, then exit with dignity. A respectful exit leaves the door open.","Jordan"],
+["o1","obj","Not interested","Understood. Out of curiosity, is that because your intakes are full, or because someone's already handling this?",["(If it's a real no, after a proper conversation) No problem. Thanks for your time, have a good day."],"In the first 10 seconds it's usually a reflex: one gentle probe. After a real conversation it's real: exit with dignity, which leaves the door open.","Jordan"],
 ["o2","obj","Just send me an email","Of course. So it's actually useful, what matters most to you: how it works, examples, or rough costs?",["And I'll give you a ring on [day] to see if it's worth a chat. What time suits?"],"Make the email specific, and book the follow-up before you hang up.","Jordan"],
 ["o3","obj","Call me back in a few months","Of course. Is that when you start recruiting for the next intake?",["Recruitment usually needs to start six to eight weeks before. Would it make sense to speak a bit earlier so you're ready?"],"Find the real reason behind the timing, and anchor the callback to their intake.","Jordan"],
 ["o4","obj","We don't have the budget","Totally understand. I'm not asking you to spend anything today, just fifteen minutes to see if there's even a fit. If two or three extra places would cover the cost, it's worth knowing. Fair?",[],"Move from cost to the value of a place on the course.","Mine"],
@@ -902,6 +905,8 @@ o1:["not interested","no thanks","no thank you"],o2:["send me an email","send an
 c5:["that works","sounds good","let's do it","go on then","book it in","yeah okay"],c6:["what will we cover","what's the call about","what would we talk about","what's the meeting"],c7:["tell me now","just tell me","over the phone"],c8:["maybe","think about it","not sure","let me think"],
 r6:["prince","princess","what digital","say that again"],r7:["are you a robot","are you real","is this ai","is this a recording"],
 x1:["where are you based","where are you from","whereabouts are you"],x2:["how long have you","how long you been"],x3:["why training"],x4:["website","seo","social media"],x5:["looking for marketing","been looking for","need marketing","perfect timing"],x6:["my colleague","speak to my colleague","call my"],x8:["your name again","what's your name","what was your name"]};
+const OBJKIND={o1:"reflex",o2:"reflex",o3:"reflex",o12:"reflex",o15:"reflex",op15:"reflex",op2:"reflex",op4:"reflex",i3:"reflex",i7:"reflex",gk7:"reflex",o4:"real",o5:"real",o6:"real",o7:"real",o8:"real",o9:"real",o10:"real",o11:"real",o13:"real",o14:"real",o16:"real",d6:"real",d7:"real",mo1:"real",mo2:"real",mo3:"real",mo4:"real",mo5:"real",mo6:"real",mo7:"real",mo8:"real",i8:"real"};
+const KINDTXT={reflex:"Reflex objection: an automatic 'no' before they've heard anything. Don't accept it as final. Use a light reverse question.",real:"Real objection: a genuine concern after a real conversation. Answer it honestly, or accept it politely."};
 const GLANCES={cold:["op13","op15","op1","op6","op7","op4","p1","p2","d1","o1","o2","o3","o5","o6","p5","c1","c8","r1"],inbound:["i1","i2","i3","i4","i5","i6","i7","i8","i9","i10"],meeting:["ma1","md1","md2","md3","md6","md7","md8","mp1","mp4","mp5","mo1","mo2","mo3","mo4","mo5","mc1","mc2","mn1"]};
 
 /* ============ RANKS ============ */
@@ -918,7 +923,7 @@ const LEVELS=[
  {n:"Princeps",xp:14000,gate:m=>m.wins>=5?null:`sign ${5-m.wins} more clients`,desc:"5 clients. Latin for 'the first'."},
  {n:"Legend",xp:25000,gate:m=>m.wins>=10&&m.dials>=1000?null:"reach 10 clients and 1,000 dials",desc:"10 clients and 1,000 dials"}
 ];
-const XP_RULES=[["Each dial","5"],["Conversation","+10"],["Every 'no' collected","+10"],["Callback booked","+20"],["Meeting booked","+100"],["Nerves rated after a call","+2"],["Showing up (any dials that day)","+10"],["Hitting your daily target","+50"],["Drill card reviewed","2 (5 if you nailed it)"],["Brain game finished","10 + your score"],["Spar call","20 + 3 × score (+30 if booked)"],["Warm-up done","15 (max 2 a day)"],["Transcript mined","10"],["Source added to Knowledge","10"],["Real call or meeting scored","50 + 10 × score"],["Client signed","500"]];
+const XP_RULES=[["Each dial","5"],["Conversation","+10"],["Every 'no' collected","+10"],["Callback booked","+20"],["Meeting booked","+100"],["Meeting held","+50"],["Nerves rated after a call","+2"],["Showing up (any dials that day)","+10"],["Hitting your daily target","+50"],["Drill card reviewed","2 (5 if you nailed it)"],["Brain game finished","10 + your score"],["Spar call","20 + 3 × score (+30 if booked)"],["Warm-up done","15 (max 2 a day)"],["Transcript mined","10"],["Source added to Knowledge","10"],["Real call or meeting scored","50 + 10 × score"],["Client signed","500"]];
 
 const SRC_COLORS={};
 
@@ -984,7 +989,8 @@ function renderLive(){
   applyMode();
   $("#say").innerHTML=`<div class="trig">When they say: <b>${esc(e.trig)}</b></div>${e.cue?`<div class="cue">${esc(fill(e.cue))}</div>`:""}<div class="line"${e.cue?' style="font-size:17px;font-weight:500;font-family:var(--body)"':""}>${hl(e.say)}</div>
    ${e.alts&&e.alts.length?`<div class="alts">${e.alts.map(a=>`<div class="alt"><b>Or</b>${hl(a)}</div>`).join("")}</div>`:""}
-   <div class="why"><span class="chip src">${esc(e.src||"Mine")}</span> ${esc(e.why||"")}</div>`;
+   <div class="why"><span class="chip src">${esc(e.src||"Mine")}</span> ${esc(e.why||"")}</div>
+   ${OBJKIND[e.id]?`<div class="why" style="border-top:0;padding-top:4px"><span class="chip" style="background:${OBJKIND[e.id]==="reflex"?"var(--warn-soft);color:var(--warn)":"var(--accent-soft);color:var(--accent)"}">${OBJKIND[e.id]==="reflex"?"Reflex":"Real"}</span> ${KINDTXT[OBJKIND[e.id]]}</div>`:""}`;
   const o=ORGS[S.ctx.org||"beauty"];
   const h=new Date().getHours();
   const tod=h<9?"Before 9am: owners are often at their desk before classes start. Good window.":h<12?"Morning: try reception, and ask when the owner is free.":h<14?"Lunchtime: short calls. Expect 'I'm busy' and book a callback.":h<16?"Afternoon: classes are often running. Expect gatekeepers.":h<18?"4–6pm: classes end and owners pick up. One of the best windows.":"Evening: voicemail likely. Leave the voicemail script.";
@@ -1024,9 +1030,11 @@ $("#outcomes").addEventListener("click",ev=>{const b=ev.target.closest("[data-ou
   S.log.push({d:today(),t:Date.now(),o:b.dataset.out,org:S.ctx.org||""});save();
   $("#nerves").hidden=["noanswer","vm"].includes(b.dataset.out);
   if(b.dataset.out==="later")openLater();
+  $("#reach").hidden=!["convo","callback","no","later"].includes(b.dataset.out);
   const n=S.log.filter(x=>x.d===today()).length;
   toast(b.dataset.out==="meeting"?`Meeting booked. Dial ${n} today.`:b.dataset.out==="no"?`That's one more no collected. Dial ${n}.`:`Logged. Dial ${n} of ${S.target}.`);
   liveSel=null;liveStage=START[curCt()];liveQuery="";lastMatch=null;$("#live-search").value="";renderLive();renderGame(true);});
+$("#reach").addEventListener("click",ev=>{const b=ev.target.closest("[data-reach]");if(!b)return;const last=S.log[S.log.length-1];if(last){last.reach=b.dataset.reach;save()}$("#reach").hidden=true});
 $("#nerves").addEventListener("click",ev=>{const b=ev.target.closest("[data-nv]");if(!b)return;const last=S.log[S.log.length-1];if(last){last.nv=+b.dataset.nv;save()}$("#nerves").hidden=true;toast("Noted. Watch this number fall over the weeks.");renderGame(true)});
 $("#live-stages").addEventListener("click",ev=>{const b=ev.target.closest("[data-stage]");if(!b)return;liveStage=b.dataset.stage;liveQuery="";$("#live-search").value="";
   const first=all().find(e=>e.stage===liveStage&&ctOk(e));liveSel=first?first.id:null;renderLive()});
@@ -1209,7 +1217,7 @@ ${txt.slice(0,60000)}`,{modelTier:"default"});
 
 /* ============ WARM-UP ============ */
 const VOICE=[["Hum for 20 seconds with your lips closed. Feel the buzz in your chest, not your throat.","This moves your voice down out of your throat."],["Five lip trills (brrrr), sliding from high to low.","This loosens the jaw and the breath."],["Say your opener at half speed, with your hand on your chest.","If your hand doesn't vibrate, you're speaking from your throat. Drop the pitch."],["Stand up for every call.","Your diaphragm works better and you sound more certain."],["Smile before you dial.","People can hear it."]];
-const REFRAMES=[["Make more pots.","In the clay pot study, the class told to make as many pots as possible also made the best ones. The learning is in the doing, not the research."],["It's me against me.","Never compare your chapter 1 with someone else's chapter 20. Beat last week's numbers, that's all."],["I'm the doctor, not the beggar.","They have a problem with empty places. You're calling to diagnose it. Doctors ask questions; beggars plead."],["Every no is a rep.","A no isn't a verdict on you. It's the weight on the bar. Collect them."],["They're a person running a small business who's worried about filling a course.","Owners aren't above you. Many of them are as stretched and uncertain as you are."],["I'm qualifying them, not chasing them.","You only want providers who are a fit. You are choosing as much as they are."],["The goal of this call is a calm conversation, not a sale.","Booking a meeting follows from a good conversation, so aim for that."],["In 100 years we'll all be gone. Dial.","Your words. The fear is temporary and the regret would be permanent."]];
+const REFRAMES=[["I'm finding, not selling.","Cold calling is marketing. Each call's only job is to find out whether they're a fit. Not winning them is not losing."],["Make more pots.","In the clay pot study, the class told to make as many pots as possible also made the best ones. The learning is in the doing, not the research."],["It's me against me.","Never compare your chapter 1 with someone else's chapter 20. Beat last week's numbers, that's all."],["I'm the doctor, not the beggar.","They have a problem with empty places. You're calling to diagnose it. Doctors ask questions; beggars plead."],["Every no is a rep.","A no isn't a verdict on you. It's the weight on the bar. Collect them."],["They're a person running a small business who's worried about filling a course.","Owners aren't above you. Many of them are as stretched and uncertain as you are."],["I'm qualifying them, not chasing them.","You only want providers who are a fit. You are choosing as much as they are."],["The goal of this call is a calm conversation, not a sale.","Booking a meeting follows from a good conversation, so aim for that."],["In 100 years we'll all be gone. Dial.","Your words. The fear is temporary and the regret would be permanent."]];
 const STUTTER=["Start the first word gently, with an easy breath out first ('…hi, is that Sarah?'). Hard starts trigger blocks.","Pause instead of pushing through. A pause sounds confident; filler and rushing sound nervous.","If you block on a word, swap it: 'enquiries' becomes 'people asking about the course'.","Slow down by 20%. Nerves speed you up, and slower always reads as more senior.","Use the reset line: 'Sorry, let me say that properly.' Then carry on. Nobody minds.","Record your calls if the law and their consent allow it, and listen to one per day. You'll hear you sound better than you feel."];
 $("#voice-checks").innerHTML=VOICE.map((v,i)=>`<label class="check"><input type="checkbox" id="vc${i}"><span><b>${esc(v[0])}</b><br><span class="small muted">${esc(v[1])}</span></span></label>`).join("");
 $("#reframes").innerHTML=REFRAMES.map(r=>`<div class="reframe">${esc(r[0])}<small>${esc(r[1])}</small></div>`).join("");
@@ -1219,6 +1227,9 @@ let breathT=null;$("#breath-go").addEventListener("click",()=>{const b=$("#breat
   const step=()=>{b.textContent=ph[i%4];b.classList.toggle("in",i%4<2);i++;if(i>=32){clearInterval(breathT);breathT=null;S.warm=S.warm||[];S.warm.push(today());save();renderGame(true);b.textContent="Done";b.classList.remove("in");$("#breath-go").textContent="Again"}};step();breathT=setInterval(step,4000)});
 let dialT=null;$("#dial-go").addEventListener("click",()=>{clearInterval(dialT);let s=60;if(document.querySelectorAll("#voice-checks input:checked").length>=3){S.warm=S.warm||[];S.warm.push(today());save();renderGame(true)}const el=$("#dial-timer");el.textContent="1:00";
   dialT=setInterval(()=>{s--;el.textContent=`0:${String(s).padStart(2,"0")}`;if(s<=0){clearInterval(dialT);el.textContent="DIAL";location.hash="#live"}},1000)});
+
+document.addEventListener("click",e=>{const b=e.target.closest("[data-mtg]");if(!b)return;S.mtg=S.mtg||[];S.mtg.push({t:Date.now(),d:today(),held:b.dataset.mtg==="held"});save();
+  toast(b.dataset.mtg==="held"?"Meeting held. That's the one that counts.":"No-show logged. Send a reschedule message today.");renderGame(true)});
 
 /* ============ PIPELINE ============ */
 const ym=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;
@@ -1251,13 +1262,20 @@ function renderReps(){const t=today(),L=S.log||[];const td=L.filter(x=>x.d===t);
   const rows=[];for(let i=0;i<14;i++){const d=new Date();d.setDate(d.getDate()-i);const k=d.toISOString().slice(0,10);const x=L.filter(y=>y.d===k);rows.push(`<tr><td>${d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}</td><td>${x.length}</td><td>${cnt(x,convs)}</td><td>${cnt(x,["callback"])}</td><td>${cnt(x,["meeting"])}</td></tr>`)}
   $("#days").innerHTML=`<thead><tr><th>Day</th><th>Dials</th><th>Convos</th><th>Callbacks</th><th>Meetings</th></tr></thead><tbody>${rows.join("")}</tbody>`;
   const ratio=(a,b)=>b?`${Math.round(a/b*100)}%`:"–",oneIn=(a,b)=>a?`1 in ${Math.round(b/a*10)/10}`:"–";
-  const F=arr=>{const d=arr.length,c=cnt(arr,convs),i=cnt(arr,["callback","later","meeting"]),m=cnt(arr,["meeting"]);return {d,c,i,m}};
+  const F=arr=>{const d=arr.length,c=cnt(arr,convs),i=cnt(arr,["callback","later","meeting"]),m=cnt(arr,["meeting"]);
+    const tagged=arr.filter(x=>x.reach||x.o==="meeting"),past=tagged.filter(x=>x.reach==="past"||x.reach==="reason"||x.o==="meeting").length,reason=tagged.filter(x=>x.reach==="reason"||x.o==="meeting").length;return {d,c,i,m,tg:tagged.length,past,reason}};
+  const MT=S.mtg||[],held=MT.filter(x=>x.held).length,ns=MT.filter(x=>!x.held).length,MT7=MT.filter(x=>Date.now()-x.t<7*864e5),held7=MT7.filter(x=>x.held).length,ns7=MT7.length-held7;
   const all7=L.filter(x=>Date.now()-x.t<7*864e5),A=F(L),W=F(all7);
   $("#funnel").innerHTML=`<thead><tr><th>Step</th><th>All time</th><th>Rate</th><th>Last 7 days</th><th>Rate</th></tr></thead><tbody>
    <tr><td>Dials</td><td>${A.d}</td><td></td><td>${W.d}</td><td></td></tr>
    <tr><td>Conversations</td><td>${A.c}</td><td>${ratio(A.c,A.d)} · ${oneIn(A.c,A.d)} dials</td><td>${W.c}</td><td>${ratio(W.c,W.d)}</td></tr>
    <tr><td>Interested (callback, later, meeting)</td><td>${A.i}</td><td>${ratio(A.i,A.c)} of convos</td><td>${W.i}</td><td>${ratio(W.i,W.c)}</td></tr>
-   <tr><td>Meetings booked</td><td>${A.m}</td><td>${ratio(A.m,A.c)} of convos · ${oneIn(A.m,A.d)} dials</td><td>${W.m}</td><td>${ratio(W.m,W.c)}</td></tr></tbody>`;
+   <tr><td>Meetings booked</td><td>${A.m}</td><td>${ratio(A.m,A.c)} of convos · ${oneIn(A.m,A.d)} dials</td><td>${W.m}</td><td>${ratio(W.m,W.c)}</td></tr>
+   <tr><td>Meetings held</td><td>${held}</td><td>Show-up ${ratio(held,held+ns)} (${ns} no-show${ns===1?"":"s"})</td><td>${held7}</td><td>${ratio(held7,held7+ns7)}</td></tr>
+   <tr><td colspan="5" style="padding-top:14px"><b>Call steps</b> <span class="muted small">(from calls where you tapped "How far did it get?")</span></td></tr>
+   <tr><td>1 · Past the opener</td><td>${A.past}</td><td>${ratio(A.past,A.tg)} of tagged calls</td><td>${W.past}</td><td>${ratio(W.past,W.tg)}</td></tr>
+   <tr><td>2 · Gave their reason</td><td>${A.reason}</td><td>${ratio(A.reason,A.past)} of those</td><td>${W.reason}</td><td>${ratio(W.reason,W.past)}</td></tr>
+   <tr><td>3 · Meeting booked</td><td>${A.m}</td><td>${ratio(A.m,A.reason)} of those</td><td>${W.m}</td><td>${ratio(W.m,W.reason)}</td></tr></tbody>`;
   const wk=o=>L.filter(x=>{const a=(Date.now()-x.t)/864e5;return a>=o&&a<o+7}),T=F(wk(0)),P=F(wk(7));
   const dl=(a,b)=>{const v=a-b;return v>0?`<span class="up">▲${v}</span>`:v<0?`<span class="down">▼${-v}</span>`:"·"};
   $("#wow").innerHTML=`<thead><tr><th></th><th>This week</th><th>Last week</th><th>Change</th></tr></thead><tbody>
@@ -1282,7 +1300,7 @@ function metrics(){const L=S.log||[],c=o=>L.filter(x=>o.includes(x.o)).length;
     sparObj:last5.length>=3?last5.reduce((a,b)=>a+b,0)/last5.length:0,spars:sp,rev:S.rev||{n:0,nailed:0},
     warm:Object.values(warmDays).reduce((a,b)=>a+b,0),games:S.games||{done:0,pts:0},mined:S.mined||0,kb:(S.kb||[]).length,evals:allEvals(),wins:(S.wins||[]).length,
     mastered:Object.values(S.srs).filter(r=>r.box>=4).length,masteredBase:BASE.filter(b=>(S.srs[b[0]]||{}).box>=4).length};}
-function xpOf(m){return m.dials*5+m.convo*10+m.nos*10+m.callbacks*20+m.later*20+m.meetings*100+m.nv*2+m.days*10+m.daysHit*50
+function xpOf(m){return (S.mtg||[]).filter(x=>x.held).length*50+m.dials*5+m.convo*10+m.nos*10+m.callbacks*20+m.later*20+m.meetings*100+m.nv*2+m.days*10+m.daysHit*50
   +m.rev.n*2+m.rev.nailed*3+(m.games.done||0)*10+(m.games.pts||0)+m.spars.reduce((a,s)=>a+20+3*(+s.overall||0)+(s.booked?30:0),0)+m.warm*15+m.mined*10+m.kb*10
   +m.evals.reduce((a,e)=>a+50+10*(+e.overall||0),0)+m.wins*500}
 function levelOf(m,xp){let lv=0,blocked=null;
