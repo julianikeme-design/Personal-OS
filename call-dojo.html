@@ -311,7 +311,13 @@ ol.callouts li{margin:6px 0}
     <div class="h2row"><div class="eyebrow">Your next calling session</div><span class="small muted" id="ns-ready"></span></div>
     <div class="grid-ctx" style="margin-top:8px"><label class="f">Day<input type="date" id="ns-date"></label><label class="f">Start time<input type="time" id="ns-time"></label><label class="f">Dials this session<input type="number" id="ns-dials" min="5" max="300"></label></div>
     <div class="prep" id="ns-prep"></div>
-    <div class="row" style="margin-top:10px"><a class="btn live" href="#live" id="ns-go">Start this session</a><span class="small muted">Set it up the night before, so the morning starts with dialling.</span></div>
+    <div class="row" style="margin-top:10px"><a class="btn live" href="#live" id="ns-go">Start this session</a><button class="btn sm" type="button" id="ns-lunch">Lunch-break set (12:30 · 15 dials)</button><button class="btn sm" type="button" id="ns-callday">Call day (09:30 · 60 dials)</button></div>
+    <p class="small muted" style="margin:8px 0 0">Your windows: after the school run on days your job allows, your lunch break, and annual-leave "call days". Set it up the night before, so the session starts with dialling.</p>
+  </div>
+  <div class="panel" style="margin-bottom:14px">
+    <div class="h2row"><div class="eyebrow">Buy back your time</div><button class="btn sm ghost" type="button" id="ms-edit">Edit</button></div>
+    <div id="ms-view" style="margin-top:8px"></div>
+    <div id="ms-form" hidden style="margin-top:8px"><div class="grid-ctx"><label class="f">When I reach<input type="number" id="ms-n" min="1" max="100"></label><label class="f">of these<select id="ms-what"><option value="meetings">meetings booked</option><option value="held">meetings held</option><option value="wins">clients signed</option></select></label></div><label class="f" style="margin-top:8px">I'll do this<input type="text" id="ms-text"></label><button class="btn primary sm" type="button" id="ms-save" style="margin-top:8px">Save</button></div>
   </div>
   <div class="steps" id="steps"></div>
   <div class="two" style="margin-top:18px">
@@ -522,6 +528,15 @@ ol.callouts li{margin:6px 0}
     <textarea id="why-text" hidden placeholder="Who you're doing this for. What happens if you don't make the calls. What you're building if you do."></textarea>
   </div>
   <div class="panel" style="margin-top:16px">
+    <div class="eyebrow">Recording calls: your rules</div>
+    <ul class="small" style="margin:8px 0 0">
+      <li><b>For learning:</b> record, listen back to one call a day, and paste the transcript into Rank → Score a real call.</li>
+      <li><b>Best practice:</b> say it at the start, which is the clearest way to stay within UK data rules: <i>"Quick heads-up, I record calls for training."</i> It costs a second and most people don't mind.</li>
+      <li><b>Before posting anything:</b> get their permission first, bleep their name, company, course names, locations and numbers, and cut anything that could identify them.</li>
+      <li><b>Store recordings safely</b> and delete the ones you don't need.</li>
+    </ul>
+  </div>
+  <div class="panel" style="margin-top:16px">
     <div class="eyebrow">Tone trainer: upward vs downward</div>
     <p class="small" style="margin:6px 0">An <b>upward</b> tone rises at the end, like a question: "Is Sarah about↗?" It sounds unsure, like you're asking permission. A <b>downward</b> tone drops at the end, like a full stop: "Is Sarah about↘." It sounds certain, like you're expected. Even a question can end downward.</p>
     <p class="small muted" style="margin:0 0 8px">Press each pair, then say the downward one out loud three times. The computer voice only shows the idea roughly. Your own phone's voice-memo app is the best judge: record, listen back, check the last word drops.</p>
@@ -678,7 +693,7 @@ ol.callouts li{margin:6px 0}
     <div class="blk"><span class="co">6</span>How nervous were you? 1 2 3 4 5</div>
   </div>
   <ol class="callouts">
-    <li><b>Session bar.</b> Start a calling session with a dial target. It times the session and counts dials and conversations. Tick "Lock the Dojo" and the other pages stay locked until you hit your number; ending early takes two taps. Plan tomorrow's session on Today, with a night-before checklist.</li>
+    <li><b>Session bar.</b> Choose Calls, Emails or DMs. For emails and DMs, tap +1 sent and +1 reply as you go. Tick "I'm recording" and calls logged in that session are marked as recorded. Start a calling session with a dial target. It times the session and counts dials and conversations. Tick "Lock the Dojo" and the other pages stay locked until you hit your number; ending early takes two taps. Plan tomorrow's session on Today, with a night-before checklist.</li>
     <li><b>View switch.</b> <b>Glance</b> puts the 16 most common situations on one screen; read a cue, say it in your own words. <b>Listen</b> hears the prospect over speakerphone and shows the response by itself. <b>Tap</b> is the full list by stage, with 1–9 shortcuts and search.</li>
     <li><b>Call details.</b> Fill these in before you dial. Every line uses them, so [name] becomes "Sarah".</li>
     <li><b>The cue.</b> Read the big words, not the paragraph. The paragraph is there if you blank.</li>
@@ -845,6 +860,7 @@ const BASE=[
 
 ["v1","vm","Voicemail","Hi [name], it's Julian from Princeps Digital. I'm calling about learner enquiries for your [course] intake, whether you're looking for help attracting applicants or following up with people who've already enquired. My number's [number]. Again, Julian, [number].",[],"A specific, truthful reason to call back. Say the number twice, slowly.","Hormozi"],
 
+["r8","rec","(You're recording) Tell them at the start","Quick heads-up, I record calls for training. Is that okay?",["If they say no: No problem, I'll stop it now."],"One second of honesty. Most people say yes, and you stay on the right side of data rules.","Mine"],
 ["r1","rec","(You stumbled or stuttered)","Sorry, let me say that properly. (Pause. Breathe. Restart slower.)",[],"People trust humans. A calm reset beats rushing every time.","Mine"],
 ["r2","rec","(Your mind went blank)","Honestly, I've lost my thread there. The short version is I help training providers fill their intakes. Are yours full?",[],"Naming it takes the pressure off, and the opener question always works as a reset.","Mine"],
 ["r3","rec","(They ask something you don't know)","Good question. I don't want to guess, so let me find out properly. That's actually a good one for the fifteen minutes.",[],"'I don't know yet' is credible. Bluffing isn't.","Mine"],
@@ -1019,7 +1035,7 @@ function route(){let h=(location.hash||"#today").slice(1);
   const v=VIEWS.includes(h)?h:"today";
   VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v});
   document.querySelectorAll("nav.tabs a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+v?"page":"false"));
-  if(v==="drill")drillNext();if(v==="reps")renderReps();if(v==="library")renderLib();if(v==="rank")renderRank();if(v==="today"){renderToday();renderPipe();renderNext()}if(v==="live")renderSess();if(v==="know")renderKnow();}
+  if(v==="drill")drillNext();if(v==="reps")renderReps();if(v==="library")renderLib();if(v==="rank")renderRank();if(v==="today"){renderToday();renderPipe();renderNext();renderMS()}if(v==="live")renderSess();if(v==="know")renderKnow();}
 addEventListener("hashchange",route);
 
 /* ============ LIVE ============ */
@@ -1074,7 +1090,7 @@ $("#listen-alts").addEventListener("click",ev=>{const b=ev.target.closest("[data
 const OUTCOMES=[["noanswer","No answer"],["vm","Voicemail"],["gk","Gatekeeper"],["convo","Conversation"],["callback","Callback booked"],["no","Not interested"],["later","Not now: follow up later"],["meeting","Meeting booked"]];
 $("#outcomes").innerHTML=OUTCOMES.map(([k,l])=>`<button data-out="${k}" class="${k==="meeting"?"win":""}">${l}</button>`).join("");
 $("#outcomes").addEventListener("click",ev=>{const b=ev.target.closest("[data-out]");if(!b)return;
-  S.log.push({d:today(),t:Date.now(),o:b.dataset.out,org:S.ctx.org||""});save();
+  S.log.push({d:today(),t:Date.now(),o:b.dataset.out,org:S.ctx.org||"",rec:!!(S.sess&&S.sess.rec)});save();
   $("#nerves").hidden=["noanswer","vm"].includes(b.dataset.out);
   if(b.dataset.out==="later")openLater();
   if(S.sess)renderSess();
@@ -1309,31 +1325,44 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-mtg]");if(
 /* ============ SESSIONS ============ */
 const PREP=[["list","Call list ready: numbers picked, a trigger noted for each"],["phone","Calling phone charged, headphones and mic ready"],["tab","Call Dojo open on Live call, call details filled in"],["uniform","Session uniform laid out"],["excuses","Water poured, toilet before you start"],["away","Personal phone in another room. No scrolling before"],["why","Post-it note and Matt Larsen work log ready to read"]];
 function tomorrow(){const d=new Date();d.setDate(d.getDate()+1);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
-function nextS(){S.next=S.next||{date:tomorrow(),time:"08:00",dials:S.target||20,prep:{}};return S.next}
+function nextS(){S.next=S.next||{date:tomorrow(),time:"12:30",dials:S.target||20,prep:{}};return S.next}
 function renderNext(){const n=nextS();$("#ns-date").value=n.date;$("#ns-time").value=n.time;$("#ns-dials").value=n.dials;
   $("#ns-prep").innerHTML=PREP.map(([k,t])=>`<label><input type="checkbox" data-prep="${k}" ${n.prep[k]?"checked":""}> ${esc(t)}</label>`).join("");
   const done=PREP.filter(([k])=>n.prep[k]).length;const d=new Date(n.date+"T12:00:00");
   $("#ns-ready").textContent=`${d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})} at ${n.time} · ${n.dials} dials · ready ${done}/${PREP.length}`}
 ["date","time","dials"].forEach(k=>$("#ns-"+k).addEventListener("change",e=>{const n=nextS();n[k]=k==="dials"?Math.max(5,+e.target.value||20):e.target.value;save();renderNext()}));
 $("#ns-prep").addEventListener("change",e=>{const k=e.target.dataset.prep;if(!k)return;nextS().prep[k]=e.target.checked;save();renderNext()});
+$("#ns-lunch").addEventListener("click",()=>{const n=nextS();n.time="12:30";n.dials=15;save();renderNext()});
+$("#ns-callday").addEventListener("click",()=>{const n=nextS();n.time="09:30";n.dials=60;save();renderNext()});
+function MS(){return Object.assign({n:3,what:"meetings",text:"Show my wife the numbers and talk about her taking more of the school runs, so I can call in the mornings"},S.ms||{})}
+function renderMS(){const m=MS();const have=m.what==="held"?(S.mtg||[]).filter(x=>x.held).length:m.what==="wins"?(S.wins||[]).length:(S.log||[]).filter(x=>x.o==="meeting").length;
+  const lab={meetings:"meetings booked",held:"meetings held",wins:"clients signed"}[m.what];const pct=Math.min(100,Math.round(have/m.n*100));
+  $("#ms-view").innerHTML=`<p style="margin:0"><b>${have} of ${m.n}</b> ${lab}. Then: ${esc(m.text)}</p><div class="meter" style="height:10px"><i style="width:${pct}%;background:${pct>=100?"var(--good)":"var(--accent)"}"></i></div>${pct>=100?`<p class="small" style="margin:6px 0 0;color:var(--good);font-weight:600">You've hit it. Time to have that conversation, with your numbers from Reps in hand.</p>`:`<p class="small muted" style="margin:6px 0 0">Real results make the conversation easy.</p>`}`}
+$("#ms-edit").addEventListener("click",()=>{const m=MS();$("#ms-n").value=m.n;$("#ms-what").value=m.what;$("#ms-text").value=m.text;$("#ms-form").hidden=!$("#ms-form").hidden});
+$("#ms-save").addEventListener("click",()=>{S.ms={n:Math.max(1,+$("#ms-n").value||3),what:$("#ms-what").value,text:$("#ms-text").value.trim()||MS().text};save();$("#ms-form").hidden=true;renderMS()});
 $("#ns-go").addEventListener("click",()=>{setTimeout(()=>startSession(nextS().dials,false),50)});
 let sessTick=null;
-function sessCount(){const st=S.sess;if(!st)return {d:0,c:0};const L=(S.log||[]).filter(x=>x.t>=st.start);return {d:L.length,c:L.filter(x=>["convo","callback","no","later","meeting"].includes(x.o)).length}}
-function startSession(target,lock){S.sess={start:Date.now(),target:target||S.target||20,lock:!!lock};save();location.hash="live";renderSess()}
-function endSession(){const st=S.sess;if(!st)return;const c=sessCount();S.sessions=S.sessions||[];S.sessions.push({start:st.start,end:Date.now(),dials:c.d,convs:c.c,target:st.target,lock:st.lock,hit:c.d>=st.target});
-  S.sess=null;S.next={date:tomorrow(),time:nextS().time,dials:nextS().dials,prep:{}};save();renderSess();applyLock();toast(c.d>=st.target?`Session done: ${c.d} dials. That's a full set.`:`Session ended at ${c.d} dials. Logged. Next one's planned for tomorrow.`);renderGame(true)}
+const CH={calls:["Calls","Dials","Conversations"],email:["Emails","Sent","Replies"],dm:["DMs","Sent","Replies"]};
+function sessCount(){const st=S.sess;if(!st)return {d:0,c:0};
+  if(st.ch&&st.ch!=="calls"){const O=(S.outreach||[]).filter(x=>x.t>=st.start&&x.ch===st.ch);return {d:O.filter(x=>x.k==="sent").length,c:O.filter(x=>x.k==="reply").length}}
+  const L=(S.log||[]).filter(x=>x.t>=st.start);return {d:L.length,c:L.filter(x=>["convo","callback","no","later","meeting"].includes(x.o)).length}}
+function startSession(target,lock,ch,rec){S.sess={start:Date.now(),target:target||S.target||20,lock:!!lock,ch:ch||"calls",rec:!!rec};save();location.hash="live";renderSess()}
+function endSession(){const st=S.sess;if(!st)return;const c=sessCount();S.sessions=S.sessions||[];S.sessions.push({start:st.start,end:Date.now(),dials:c.d,convs:c.c,target:st.target,lock:st.lock,ch:st.ch||"calls",rec:!!st.rec,hit:c.d>=st.target});
+  S.sess=null;S.next={date:tomorrow(),time:nextS().time,dials:nextS().dials,prep:{}};save();renderSess();applyLock();toast(c.d>=st.target?`Session done: ${c.d} ${st.ch&&st.ch!=="calls"?"sent":"dials"}. That's a full set.`:`Session ended at ${c.d}. Logged. Next one's planned for tomorrow.`);renderGame(true)}
 let endArm=0;
 function renderSess(){const bar=$("#sessbar");clearInterval(sessTick);const st=S.sess;
-  if(!st){bar.classList.remove("on");bar.innerHTML=`<div><b>Calling session</b><div class="small muted">A full set, not dabbling. Dials logged during the session count towards it.</div></div>
-    <div class="row"><label class="row small">Dials <input type="number" id="ss-target" value="${nextS().dials}" min="5" max="300" style="width:70px"></label><label class="row small"><input type="checkbox" id="ss-lock"> Lock the Dojo until I hit it</label><button class="btn live" id="ss-start">Start session</button></div>`;
-    $("#ss-start").onclick=()=>startSession(+$("#ss-target").value||20,$("#ss-lock").checked);applyLock();return}
-  bar.classList.add("on");const why=(S.why||"").split("\n").find(l=>l.trim())||"";
+  if(!st){bar.classList.remove("on");bar.innerHTML=`<div><b>Outreach session</b><div class="small muted">A full set, not dabbling. Everything you log during the session counts towards it.</div></div>
+    <div class="row"><label class="row small">Type <select id="ss-ch" style="width:auto"><option value="calls">Calls</option><option value="email">Emails</option><option value="dm">DMs</option></select></label><label class="row small">Target <input type="number" id="ss-target" value="${nextS().dials}" min="5" max="300" style="width:70px"></label><label class="row small"><input type="checkbox" id="ss-rec"> I'm recording</label><label class="row small"><input type="checkbox" id="ss-lock"> Lock the Dojo until I hit it</label><button class="btn live" id="ss-start">Start session</button></div>`;
+    $("#ss-start").onclick=()=>startSession(+$("#ss-target").value||20,$("#ss-lock").checked,$("#ss-ch").value,$("#ss-rec").checked);applyLock();return}
+  bar.classList.add("on");const why=(S.why||"").split("\n").find(l=>l.trim())||"";const lab=CH[st.ch||"calls"];const manual=st.ch&&st.ch!=="calls";
   const draw=()=>{const c=sessCount(),ms=Date.now()-st.start,mm=Math.floor(ms/60000),ss=Math.floor(ms/1000)%60;
-    bar.innerHTML=`<div><div class="small muted">Session ${st.lock?"· locked":""}${why?` · ${esc(why.slice(0,80))}`:""}</div><span class="big">${mm}:${String(ss).padStart(2,"0")}</span></div>
-     <div><div class="small muted">Dials</div><span class="big">${c.d}/${st.target}</span></div><div><div class="small muted">Conversations</div><span class="big">${c.c}</span></div>
+    bar.innerHTML=`<div><div class="small muted">${lab[0]} session${st.lock?" · locked":""}${st.rec?` · <span style="color:var(--live);font-weight:600">● recording</span>`:""}${why?` · ${esc(why.slice(0,80))}`:""}</div><span class="big">${mm}:${String(ss).padStart(2,"0")}</span></div>
+     <div><div class="small muted">${lab[1]}</div><span class="big">${c.d}/${st.target}</span></div><div><div class="small muted">${lab[2]}</div><span class="big">${c.c}</span></div>
+     ${manual?`<div class="row"><button class="btn primary" data-om="sent">+1 sent</button><button class="btn" data-om="reply">+1 reply</button></div>`:""}
      <button class="btn" id="ss-end">${st.lock&&c.d<st.target?(Date.now()-endArm<4000?"Tap again to quit early":"End early"):"End session"}</button>`;
     $("#ss-end").onclick=()=>{const c2=sessCount();if(st.lock&&c2.d<st.target&&Date.now()-endArm>4000){endArm=Date.now();draw();return}endSession()};
-    if(c.d>=st.target&&!st.toasted){st.toasted=true;save();toast(`${st.target} dials. Target hit. Keep going or end the session.`);applyLock()}};
+    bar.querySelectorAll("[data-om]").forEach(b=>b.onclick=()=>{S.outreach=S.outreach||[];S.outreach.push({t:Date.now(),d:today(),ch:st.ch,k:b.dataset.om});save();draw();applyLock()});
+    if(c.d>=st.target&&!st.toasted){st.toasted=true;save();toast(`${st.target} done. Target hit. Keep going or end the session.`);applyLock()}};
   draw();sessTick=setInterval(draw,1000);applyLock()}
 function locked(){const st=S.sess;return !!(st&&st.lock&&sessCount().d<st.target)}
 function applyLock(){const on=locked();document.querySelectorAll("nav.tabs a").forEach(a=>{const h=a.getAttribute("href");a.classList.toggle("locked",on&&h!=="#live"&&h!=="#warmup")})}
@@ -1361,6 +1390,8 @@ function renderReps(){const t=today(),L=S.log||[];const td=L.filter(x=>x.d===t);
   const pct=Math.min(100,Math.round(td.length/S.target*100));
   $("#stats").innerHTML=`<div class="stat"><span>Dials today</span><strong>${td.length}</strong><div class="meter"><i style="width:${pct}%"></i></div><span>${pct}% of ${S.target}</span></div>
   <div class="stat"><span>Conversations</span><strong>${cnt(td,convs)}</strong><div class="meter"><i style="width:${Math.min(100,Math.round(cnt(td,convs)/(S.ctarget||5)*100))}%"></i></div><span>of ${S.ctarget||5} target</span></div>
+  <div class="stat"><span>Recorded calls</span><strong>${L.filter(x=>x.rec&&["convo","callback","no","later","meeting"].includes(x.o)).length}</strong><span>score one on Rank</span></div>
+  <div class="stat"><span>Emails / DMs today</span><strong>${(S.outreach||[]).filter(x=>x.d===t&&x.k==="sent").length}</strong><span>${(S.outreach||[]).filter(x=>x.d===t&&x.k==="reply").length} replies</span></div>
   <div class="stat"><span>No's collected</span><strong>${cnt(td,["no"])}</strong></div>
   <div class="stat"><span>Meetings today</span><strong>${cnt(td,["meeting"])}</strong></div>
   <div class="stat"><span>Meetings all-time</span><strong>${cnt(L,["meeting"])}</strong></div>
