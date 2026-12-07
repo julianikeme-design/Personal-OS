@@ -211,6 +211,16 @@ nav.tabs a::before{content:"";display:inline-block;width:7px;height:7px;border-r
 .kbitem summary{cursor:pointer;list-style:none;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .progress{font-size:13px;color:var(--ink2);margin-top:8px}
 
+/* SESSIONS */
+.sessbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--c-live);border-radius:var(--r);padding:12px 16px;margin-bottom:14px}
+.sessbar.on{background:var(--live-soft)}
+.sessbar .big{font-family:var(--mono);font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.prep{display:grid;gap:4px;margin-top:8px}
+.prep label{display:flex;gap:10px;align-items:center;font-size:14px}
+.prep input{width:18px;height:18px}
+.whycard{white-space:pre-wrap;font-family:var(--display);font-size:18px;font-weight:600;line-height:1.4;background:var(--warn-soft);border-radius:10px;padding:14px}
+nav.tabs a.locked{opacity:.35}
+
 /* GUIDE */
 .toc{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
 .toc a{font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:99px;color:var(--ink2);text-decoration:none}
@@ -297,6 +307,12 @@ ol.callouts li{margin:6px 0}
   <div class="newbie" id="newbie" hidden><span><b>New here?</b> Read the guide first. It takes about 5 minutes and shows you what everything does.</span><a class="btn primary sm" href="#guide">Open the guide</a></div>
   <div class="h2row"><h2>Today</h2><span class="small muted" id="today-date"></span></div>
   <p class="lede">Do the five steps in order, from top to bottom. Each one turns green when it's done. Most days take about 25 minutes plus your dialling block.</p>
+  <div class="panel" id="next-sess" style="margin-bottom:14px">
+    <div class="h2row"><div class="eyebrow">Your next calling session</div><span class="small muted" id="ns-ready"></span></div>
+    <div class="grid-ctx" style="margin-top:8px"><label class="f">Day<input type="date" id="ns-date"></label><label class="f">Start time<input type="time" id="ns-time"></label><label class="f">Dials this session<input type="number" id="ns-dials" min="5" max="300"></label></div>
+    <div class="prep" id="ns-prep"></div>
+    <div class="row" style="margin-top:10px"><a class="btn live" href="#live" id="ns-go">Start this session</a><span class="small muted">Set it up the night before, so the morning starts with dialling.</span></div>
+  </div>
   <div class="steps" id="steps"></div>
   <div class="two" style="margin-top:18px">
     <div class="panel"><div class="eyebrow">Last 7 days of dialling</div><div class="week" id="week" style="margin-top:10px"></div><p class="small muted" style="margin:8px 0 0">Green: target hit. Amber: some dials. Grey: none.</p></div>
@@ -310,6 +326,7 @@ ol.callouts li{margin:6px 0}
   <div class="h2row"><h2>Live call</h2>
     <div class="modes" role="group" aria-label="Live mode"><button data-mode="glance">Glance</button><button data-mode="listen">Listen</button><button data-mode="tap">Tap</button></div></div>
   <p class="lede" id="mode-help"></p>
+  <div class="sessbar" id="sessbar"></div>
   <div class="grid-ctx">
     <label class="f">Their name<input type="text" id="cx-name" placeholder="Sarah"></label>
     <label class="f">Course<input type="text" id="cx-course" placeholder="Level 3 Lash course"></label>
@@ -498,6 +515,12 @@ ol.callouts li{margin:6px 0}
       <div class="row"><span class="timer" id="dial-timer">1:00</span><button class="btn live" id="dial-go">Start the 60-second clock</button></div>
     </div>
   </div>
+  <div class="panel" style="margin-top:16px;display:grid;gap:10px">
+    <div class="h2row"><div class="eyebrow">My why: read it before every session</div><button class="btn sm ghost" id="why-edit">Edit</button></div>
+    <p class="small" style="margin:0"><b>First, read your post-it note and your work log from Matt Larsen out loud.</b></p>
+    <div class="whycard" id="why-view"></div>
+    <textarea id="why-text" hidden placeholder="Who you're doing this for. What happens if you don't make the calls. What you're building if you do."></textarea>
+  </div>
   <div class="panel" style="margin-top:16px">
     <div class="eyebrow">Tone trainer: upward vs downward</div>
     <p class="small" style="margin:6px 0">An <b>upward</b> tone rises at the end, like a question: "Is Sarah about↗?" It sounds unsure, like you're asking permission. A <b>downward</b> tone drops at the end, like a full stop: "Is Sarah about↘." It sounds certain, like you're expected. Even a question can end downward.</p>
@@ -655,6 +678,7 @@ ol.callouts li{margin:6px 0}
     <div class="blk"><span class="co">6</span>How nervous were you? 1 2 3 4 5</div>
   </div>
   <ol class="callouts">
+    <li><b>Session bar.</b> Start a calling session with a dial target. It times the session and counts dials and conversations. Tick "Lock the Dojo" and the other pages stay locked until you hit your number; ending early takes two taps. Plan tomorrow's session on Today, with a night-before checklist.</li>
     <li><b>View switch.</b> <b>Glance</b> puts the 16 most common situations on one screen; read a cue, say it in your own words. <b>Listen</b> hears the prospect over speakerphone and shows the response by itself. <b>Tap</b> is the full list by stage, with 1–9 shortcuts and search.</li>
     <li><b>Call details.</b> Fill these in before you dial. Every line uses them, so [name] becomes "Sarah".</li>
     <li><b>The cue.</b> Read the big words, not the paragraph. The paragraph is there if you blank.</li>
@@ -944,7 +968,7 @@ const LEVELS=[
  {n:"Princeps",xp:14000,gate:m=>m.wins>=5?null:`sign ${5-m.wins} more clients`,desc:"5 clients. Latin for 'the first'."},
  {n:"Legend",xp:25000,gate:m=>m.wins>=10&&m.dials>=1000?null:"reach 10 clients and 1,000 dials",desc:"10 clients and 1,000 dials"}
 ];
-const XP_RULES=[["Each dial","5"],["Conversation","+10"],["Every 'no' collected","+10"],["Callback booked","+20"],["Meeting booked","+100"],["Meeting held","+50"],["Nerves rated after a call","+2"],["Showing up (any dials that day)","+10"],["Hitting your daily target","+50"],["Drill card reviewed","2 (5 if you nailed it)"],["Brain game finished","10 + your score"],["Spar call","20 + 3 × score (+30 if booked)"],["Warm-up done","15 (max 2 a day)"],["Transcript mined","10"],["Source added to Knowledge","10"],["Real call or meeting scored","50 + 10 × score"],["Client signed","500"]];
+const XP_RULES=[["Each dial","5"],["Conversation","+10"],["Every 'no' collected","+10"],["Callback booked","+20"],["Meeting booked","+100"],["Meeting held","+50"],["Calling session at target","+30"],["Nerves rated after a call","+2"],["Showing up (any dials that day)","+10"],["Hitting your daily target","+50"],["Drill card reviewed","2 (5 if you nailed it)"],["Brain game finished","10 + your score"],["Spar call","20 + 3 × score (+30 if booked)"],["Warm-up done","15 (max 2 a day)"],["Transcript mined","10"],["Source added to Knowledge","10"],["Real call or meeting scored","50 + 10 × score"],["Client signed","500"]];
 
 const SRC_COLORS={};
 
@@ -985,15 +1009,17 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function fill(t){const c=S.ctx||{};return t.replace(/\[(first name|name)\]/gi,c.name||"[name]").replace(/\[course\]/gi,c.course||"[course]").replace(/\[area\]/gi,c.area||"[area]").replace(/\[day\]/gi,c.day||"[day]").replace(/\[(something real|detail|trigger)\]/gi,c.trig||"[$1]")}
 function hl(t){return esc(fill(t)).replace(/\[([^\]]+)\]/g,'<span style="color:var(--accent);font-weight:600">[$1]</span>')}
-function toast(m){const d=document.createElement("div");d.className="toast";d.textContent=m;document.body.append(d);setTimeout(()=>d.remove(),1800)}
+function toast(m){document.querySelectorAll(".toast").forEach(t=>t.remove());const d=document.createElement("div");d.className="toast";d.textContent=m;document.body.append(d);setTimeout(()=>d.remove(),1800)}
 const today=()=>new Date().toISOString().slice(0,10);
 
 /* ============ ROUTING ============ */
 const VIEWS=["today","live","drill","spar","library","know","warmup","reps","rank","guide"];
-function route(){const h=(location.hash||"#today").slice(1);const v=VIEWS.includes(h)?h:"today";
+function route(){let h=(location.hash||"#today").slice(1);
+  if(typeof locked==="function"&&locked()&&h!=="live"&&h!=="warmup"){const st=S.sess;toast(`Locked in: ${st.target-sessCount().d} dials to go.`);history.replaceState(null,"","#live");h="live"}
+  const v=VIEWS.includes(h)?h:"today";
   VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v});
   document.querySelectorAll("nav.tabs a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+v?"page":"false"));
-  if(v==="drill")drillNext();if(v==="reps")renderReps();if(v==="library")renderLib();if(v==="rank")renderRank();if(v==="today"){renderToday();renderPipe()}if(v==="know")renderKnow();}
+  if(v==="drill")drillNext();if(v==="reps")renderReps();if(v==="library")renderLib();if(v==="rank")renderRank();if(v==="today"){renderToday();renderPipe();renderNext()}if(v==="live")renderSess();if(v==="know")renderKnow();}
 addEventListener("hashchange",route);
 
 /* ============ LIVE ============ */
@@ -1018,7 +1044,7 @@ function renderLive(){
   $("#orgnote").innerHTML=`<b>${esc(o.label)}.</b> Learners: ${esc(o.learner)}. ${esc(o.hook)}<br><b>Ask:</b> “${esc(o.q)}”<br><b>Right now:</b> ${tod}`;
 }
 const MODE_HELP={
- glance:"The 16 situations that come up on most calls, on one screen, with no tapping. Read the big cue and say it in your own words. Keep this up for your first week.",
+ glance:"The situations that come up on most calls, on one screen, with no tapping. Read the big cue and say it in your own words. Keep this up for your first week.",
  listen:"Hands-free. Put the call on speaker near this device and press Start listening. The page hears the prospect and shows the matching response by itself. Nothing is recorded or saved. Speech is turned into text on screen and then discarded.",
  tap:"Tap, or press 1–9, for what they said. Press / to search and Esc to go back to the opener. Read the big cue; the full line underneath is backup."};
 function applyMode(){const m=S.ctx.mode||"glance";
@@ -1051,6 +1077,7 @@ $("#outcomes").addEventListener("click",ev=>{const b=ev.target.closest("[data-ou
   S.log.push({d:today(),t:Date.now(),o:b.dataset.out,org:S.ctx.org||""});save();
   $("#nerves").hidden=["noanswer","vm"].includes(b.dataset.out);
   if(b.dataset.out==="later")openLater();
+  if(S.sess)renderSess();
   $("#reach").hidden=!["convo","callback","no","later"].includes(b.dataset.out);
   const n=S.log.filter(x=>x.d===today()).length;
   toast(b.dataset.out==="meeting"?`Meeting booked. Dial ${n} today.`:b.dataset.out==="no"?`That's one more no collected. Dial ${n}.`:`Logged. Dial ${n} of ${S.target}.`);
@@ -1258,13 +1285,16 @@ ${t.slice(0,4000)}`);
   b.disabled=false});
 
 /* ============ WARM-UP ============ */
-const VOICE=[["Session uniform on: one clean top you keep only for calling, shoes on, face washed.","It doesn't need to be new or expensive. It's a switch that tells your brain it's work time."],["Hum for 20 seconds with your lips closed. Feel the buzz in your chest, not your throat.","This moves your voice down out of your throat."],["Five lip trills (brrrr), sliding from high to low.","This loosens the jaw and the breath."],["Say your opener at half speed, with your hand on your chest.","If your hand doesn't vibrate, you're speaking from your throat. Drop the pitch."],["Stand up for every call.","Your diaphragm works better and you sound more certain."],["Smile before you dial.","People can hear it."]];
+const VOICE=[["Headphones and mic on. Start recording your side of the calls, for learning and content.","Listening back is how you hear your tone. Only record or publish prospects' voices with their permission."],["Optional: cold water on your face, or a cold shower.","A short, sharp discomfort first makes rejection feel smaller. And no scrolling or Netflix right before a session."],["Session uniform on: one clean top you keep only for calling, shoes on, face washed.","It doesn't need to be new or expensive. It's a switch that tells your brain it's work time."],["Hum for 20 seconds with your lips closed. Feel the buzz in your chest, not your throat.","This moves your voice down out of your throat."],["Five lip trills (brrrr), sliding from high to low.","This loosens the jaw and the breath."],["Say your opener at half speed, with your hand on your chest.","If your hand doesn't vibrate, you're speaking from your throat. Drop the pitch."],["Stand up for every call.","Your diaphragm works better and you sound more certain."],["Smile before you dial.","People can hear it."]];
 const REFRAMES=[["Objections mean they're listening.","Someone who objects is engaging with you. Someone who isn't interested just hangs up."],["The gatekeeper is the way, not in the way.","They decide in seconds from what you say, why you're calling and how you sound. Short, true and certain gets put through."],["My voice belongs on this call.","You don't need to sound like them. You need to sound clear and certain. The owner wants enquiries filled, whoever's calling."],["Calling is how I get articulate.","Charlie says cold calling made him fluent: talking under pressure every day teaches you what to say in every situation. Every dial is speaking practice."],["I'm finding, not selling.","Cold calling is marketing. Each call's only job is to find out whether they're a fit. Not winning them is not losing."],["Make more pots.","In the clay pot study, the class told to make as many pots as possible also made the best ones. The learning is in the doing, not the research."],["It's me against me.","Never compare your chapter 1 with someone else's chapter 20. Beat last week's numbers, that's all."],["I'm the doctor, not the beggar.","They have a problem with empty places. You're calling to diagnose it. Doctors ask questions; beggars plead."],["Every no is a rep.","A no isn't a verdict on you. It's the weight on the bar. Collect them."],["They're a person running a small business who's worried about filling a course.","Owners aren't above you. Many of them are as stretched and uncertain as you are."],["I'm qualifying them, not chasing them.","You only want providers who are a fit. You are choosing as much as they are."],["The goal of this call is a calm conversation, not a sale.","Booking a meeting follows from a good conversation, so aim for that."],["In 100 years we'll all be gone. Dial.","Your words. The fear is temporary and the regret would be permanent."]];
 const STUTTER=["Start the first word gently, with an easy breath out first ('…hi, is that Sarah?'). Hard starts trigger blocks.","Pause instead of pushing through. A pause sounds confident; filler and rushing sound nervous.","If you block on a word, swap it: 'enquiries' becomes 'people asking about the course'.","Slow down by 20%. Nerves speed you up, and slower always reads as more senior.","Use the reset line: 'Sorry, let me say that properly.' Then carry on. Nobody minds.","Record your calls if the law and their consent allow it, and listen to one per day. You'll hear you sound better than you feel."];
 $("#voice-checks").innerHTML=VOICE.map((v,i)=>`<label class="check"><input type="checkbox" id="vc${i}"><span><b>${esc(v[0])}</b><br><span class="small muted">${esc(v[1])}</span></span></label>`).join("");
 const TONE=["Hi, is Sarah about","Julian","Learner enquiries for your January course","Would Tuesday at ten work for you","The pilot is fourteen days, on one course"];
 $("#tone-pairs").innerHTML=TONE.map((t,i)=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0"><span>${esc(t)}</span><span class="row"><button class="btn sm ghost" data-tone="${i}" data-dir="up">Hear ↗ upward</button><button class="btn sm" data-tone="${i}" data-dir="down">Hear ↘ downward</button></span></div>`).join("");
 $("#tone-pairs").addEventListener("click",e=>{const b=e.target.closest("[data-tone]");if(!b)return;const t=TONE[+b.dataset.tone];speak(b.dataset.dir==="up"?t+"?":t+".","buttery")});
+function renderWhy(){const t=(S.why||"").trim();$("#why-view").textContent=t||"Write your why here: who you're doing this for, what happens if you don't make the calls, and what you're building if you do.";$("#why-view").style.opacity=t?1:.6}
+$("#why-edit").addEventListener("click",()=>{const ta=$("#why-text"),editing=!ta.hidden;if(editing){S.why=ta.value;save();ta.hidden=true;$("#why-view").hidden=false;$("#why-edit").textContent="Edit";renderWhy()}else{ta.value=S.why||"";ta.hidden=false;$("#why-view").hidden=true;$("#why-edit").textContent="Save";ta.focus()}});
+renderWhy();
 $("#reframes").innerHTML=REFRAMES.map(r=>`<div class="reframe">${esc(r[0])}<small>${esc(r[1])}</small></div>`).join("");
 $("#stutter").innerHTML=STUTTER.map(s=>`<li>${esc(s)}</li>`).join("");
 let breathT=null;$("#breath-go").addEventListener("click",()=>{const b=$("#breath");if(breathT){clearInterval(breathT);breathT=null;b.textContent="Ready";b.classList.remove("in");$("#breath-go").textContent="Start breathing";return}
@@ -1275,6 +1305,38 @@ let dialT=null;$("#dial-go").addEventListener("click",()=>{clearInterval(dialT);
 
 document.addEventListener("click",e=>{const b=e.target.closest("[data-mtg]");if(!b)return;S.mtg=S.mtg||[];S.mtg.push({t:Date.now(),d:today(),held:b.dataset.mtg==="held"});save();
   toast(b.dataset.mtg==="held"?"Meeting held. That's the one that counts.":"No-show logged. Send a reschedule message today.");renderGame(true)});
+
+/* ============ SESSIONS ============ */
+const PREP=[["list","Call list ready: numbers picked, a trigger noted for each"],["phone","Calling phone charged, headphones and mic ready"],["tab","Call Dojo open on Live call, call details filled in"],["uniform","Session uniform laid out"],["excuses","Water poured, toilet before you start"],["away","Personal phone in another room. No scrolling before"],["why","Post-it note and Matt Larsen work log ready to read"]];
+function tomorrow(){const d=new Date();d.setDate(d.getDate()+1);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+function nextS(){S.next=S.next||{date:tomorrow(),time:"08:00",dials:S.target||20,prep:{}};return S.next}
+function renderNext(){const n=nextS();$("#ns-date").value=n.date;$("#ns-time").value=n.time;$("#ns-dials").value=n.dials;
+  $("#ns-prep").innerHTML=PREP.map(([k,t])=>`<label><input type="checkbox" data-prep="${k}" ${n.prep[k]?"checked":""}> ${esc(t)}</label>`).join("");
+  const done=PREP.filter(([k])=>n.prep[k]).length;const d=new Date(n.date+"T12:00:00");
+  $("#ns-ready").textContent=`${d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})} at ${n.time} · ${n.dials} dials · ready ${done}/${PREP.length}`}
+["date","time","dials"].forEach(k=>$("#ns-"+k).addEventListener("change",e=>{const n=nextS();n[k]=k==="dials"?Math.max(5,+e.target.value||20):e.target.value;save();renderNext()}));
+$("#ns-prep").addEventListener("change",e=>{const k=e.target.dataset.prep;if(!k)return;nextS().prep[k]=e.target.checked;save();renderNext()});
+$("#ns-go").addEventListener("click",()=>{setTimeout(()=>startSession(nextS().dials,false),50)});
+let sessTick=null;
+function sessCount(){const st=S.sess;if(!st)return {d:0,c:0};const L=(S.log||[]).filter(x=>x.t>=st.start);return {d:L.length,c:L.filter(x=>["convo","callback","no","later","meeting"].includes(x.o)).length}}
+function startSession(target,lock){S.sess={start:Date.now(),target:target||S.target||20,lock:!!lock};save();location.hash="live";renderSess()}
+function endSession(){const st=S.sess;if(!st)return;const c=sessCount();S.sessions=S.sessions||[];S.sessions.push({start:st.start,end:Date.now(),dials:c.d,convs:c.c,target:st.target,lock:st.lock,hit:c.d>=st.target});
+  S.sess=null;S.next={date:tomorrow(),time:nextS().time,dials:nextS().dials,prep:{}};save();renderSess();applyLock();toast(c.d>=st.target?`Session done: ${c.d} dials. That's a full set.`:`Session ended at ${c.d} dials. Logged. Next one's planned for tomorrow.`);renderGame(true)}
+let endArm=0;
+function renderSess(){const bar=$("#sessbar");clearInterval(sessTick);const st=S.sess;
+  if(!st){bar.classList.remove("on");bar.innerHTML=`<div><b>Calling session</b><div class="small muted">A full set, not dabbling. Dials logged during the session count towards it.</div></div>
+    <div class="row"><label class="row small">Dials <input type="number" id="ss-target" value="${nextS().dials}" min="5" max="300" style="width:70px"></label><label class="row small"><input type="checkbox" id="ss-lock"> Lock the Dojo until I hit it</label><button class="btn live" id="ss-start">Start session</button></div>`;
+    $("#ss-start").onclick=()=>startSession(+$("#ss-target").value||20,$("#ss-lock").checked);applyLock();return}
+  bar.classList.add("on");const why=(S.why||"").split("\n").find(l=>l.trim())||"";
+  const draw=()=>{const c=sessCount(),ms=Date.now()-st.start,mm=Math.floor(ms/60000),ss=Math.floor(ms/1000)%60;
+    bar.innerHTML=`<div><div class="small muted">Session ${st.lock?"· locked":""}${why?` · ${esc(why.slice(0,80))}`:""}</div><span class="big">${mm}:${String(ss).padStart(2,"0")}</span></div>
+     <div><div class="small muted">Dials</div><span class="big">${c.d}/${st.target}</span></div><div><div class="small muted">Conversations</div><span class="big">${c.c}</span></div>
+     <button class="btn" id="ss-end">${st.lock&&c.d<st.target?(Date.now()-endArm<4000?"Tap again to quit early":"End early"):"End session"}</button>`;
+    $("#ss-end").onclick=()=>{const c2=sessCount();if(st.lock&&c2.d<st.target&&Date.now()-endArm>4000){endArm=Date.now();draw();return}endSession()};
+    if(c.d>=st.target&&!st.toasted){st.toasted=true;save();toast(`${st.target} dials. Target hit. Keep going or end the session.`);applyLock()}};
+  draw();sessTick=setInterval(draw,1000);applyLock()}
+function locked(){const st=S.sess;return !!(st&&st.lock&&sessCount().d<st.target)}
+function applyLock(){const on=locked();document.querySelectorAll("nav.tabs a").forEach(a=>{const h=a.getAttribute("href");a.classList.toggle("locked",on&&h!=="#live"&&h!=="#warmup")})}
 
 /* ============ PIPELINE ============ */
 const ym=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;
@@ -1345,7 +1407,7 @@ function metrics(){const L=S.log||[],c=o=>L.filter(x=>o.includes(x.o)).length;
     sparObj:last5.length>=3?last5.reduce((a,b)=>a+b,0)/last5.length:0,spars:sp,rev:S.rev||{n:0,nailed:0},
     warm:Object.values(warmDays).reduce((a,b)=>a+b,0),games:S.games||{done:0,pts:0},mined:S.mined||0,kb:(S.kb||[]).length,evals:allEvals(),wins:(S.wins||[]).length,
     mastered:Object.values(S.srs).filter(r=>r.box>=4).length,masteredBase:BASE.filter(b=>(S.srs[b[0]]||{}).box>=4).length};}
-function xpOf(m){return (S.mtg||[]).filter(x=>x.held).length*50+m.dials*5+m.convo*10+m.nos*10+m.callbacks*20+m.later*20+m.meetings*100+m.nv*2+m.days*10+m.daysHit*50
+function xpOf(m){return (S.sessions||[]).filter(x=>x.hit).length*30+(S.mtg||[]).filter(x=>x.held).length*50+m.dials*5+m.convo*10+m.nos*10+m.callbacks*20+m.later*20+m.meetings*100+m.nv*2+m.days*10+m.daysHit*50
   +m.rev.n*2+m.rev.nailed*3+(m.games.done||0)*10+(m.games.pts||0)+m.spars.reduce((a,s)=>a+20+3*(+s.overall||0)+(s.booked?30:0),0)+m.warm*15+m.mined*10+m.kb*10
   +m.evals.reduce((a,e)=>a+50+10*(+e.overall||0),0)+m.wins*500}
 function levelOf(m,xp){let lv=0,blocked=null;
@@ -1360,7 +1422,7 @@ const BADGES=[
  ["Early Bird","Dialled before 9am",m=>m.early],["Steady Voice","Rated your nerves 1 or 2 on a real call",m=>m.calm],
  ["Sparring Partner","First spar",m=>m.spars.length>=1],["Sharp","Scored 8+ on a spar",m=>m.spars.some(s=>s.overall>=8)],["Survived Brutal","Booked a meeting on Brutal",m=>m.spars.some(s=>s.diff===3&&s.booked)],["Dojo Regular","25 spars",m=>m.spars.length>=25],
  ["Memory Palace","100 drill reviews",m=>m.rev.n>=100],["Line Master","25 lines mastered",m=>m.mastered>=25],["Encyclopedia","Every core line mastered",m=>m.masteredBase>=BASE.length],
- ["Magpie","Mined a transcript",m=>m.mined>=1],["Librarian","5 sources in your knowledge bank",m=>m.kb>=5],["Brain Trainer","10 brain games played",m=>(m.games.done||0)>=10],["Speed Demon","Cleared Match in under 30 seconds",m=>!!m.games.matchBest&&m.games.matchBest<30],["Ritual","5 warm-ups",m=>m.warm>=5],["Mirror","Had a real call or meeting scored",m=>m.evals.length>=1]];
+ ["Magpie","Mined a transcript",m=>m.mined>=1],["Full Set","Finished a calling session at target",m=>(S.sessions||[]).some(x=>x.hit)],["Locked In","Finished a locked session",m=>(S.sessions||[]).some(x=>x.hit&&x.lock)],["Librarian","5 sources in your knowledge bank",m=>m.kb>=5],["Brain Trainer","10 brain games played",m=>(m.games.done||0)>=10],["Speed Demon","Cleared Match in under 30 seconds",m=>!!m.games.matchBest&&m.games.matchBest<30],["Ritual","5 warm-ups",m=>m.warm>=5],["Mirror","Had a real call or meeting scored",m=>m.evals.length>=1]];
 function renderGame(check){const m=metrics(),xp=xpOf(m),{lv}=levelOf(m,xp),cur=LEVELS[lv],nx=LEVELS[lv+1];
   const pct=nx?Math.min(100,Math.max(0,Math.round((xp-cur.xp)/(nx.xp-cur.xp)*100))):100;
   $("#lvl-pill").innerHTML=`<b>${lv+1}</b><span>${cur.n}</span><span class="mini"><i style="width:${pct}%"></i></span>`;
