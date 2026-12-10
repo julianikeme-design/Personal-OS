@@ -342,6 +342,10 @@ ol.callouts li{margin:6px 0}
     <div id="ms-form" hidden style="margin-top:8px"><div class="grid-ctx"><label class="f">When I reach<input type="number" id="ms-n" min="1" max="100"></label><label class="f">of these<select id="ms-what"><option value="meetings">meetings booked</option><option value="held">meetings held</option><option value="wins">clients signed</option></select></label></div><label class="f" style="margin-top:8px">I'll do this<input type="text" id="ms-text"></label><button class="btn primary sm" type="button" id="ms-save" style="margin-top:8px">Save</button></div>
   </div>
   <div class="steps" id="steps"></div>
+  <div class="panel" style="margin-top:16px"><div class="h2row"><div class="eyebrow">Rule of 100: 100 outreach actions a day, for 100 days</div><label class="row small">Daily target <input type="number" id="r100-t" min="10" max="300" style="width:70px"></label></div>
+    <div id="r100" style="margin-top:8px"></div>
+    <div class="row" style="margin-top:8px"><button class="btn sm" type="button" data-r100="1">+1 other (warm message, post, comment)</button><button class="btn sm" type="button" data-r100="5">+5</button><button class="btn sm ghost" type="button" data-r100="-1">−1</button></div>
+    <p class="small muted" style="margin:8px 0 0">From $100M Leads. Dials and emails or DMs logged in Live call count automatically; add anything else here. Fit it round your job: split it across your windows, and set a lower target while you're part-time. The point is the streak, not the number.</p></div>
   <div class="two" style="margin-top:18px">
     <div class="panel"><div class="eyebrow">Last 7 days of dialling</div><div class="week" id="week" style="margin-top:10px"></div><p class="small muted" style="margin:8px 0 0">Green: target hit. Amber: some dials. Grey: none.</p></div>
     <div class="panel"><div class="eyebrow">Your weakest skill right now</div><div id="focus" style="margin-top:8px"></div></div>
@@ -610,6 +614,29 @@ ol.callouts li{margin:6px 0}
       <label class="f">Website or about text (optional, paste)<textarea id="pf-about" style="min-height:60px"></textarea></label>
       <button class="btn" id="pf-pack">Build a script pack from my business</button>
     </div>
+  </div>
+  <div class="panel" style="margin-top:16px" id="ofr-panel">
+    <div class="h2row"><div class="eyebrow">Offer builder: make it so good they feel daft saying no</div><span class="small muted" id="ofr-saved"></span></div>
+    <p class="small muted" style="margin:6px 0 10px">From $100M Offers and $100M Money Models. Fill it in once, then sharpen it after every meeting. It saves as you type. Only real things: real proof, real bonuses, real dates.</p>
+    <div class="eyebrow" style="margin-top:4px">1 · Value equation: raise the top two, shrink the bottom two</div>
+    <div class="grid-ctx" style="margin-top:6px"><label class="f">Dream outcome, in their words<textarea data-ok="dream" placeholder="e.g. Every [course] intake full, without me chasing enquiries at 9pm"></textarea></label><label class="f">Why they'll believe it will happen (proof)<textarea data-ok="likely" placeholder="e.g. Diverse Creative: 608 enrolments against a target of 125. A test enquiry on their own course."></textarea></label><label class="f">How fast they see the first win<textarea data-ok="time" placeholder="e.g. Every new enquiry answered within minutes from week one"></textarea></label><label class="f">What they no longer have to do<textarea data-ok="effort" placeholder="e.g. No chasing, no ad accounts to learn, one 30-minute call a month"></textarea></label></div>
+    <div class="eyebrow" style="margin-top:12px">2 · Grand Slam: every problem, a fix for each</div>
+    <div class="grid-ctx" style="margin-top:6px"><label class="f">Every obstacle before, during and after (one per line)<textarea data-ok="probs" style="min-height:90px" placeholder="Not enough enquiries&#10;Enquiries answered too late&#10;Learners go quiet after the price&#10;No time to follow up"></textarea></label><label class="f">Your fix for each (same order)<textarea data-ok="fixes" style="min-height:90px"></textarea></label><label class="f">Bonuses (each kills one obstacle; only real ones)<textarea data-ok="bonus"></textarea></label><label class="f">Honest urgency or scarcity (intake dates, your real capacity)<textarea data-ok="urg" placeholder="e.g. The September intake opens in 6 weeks. I take on two new providers a month."></textarea></label></div>
+    <div class="grid-ctx" style="margin-top:6px"><label class="f">Guarantee<select data-ok="gtype"><option value="">Not decided yet</option><option value="anti">None, said openly (anti-guarantee: mo8)</option><option value="action">Action-based: do X, Y, Z and if it doesn't work, we keep going free / refund</option><option value="perf">Performance: hit a number or money back</option><option value="uncond">Unconditional refund in the first N days</option></select></label><label class="f">Guarantee wording (exact, only what you'd honour)<textarea data-ok="gtext"></textarea></label><label class="f">Name (M-A-G-I-C: reason, who, goal, time, container)<input data-ok="name" placeholder="e.g. 90-Day Full Intake Sprint for Beauty Academies"></label></div>
+    <div class="eyebrow" style="margin-top:12px">3 · Money model: the order you sell in</div>
+    <div class="grid-ctx" style="margin-top:6px"><label class="f">Attraction (gets strangers in)<textarea data-ok="m1" placeholder="e.g. Free enquiry check: a test enquiry plus a comparison with the market"></textarea></label><label class="f">Core offer<textarea data-ok="m2" placeholder="e.g. Full Intake retainer"></textarea></label><label class="f">Upsell (the next problem the core creates)<textarea data-ok="m3"></textarea></label><label class="f">Downsell (fewer features or easier payments, same promise)<textarea data-ok="m4" placeholder="e.g. One course instead of three; half now, half after month one"></textarea></label><label class="f">Continuity (why they keep paying)<textarea data-ok="m5"></textarea></label></div>
+    <div id="ofr-check" class="small" style="margin-top:10px"></div>
+  </div>
+  <div class="two" style="margin-top:16px">
+    <div class="panel"><div class="eyebrow">Best-customer finder</div>
+      <p class="small" style="margin:8px 0">From Lost Chapters ("Your First Avatar"). Ask every client these, sort by who pays most and stays longest, and keep the 3–5 things the top 20% share. Then only call people who match.</p>
+      <ol class="small" style="margin:0;padding-left:20px;display:grid;gap:3px"><li><b>Who they are:</b> provider type, owner or manager, area, solo or partnered, years running.</li><li><b>Numbers before and now:</b> courses, learners per intake, enquiries a month, price per course, staff.</li><li><b>What they wanted:</b> the goal and the problem when they said yes.</li><li><b>How they bought:</b> the main reason, the trigger, what they read or watched first, how long from first contact to yes, referred or cold.</li></ol>
+      <label class="f" style="margin-top:8px">The 3–5 things my best clients share<textarea data-ok="avatar" placeholder="e.g. Owner-run, 2+ courses, an intake within 8 weeks, answers enquiries themselves"></textarea></label>
+      <p class="small muted" style="margin:6px 0 0">You earn more because of who they are, not who you are: the same work is worth more to a provider with bigger intakes. Copy your list into "Who you call" above when it's settled.</p></div>
+    <div class="panel"><div class="eyebrow">Writing rules for texts, emails and scripts</div>
+      <p class="small" style="margin:8px 0">Hormozi's own eight. Use them on every message you send a prospect.</p>
+      <ol class="small" style="margin:0;padding-left:20px;display:grid;gap:3px"><li><b>Simple words</b> a 9-year-old gets. "We find you learners", not "we leverage acquisition channels".</li><li><b>Present tense:</b> "when you send", not "when you're sending".</li><li><b>Active:</b> "we answer every enquiry", not "every enquiry is answered".</li><li><b>Strong verbs, few adverbs.</b> Cut very, really, super, actually, just.</li><li><b>Short sentences:</b> one comma. Two commas? Split it.</li><li><b>Say what to do:</b> "keep going", not "don't stop".</li><li><b>No repeats:</b> "at the same time" already means simultaneously.</li><li><b>Cut any word</b> that doesn't change the meaning.</li></ol>
+      <p class="small muted" style="margin:6px 0 0">Spar → Clarity check marks your spoken version the same way.</p></div>
   </div>
   <div class="panel" id="kb-review" style="margin-top:16px" hidden></div>
   <div class="eyebrow" style="margin-top:22px">Your knowledge bank</div>
@@ -1297,7 +1324,16 @@ const BASE=[
 ["hz28","close","(Meeting) Best case, worst case","Let's play it out. Best case: [course] fills and you stop chasing enquiries. Worst case: [the honest worst case, e.g. you do the minimum term and leave]. Does that feel like a bet worth taking?",[],"Only state a worst case that's true. No guarantee unless we actually have one (it's on your checklist).","Hormozi S (best/worst)","meeting"],
 ["hz29","close","(Meeting) Ask again after each concern","Does that sort that worry out? … Great, shall we get you started?",[],"Looping: answer the concern, then ask again. Ask most, but stop the moment they say yes.","Hormozi S (looping)","meeting"],
 ["hz30","obj","(Meeting) We tried an agency and it didn't work","That's fair, and I'd be wary too. Don't let one bad agency cost you twice: once when it didn't work, and again by stopping you trying something that might.",[],"Burn you twice. Acknowledge first; never knock the old agency.","Hormozi S","meeting"],
-["hz31","obj","(Meeting) 'Can we just do part of it?'","We can, but change the ingredients and you change the result. Which part worries you?",[],"Details are where deals die: find the reason behind the request and work on that.","Hormozi S (details)","meeting"]
+["hz31","obj","(Meeting) 'Can we just do part of it?'","We can, but change the ingredients and you change the result. Which part worries you?",[],"Details are where deals die: find the reason behind the request and work on that.","Hormozi S (details)","meeting"],
+["hz40","close","(Meeting) Menu: unsell first","You don't need [what they don't need, e.g. more ads, if enquiries already come in]. What you do need is every enquiry answered fast and chased until they enrol.",[],"Unselling: telling them what they don't need makes the rest believable. Only unsell what's genuinely not needed.","Money Models (menu upsell)","meeting"],
+["hz41","close","(Meeting) Prescribe, then A or B","For you I'd start with [course]. Would you rather start now, or line it up for the [month] intake?",[],"Prescribe one thing, then ask a preference, not a yes or no. Either answer moves forward.","Money Models (A/B)","meeting"],
+["hz42","close","(Meeting) Make yes easy","Shall I send the agreement to this email, or is there a better one?",[],"The B2B version of 'card on file': you ask how, not whether. Only once they've said yes in substance.","Money Models (card on file)","meeting"],
+["hz43","obj","(Meeting) It's too much","Is it the total, or paying it all at the start?",["(Up front) We can do half now and half after the first month.","(Total) Do you still want [course] full? … Then let's find a way to start."],"Payment-plan downsell: 'too much' usually means 'too much up front'. Change how they pay before you change what they get. Only offer terms you've decided.","Money Models (payment plan)","meeting"],
+["hz44","obj","(Meeting) Still too much","Instead of all three courses, how about we start with just [course]? You'd pay less and add the others once it's working.",[],"Feature downsell: take something away, lower the price, ask 'how about now?'. Many re-upsell themselves once they see what they'd lose.","Money Models (feature downsell)","meeting"],
+["hz45","close","(Meeting) Full price first, then the reward for paying ahead","It's £[price] a month. If you'd rather pay the first [3] months up front, it's £[lower].",[],"Reward paying ahead instead of punishing spreading it. Call it a prepayment discount, never 'pay in full'. Only if you've decided to offer it.","Money Models (payment plan)","meeting"],
+["hz46","next","(After they sign) The next real problem","Once every enquiry's answered within minutes, the next bottleneck is usually [X]. Want me to look after that too?",[],"Classic upsell: solve the next problem the moment they see it. Only if it's real and you can deliver it.","Money Models (classic upsell)","meeting"],
+["hz47","op","(Warm outreach to someone you know) A-C-A message","Hi [name], saw [their news]. Congrats, that's brilliant. Quick one: do you know anyone who runs courses and wants more learners?",[],"Acknowledge, compliment, ask. People you know first: easiest yeses and referrals. Personal contacts only; it's a message, not a broadcast.","$100M Leads (warm outreach)","all"],
+["hz48","op","(Lead magnet) Offer the free enquiry check","I can do a free check: I'll send a test enquiry for your [course] and show you how quickly it gets answered against the market. No catch. Want it?",[],"A good lead magnet exposes a problem your paid offer solves. Only offer it if you'll really do it and send the result.","Lost Chapters (expose a hole)","all"]
 ];
 
 const ORGS={
@@ -1403,7 +1439,7 @@ function route(){let h=(location.hash||"#today").slice(1);
   const v=VIEWS.includes(h)?h:"today";
   VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v});
   document.querySelectorAll("nav.tabs a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+v?"page":"false"));
-  if(v==="drill")drillNext();if(v==="reps")renderReps();if(v==="library")renderLib();if(v==="rank")renderRank();if(v==="today"){renderToday();renderPipe();renderNext();renderMS();try{renderKill();renderBook()}catch(e){}}if(v==="live"){renderSess();renderCalc();renderCore()}if(v==="know")renderKnow();if(v==="warmup")renderRitual();}
+  if(v==="drill")drillNext();if(v==="reps")renderReps();if(v==="library")renderLib();if(v==="rank")renderRank();if(v==="today"){renderToday();renderPipe();renderNext();renderMS();try{renderKill();renderBook();renderR100()}catch(e){}}if(v==="live"){renderSess();renderCalc();renderCore()}if(v==="know"){renderKnow();try{renderOfr()}catch(e){}}if(v==="warmup")renderRitual();}
 addEventListener("hashchange",route);
 
 /* ============ LIVE ============ */
@@ -2367,6 +2403,23 @@ function renderPB(){const el=$("#pb");if(!el)return;const L=S.log||[],cv=["convo
   const MT=S.mtg||[],held=MT.filter(x=>x.held).length,sr=MT.length>=5?Math.round(100*held/MT.length)+"%":"after 5 meetings";
   const tile=(lab,now,b)=>`<div class="stat"${b&&now>b?' style="background:var(--good-soft)"':""}><span>${lab} today</span><strong>${now}</strong><span>best ${b||"none yet"}</span></div>`;
   el.innerHTML=tile("Dials",td.d,best("d"))+tile("Conversations",td.c,best("c"))+tile("Meetings booked",td.m,best("m"))+`<div class="stat"><span>Best week of dials</span><strong>${Math.max(0,...Object.values(wk))}</strong></div><div class="stat"><span>Show rate</span><strong>${sr}</strong><span>held ÷ meetings logged</span></div>`}
+
+
+/* Offer builder + Rule of 100 */
+function renderOfr(){S.offerkit=S.offerkit||{};const O=S.offerkit;document.querySelectorAll("[data-ok]").forEach(el=>{if(document.activeElement!==el)el.value=O[el.dataset.ok]||""});
+  const el=$("#ofr-check");if(!el)return;const need=[["dream","dream outcome"],["likely","proof"],["time","time to first win"],["effort","what they no longer do"],["probs","problem list"],["fixes","fixes"],["gtype","guarantee decision"],["m1","attraction offer"]].filter(([k])=>!(O[k]||"").trim());
+  const p=(O.probs||"").split("\n").filter(x=>x.trim()).length,f=(O.fixes||"").split("\n").filter(x=>x.trim()).length;
+  el.innerHTML=need.length?`<b>Still to fill:</b> ${need.map(x=>x[1]).join(", ")}.`:`<b style="color:var(--good)">Every part filled.</b> Say the whole offer out loud in under two minutes (Spar → Clarity check).`;
+  if(p&&f<p)el.innerHTML+=` <span class="muted">${p-f} problem${p-f>1?"s have":" has"} no fix yet.</span>`}
+document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.ok;if(!k)return;S.offerkit=S.offerkit||{};S.offerkit[k]=e.target.value;save();const sv=$("#ofr-saved");if(sv)sv.textContent="Saved";renderOfr()});
+document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.ok;if(!k)return;S.offerkit=S.offerkit||{};S.offerkit[k]=e.target.value;save();renderOfr()});
+function r100today(){const t=today();return (S.log||[]).filter(x=>x.d===t).length+(S.outreach||[]).filter(x=>x.d===t&&x.k==="sent").length+((S.r100||{})[t]||0)}
+function renderR100(){const el=$("#r100");if(!el)return;S.r100t=S.r100t||100;const ti=$("#r100-t");if(document.activeElement!==ti)ti.value=S.r100t;
+  const n=r100today(),pct=Math.min(100,Math.round(n/S.r100t*100));if(!S.r100start&&n>0){S.r100start=today();save()}
+  const st=S.r100start;let day=0,hit=0;if(st){day=Math.floor((new Date(today()+"T12:00")-new Date(st+"T12:00"))/864e5)+1;const D={};(S.log||[]).forEach(x=>D[x.d]=(D[x.d]||0)+1);(S.outreach||[]).filter(x=>x.k==="sent").forEach(x=>D[x.d]=(D[x.d]||0)+1);Object.entries(S.r100||{}).forEach(([d,v])=>D[d]=(D[d]||0)+v);hit=Object.entries(D).filter(([d,v])=>d>=st&&v>=S.r100t).length}
+  el.innerHTML=`<div class="row" style="gap:10px;align-items:baseline"><b style="font-size:22px">${n}</b><span class="small muted">of ${S.r100t} today</span>${st?`<span class="chip">Day ${Math.min(day,100)} of 100 · target hit on ${hit} day${hit===1?"":"s"}</span>`:`<span class="small muted">Your 100 days start with your first action.</span>`}</div><div class="meter" style="margin-top:6px"><i style="width:${pct}%"></i></div>`}
+$("#r100-t").addEventListener("change",e=>{S.r100t=Math.max(10,+e.target.value||100);save();renderR100()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-r100]");if(!b)return;S.r100=S.r100||{};const t=today();S.r100[t]=Math.max(0,(S.r100[t]||0)+(+b.dataset.r100));save();renderR100()});
 
 /* ============ KNOWLEDGE ============ */
 const PF=["name","biz","offer","icp","goal","voice","never","about"];
