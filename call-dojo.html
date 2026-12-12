@@ -378,6 +378,7 @@ ol.callouts li{margin:6px 0}
     <div class="modes" role="group" aria-label="Live mode"><button data-mode="glance">Glance</button><button data-mode="listen">Listen</button><button data-mode="tap">Tap</button></div></div>
   <p class="lede" id="mode-help"></p>
   <div class="sessbar" id="sessbar"></div>
+  <div class="panel" id="ot-live" style="margin-bottom:14px"></div>
   <div class="grid-ctx">
     <label class="f">Their name<input type="text" id="cx-name" placeholder="Sarah"></label>
     <label class="f">Receptionist's name<input type="text" id="cx-gk" placeholder="e.g. Virginia (greet them by name next time)"></label>
@@ -845,6 +846,7 @@ ol.callouts li{margin:6px 0}
     <div class="eyebrow">How XP is earned</div>
     <div class="xpfeed" id="xprules" style="margin-top:8px"></div>
   </div>
+  <div class="panel" id="ot-lab" style="margin-top:16px"></div>
 </section>
 
 <!-- GUIDE -->
@@ -1424,7 +1426,11 @@ const BASE=[
 ["nq12", "disc", "(Meeting) How important", "How important is it for you to sort this?", ["Why now, though?"], "Qualifying: check it matters before you walk them through anything.", "Jeremy Miner NEPQ (adapted)", "meeting"],
 ["nq13", "close", "(Meeting) Move to your walk-through", "Based on what you told me, what we do could actually help. Because you said [goal], and [problem], and it's left you feeling [their word].", ["With your permission, I can go over how we'd handle that. Would that help?"], "Transition: their words, their problem, their feeling. Then ask permission.", "Jeremy Miner NEPQ (adapted)", "meeting"],
 ["nq14", "close", "(Meeting) Ask for the decision", "Do you feel this could be the answer for you?", ["Why do you feel it is?", "Which part do you think would help most?"], "Commitment question: they say why it's right, not you.", "Jeremy Miner NEPQ (adapted)", "meeting"],
-["nq15", "disc", "(Meeting) Budget, honestly", "Roughly what do you set aside for marketing each intake?", [], "Honest swap for personal income questions. Meetings only, never on a cold call.", "Jeremy Miner NEPQ (adapted)", "meeting"]
+["nq15", "disc", "(Meeting) Budget, honestly", "Roughly what do you set aside for marketing each intake?", [], "Honest swap for personal income questions. Meetings only, never on a cold call.", "Jeremy Miner NEPQ (adapted)", "meeting"],
+["bd1", "op", "(Opener test) Not expecting my call", "[Name]? It's Julian. I know you weren't expecting my call. Have you got 30 seconds, or would you rather hang up?", [], "Brandon's 4th place (78%). Gives them control, so they don't fight for it.", "Brandon's opener study (adapted)", "cold"],
+["bd2", "op", "(Opener test) Before you hang up", "[Name]? It's Julian. Before you hang up, I was hoping to ask you something really quick. Would that be okay?", [], "Brandon's 2nd place (85%). Gets ahead of the urge to hang up, then asks permission.", "Brandon's opener study (adapted)", "cold"],
+["bd3", "op", "(Opener test) Would you hate me", "[Name]? It's Julian. Would you hate me if I asked you something really quick?", [], "Brandon's 3rd place (81%). Hard to say 'yes, I'd hate you'.", "Brandon's opener study (adapted)", "cold"],
+["bd4", "op", "(Opener test) Don't think we've spoken", "[Name]? It's Julian. I don't think we've spoken before. Do you want to hang up, or can I tell you why I called?", [], "Brandon's 5th place (76%). Curiosity plus their choice. His 1st place (89%) is op38, 'You're going to hate me'.", "Brandon's opener study (adapted)", "cold"]
 ];
 
 const ORGS={
@@ -1530,8 +1536,67 @@ function route(){let h=(location.hash||"#today").slice(1);
   const v=VIEWS.includes(h)?h:"today";
   VIEWS.forEach(x=>{$("#v-"+x).hidden=x!==v});
   document.querySelectorAll("nav.tabs a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+v?"page":"false"));
-  if(v==="drill")drillNext();if(v==="reps")renderReps();if(v==="library")renderLib();if(v==="rank")renderRank();if(v==="today"){renderToday();renderPipe();renderNext();renderMS();try{renderKill();renderBook();renderR100()}catch(e){}}if(v==="live"){renderSess();renderCalc();renderCore()}if(v==="know"){renderKnow();try{renderOfr()}catch(e){}}if(v==="warmup")renderRitual();}
+  if(v==="drill")drillNext();if(v==="reps")renderReps();if(v==="library")renderLib();if(v==="rank")renderRank();if(v==="today"){renderToday();renderPipe();renderNext();renderMS();try{renderKill();renderBook();renderR100()}catch(e){}}if(v==="live"||v==="rank"){try{renderOT()}catch(e){}}if(v==="live"){renderSess();renderCalc();renderCore()}if(v==="know"){renderKnow();try{renderOfr()}catch(e){}}if(v==="warmup")renderRitual();}
 addEventListener("hashchange",route);
+
+
+/* ============ OPENER TEST ============ */
+const OT_BLOCK=50,OT_MIN=30;
+const OT_KINDS={open:"First line",second:"Second line",vm:"Voicemail"};
+const OT_BANK=[["mine","open"],["jm1","open"],["jm15","open"],["jm12","open"],["mc15","open"],["bd2","open"],["op38","open"],["bd3","open"],["bd1","open"],["bd4","open"],["op35","open"],["op10","open"],["op11","open"],["op12","open"],["op13","open"],["op14","open"],["op16","open"],["op17","open"],["op18","open"],["op21","open"],["op22","open"],["op23","open"],["op24","open"],["op25","open"],["op26","open"],["op27","open"],["op28","open"],["op30","open"],["op31","open"],["op32","open"],["op33","open"],["op34","open"],["op37","open"],["nq1","second"],["jm2","second"],["nq2","second"],["nq5","vm"],["mc11","vm"]];
+function otS(){S.ot=S.ot||{log:[],cur:{},notes:{},custom:[],mine:"",cph:10,kind:"open"};const o=S.ot;o.log=o.log||[];o.cur=o.cur||{};o.notes=o.notes||{};o.custom=o.custom||[];o.cph=o.cph||10;o.kind=o.kind||"open";return o}
+function otItems(kind){const o=otS(),byId=Object.fromEntries(BASE.map(c=>[c[0],c]));
+  const base=OT_BANK.filter(b=>b[1]===kind).map(([id])=>id==="mine"?{id,kind,label:"My script (your final opener)",text:o.mine||"Paste your final opener in the Opener lab (Rank page)."}:byId[id]?{id,kind,label:byId[id][2],text:byId[id][3]}:null).filter(Boolean);
+  return base.concat(o.custom.filter(c=>c.kind===kind))}
+function otStats(id){const L=otS().log.filter(l=>l.id===id),n=L.length,conv=L.filter(l=>l.r!=="hang"&&l.r!=="left").length,book=L.filter(l=>l.r==="book"||l.r==="cb").length,held=L.filter(l=>l.held).length,won=L.filter(l=>l.won).length;
+  const tod=[[0,12],[12,17],[17,24]].map(([a,b])=>{const T=L.filter(l=>{const h=new Date(l.t).getHours();return h>=a&&h<b});return T.length?Math.round(100*T.filter(l=>l.r!=="hang"&&l.r!=="left").length/T.length):null});
+  return {n,conv,book,held,won,cr:n?conv/n:0,br:n?book/n:0,sr:book?held/book:0,tod}}
+function otCur(kind){const o=otS(),it=otItems(kind);if(!it.find(i=>i.id===o.cur[kind]))o.cur[kind]=it[0]&&it[0].id;return it.find(i=>i.id===o.cur[kind])}
+function otNext(kind){const it=otItems(kind);return it.find(i=>otStats(i.id).n<OT_BLOCK&&i.id!==otS().cur[kind])}
+function pct(x){return Math.round(x*100)+"%"}
+function renderOT(){const o=otS(),k=o.kind,cur=otCur(k),lv=$("#ot-live");
+  const kinds=Object.entries(OT_KINDS).map(([kk,l])=>`<button data-otk="${kk}" aria-pressed="${kk===k}">${l}</button>`).join("");
+  if(lv&&cur){const st=otStats(cur.id),done=st.n>=OT_BLOCK;
+    const btns=k==="vm"?`<button class="btn sm" data-otr="left">Left, no reply yet</button><button class="btn sm primary" data-otr="cb">They called back</button>`:`<button class="btn sm" data-otr="hang">Brushed off (first 10s)</button><button class="btn sm" data-otr="conv">Conversation</button><button class="btn sm primary" data-otr="book">Meeting booked</button>`;
+    const pend=o.log.filter(l=>l.r==="book"&&!l.held&&!l.noshow).slice(-4).reverse();
+    lv.innerHTML=`<div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><b>Opener test</b><div class="modes" role="group" aria-label="What you're testing">${kinds}</div></div>
+    <p class="small" style="margin:8px 0 2px"><b>Testing:</b> ${esc(cur.label)}</p><p class="small muted" style="margin:0 0 8px">"${esc(cur.text)}"</p>
+    <div class="skill"><div class="bar"><span style="position:absolute;inset:0 ${100-Math.min(100,st.n/OT_BLOCK*100)}% 0 0;background:var(--accent);border-radius:99px"></span></div></div>
+    <p class="small muted" style="margin:6px 0 8px">${st.n} of ${OT_BLOCK} contacts · ${k==="vm"?"callbacks":"conversations"} ${st.n?pct(st.cr):"–"} · ${k==="vm"?"":"meetings "+st.book}${done?` · <b>Block done.</b> Pick the next one in the Opener lab (Rank page).`:""}</p>
+    <p class="small muted" style="margin:0 0 6px">Count only the right person. Wrong person or gatekeeper: don't tap.</p>
+    <div class="row" style="flex-wrap:wrap;gap:6px">${btns}<button class="btn sm ghost" data-otu>Undo</button></div>
+    ${pend.length?`<p class="small" style="margin:10px 0 4px"><b>Booked meetings: did they happen?</b></p>`+pend.map(l=>`<div class="row small" style="gap:6px;flex-wrap:wrap;margin-bottom:4px"><span>${new Date(l.t).toLocaleDateString("en-GB",{day:"numeric",month:"short"})} · ${esc((otItems(l.k).find(i=>i.id===l.id)||{label:l.id}).label).slice(0,40)}</span><button class="btn sm" data-oth="${l.t}">Showed</button><button class="btn sm ghost" data-otn="${l.t}">No-show</button></div>`).join(""):""}
+    ${o.log.some(l=>l.held&&!l.won&&!l.lost)?`<p class="small" style="margin:10px 0 4px"><b>Meetings held: won?</b></p>`+o.log.filter(l=>l.held&&!l.won&&!l.lost).slice(-4).map(l=>`<div class="row small" style="gap:6px;margin-bottom:4px"><span>${new Date(l.t).toLocaleDateString("en-GB",{day:"numeric",month:"short"})}</span><button class="btn sm primary" data-otw="${l.t}">Client won</button><button class="btn sm ghost" data-otl="${l.t}">Lost</button></div>`).join(""):""}`}
+  const lab=$("#ot-lab");if(!lab)return;
+  const it=otItems(k).map(i=>Object.assign({},i,{st:otStats(i.id)}));
+  const ranked=it.filter(i=>i.st.n>0).sort((a,b)=>((b.st.n>=OT_MIN)-(a.st.n>=OT_MIN))||(k==="vm"?b.st.br-a.st.br:(b.st.br-a.st.br)||(b.st.cr-a.st.cr)));
+  const lead=ranked.find(i=>i.st.n>=OT_MIN);
+  const rowsH=ranked.map((i,n)=>`<tr><td>${n+1}</td><td style="min-width:130px">${esc(i.label)}${i.id===o.cur[k]?' <span class="muted">(now)</span>':""}</td><td>${i.st.n}</td><td>${pct(i.st.cr)}</td>${k==="vm"?"":`<td>${Math.round(i.st.br*100)}</td><td>${i.st.book?pct(i.st.sr):"–"}</td><td>${i.st.won}</td>`}<td class="small muted">${i.st.n<OT_MIN?"Too early":i.st.n<OT_BLOCK?"Nearly":"Tested"}</td></tr>`).join("");
+  let maths="";
+  if(lead&&k!=="vm"&&lead.st.book){const cpm=1/lead.st.br,hrs=cpm/o.cph;maths=`<p class="small" style="margin:10px 0 0"><b>What it means:</b> with "${esc(lead.label)}", about <b>${Math.ceil(cpm)} contacts</b> (≈${hrs.toFixed(1)} hours at ${o.cph} contacts an hour) per meeting booked.${lead.st.won?` About <b>${Math.ceil(lead.st.n/lead.st.won)} contacts</b> per client won.`:""} Each 10% more conversations cuts that number.</p>`;
+    const t=lead.st.tod;maths+=`<p class="small muted" style="margin:4px 0 0">Conversation rate by time of day: morning ${t[0]??"–"}${t[0]!=null?"%":""} · afternoon ${t[1]??"–"}${t[1]!=null?"%":""} · evening ${t[2]??"–"}${t[2]!=null?"%":""}</p>`}
+  const nx=otNext(k);
+  const bank=otItems(k).map(i=>{const st=otStats(i.id);return `<details class="small" style="border-top:1px solid var(--line);padding:6px 0"><summary style="cursor:pointer">${esc(i.label)} <span class="muted">· ${st.n} contacts</span></summary><p style="margin:6px 0">"${esc(i.text)}"</p>${i.id==="mine"?`<textarea data-otmine rows="3" style="width:100%" placeholder="Paste your final opener here">${esc(o.mine||"")}</textarea>`:""}<textarea data-otnote="${i.id}" rows="2" style="width:100%;margin-top:4px" placeholder="Notes: what people said, changes you made">${esc(o.notes[i.id]||"")}</textarea><div class="row" style="margin-top:4px"><button class="btn sm" data-otuse="${i.id}">Test this next</button></div></details>`}).join("");
+  lab.innerHTML=`<div class="eyebrow">Opener lab</div><p class="small muted" style="margin:6px 0 10px">Brandon's method: one opener for ${OT_BLOCK} real contacts, then the next. Ranked on meetings booked per 100 contacts. Under ${OT_MIN} contacts is too early to judge. Log calls on the Live call page.</p>
+  <div class="modes" role="group" aria-label="What you're testing" style="margin-bottom:10px">${kinds}</div>
+  ${ranked.length?`<div style="overflow-x:auto"><table style="font-size:13px"><thead><tr><th>#</th><th>Opener</th><th>Contacts</th><th>${k==="vm"?"Callbacks":"Convo"}</th>${k==="vm"?"":"<th>Mtgs /100</th><th>Show</th><th>Won</th>"}<th></th></tr></thead><tbody>${rowsH}</tbody></table></div>`:`<p class="small">No results yet. Start with "${esc((otCur(k)||{}).label||"")}" on the Live call page.</p>`}
+  ${maths}
+  <p class="small" style="margin:12px 0 4px"><b>Now testing:</b> ${esc((otCur(k)||{}).label||"")}${nx?` · <b>Up next:</b> ${esc(nx.label)}`:""}</p>
+  <label class="small">Contacts you reach per hour <input type="number" min="1" max="60" value="${o.cph}" data-otcph style="width:60px"></label>
+  <p class="small" style="margin:14px 0 4px"><b>Bank (${otItems(k).length})</b>, in testing order. Open one to read it, add notes, or test it next.</p>${bank}
+  <details class="small" style="border-top:1px solid var(--line);padding:8px 0"><summary style="cursor:pointer"><b>Add your own</b></summary><input data-otaddl placeholder="Short name" style="width:100%;margin:6px 0"><textarea data-otaddt rows="2" style="width:100%" placeholder="The exact words"></textarea><button class="btn sm primary" data-otadd style="margin-top:4px">Add to ${OT_KINDS[k].toLowerCase()} bank</button></details>`}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-otk],[data-otr],[data-otu],[data-oth],[data-otn],[data-otw],[data-otl],[data-otuse],[data-otadd]");if(!t)return;const o=otS(),k=o.kind,find=v=>o.log.find(l=>String(l.t)===v);
+  if(t.dataset.otk){o.kind=t.dataset.otk}
+  else if(t.dataset.otr){const cur=otCur(k);if(!cur)return;o.log.push({t:Date.now(),id:cur.id,k,r:t.dataset.otr,ct:(S.ctx&&S.ctx.ct)||"cold"});const st=otStats(cur.id);toast(st.n===OT_BLOCK?`Block done: ${OT_BLOCK} contacts on this one. Check the Opener lab.`:`Logged (${st.n} of ${OT_BLOCK})`)}
+  else if(t.hasAttribute("data-otu")){const i=o.log.map(l=>l.k).lastIndexOf(k);if(i>=0){o.log.splice(i,1);toast("Last one removed")}}
+  else if(t.dataset.oth){const l=find(t.dataset.oth);if(l)l.held=true}
+  else if(t.dataset.otn){const l=find(t.dataset.otn);if(l)l.noshow=true}
+  else if(t.dataset.otw){const l=find(t.dataset.otw);if(l)l.won=true}
+  else if(t.dataset.otl){const l=find(t.dataset.otl);if(l)l.lost=true}
+  else if(t.dataset.otuse){o.cur[k]=t.dataset.otuse;toast("Now testing this one")}
+  else if(t.hasAttribute("data-otadd")){const l=$("[data-otaddl]").value.trim(),x=$("[data-otaddt]").value.trim();if(!x)return toast("Add the exact words first");o.custom.push({id:"cu"+Date.now(),kind:k,label:l||x.slice(0,40),text:x});toast("Added to the bank")}
+  save();renderOT()});
+document.addEventListener("change",e=>{const t=e.target,o=otS();if(t.hasAttribute("data-otmine")){o.mine=t.value.trim()}else if(t.dataset.otnote){o.notes[t.dataset.otnote]=t.value}else if(t.hasAttribute("data-otcph")){o.cph=Math.max(1,+t.value||10)}else return;save();renderOT()});
 
 /* ============ LIVE ============ */
 let liveStage="op",liveSel=null,liveQuery="";
