@@ -1498,19 +1498,25 @@ function P(){return Object.assign({},DEFAULT_PROFILE,S.profile||{})}
 function profileText(){const p=P();return `Caller: ${p.name} from ${p.biz}. Offer: ${p.offer} Who they call: ${p.icp} Goal of the call: ${p.goal} Brand voice: ${p.voice} Never: ${p.never}${p.about?` About the business (pasted by them): ${p.about.slice(0,3000)}`:""}`}
 function lessonsText(n){const L=(S.kb||[]).flatMap(k=>(k.lessons||[]).map(l=>`- ${l.title}: ${l.principle}`));return L.length?`\nLessons from their own knowledge bank (use them when coaching):\n${L.slice(-(n||25)).join("\n")}`:""}
 try{const j=JSON.parse(localStorage.getItem(LS)||"null");if(j)S=Object.assign(S,j)}catch(e){}
-let dbRef=null,saveTimer=null,saving=Promise.resolve();
+let dbRef=null,saveTimer=null,saving=Promise.resolve(),lastSave=0;
+function mergeOT(d){if(!d||!d.ot)return;const o=otS(),r=d.ot,del=new Set([...(o.del||[]),...(r.del||[])]);o.del=[...del].slice(-500);
+  const m={};(r.log||[]).concat(o.log).forEach(l=>{if(del.has(l.t))return;m[l.t]=Object.assign({},m[l.t]||{},l)});o.log=Object.values(m).sort((a,b)=>a.t-b.t);
+  const cu={};(r.custom||[]).concat(o.custom).forEach(c=>cu[c.id]=c);o.custom=Object.values(cu);
+  o.notes=Object.assign({},r.notes||{},o.notes);if(!o.mine&&r.mine)o.mine=r.mine}
 function save(){
   try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
   if(!dbRef)return;
   clearTimeout(saveTimer);
-  saveTimer=setTimeout(()=>{const body=JSON.parse(JSON.stringify(S));saving=saving.then(()=>dbRef.set(body)).catch(()=>{})},1200);
+  saveTimer=setTimeout(()=>{saving=saving.then(async()=>{try{const r=await dbRef.get();if(r.exists)mergeOT(JSON.parse(JSON.stringify(r.data())))}catch(e){}lastSave=Date.now();await dbRef.set(JSON.parse(JSON.stringify(S)));try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}).catch(()=>{})},1200);
 }
 (async()=>{try{
   const [db,user]=await Promise.all([CL.use("db"),CL.use("user")]);
   if(!db||!user)return;const uid=await user.id();if(!uid)return;
   dbRef=db.doc("data/users/"+uid+"/dojo");
   const snap=await dbRef.get();
-  if(snap.exists){S=Object.assign(S,JSON.parse(JSON.stringify(snap.data())));renderAll()}else save();
+  if(snap.exists){const d=JSON.parse(JSON.stringify(snap.data())),mine=JSON.parse(JSON.stringify(S.ot||null));S=Object.assign(S,d);if(mine){const keep=S.ot;S.ot=mine;mergeOT({ot:keep})}renderAll()}else save();
+  // Live sync: another device saved. Take its copy, keep calls logged here too.
+  dbRef.onSnapshot(sn=>{if(!sn.exists||Date.now()-lastSave<3000||saveTimer&&Date.now()-lastSave<1300)return;const d=JSON.parse(JSON.stringify(sn.data())),mine=JSON.parse(JSON.stringify(S.ot||null));S=Object.assign(S,d);if(mine){const keep=S.ot;S.ot=mine;mergeOT({ot:keep})}try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}try{renderAll();renderOT()}catch(e){}},()=>{});
   // Evaluations Claude writes from your recordings live in a separate doc, so the page never overwrites them
   db.doc("data/users/"+uid+"/coach").onSnapshot(s=>{const d=s.exists?s.data():null;COACH=d&&Array.isArray(d.evals)?JSON.parse(JSON.stringify(d.evals)):[];renderGame(false);if(!$("#v-rank").hidden)renderRank()},()=>{});
 }catch(e){}})();
@@ -1588,7 +1594,7 @@ function renderOT(){const o=otS(),k=o.kind,cur=otCur(k),lv=$("#ot-live");
 document.addEventListener("click",e=>{const t=e.target.closest("[data-otk],[data-otr],[data-otu],[data-oth],[data-otn],[data-otw],[data-otl],[data-otuse],[data-otadd]");if(!t)return;const o=otS(),k=o.kind,find=v=>o.log.find(l=>String(l.t)===v);
   if(t.dataset.otk){o.kind=t.dataset.otk}
   else if(t.dataset.otr){const cur=otCur(k);if(!cur)return;o.log.push({t:Date.now(),id:cur.id,k,r:t.dataset.otr,ct:(S.ctx&&S.ctx.ct)||"cold"});const st=otStats(cur.id);toast(st.n===OT_BLOCK?`Block done: ${OT_BLOCK} contacts on this one. Check the Opener lab.`:`Logged (${st.n} of ${OT_BLOCK})`)}
-  else if(t.hasAttribute("data-otu")){const i=o.log.map(l=>l.k).lastIndexOf(k);if(i>=0){o.log.splice(i,1);toast("Last one removed")}}
+  else if(t.hasAttribute("data-otu")){const i=o.log.map(l=>l.k).lastIndexOf(k);if(i>=0){o.del=(o.del||[]).concat(o.log[i].t);o.log.splice(i,1);toast("Last one removed")}}
   else if(t.dataset.oth){const l=find(t.dataset.oth);if(l)l.held=true}
   else if(t.dataset.otn){const l=find(t.dataset.otn);if(l)l.noshow=true}
   else if(t.dataset.otw){const l=find(t.dataset.otw);if(l)l.won=true}
