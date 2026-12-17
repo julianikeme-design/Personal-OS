@@ -318,7 +318,7 @@ ol.callouts li{margin:6px 0}
   <div class="brand"><h1>Call Dojo</h1><span>Princeps Digital</span></div>
   <a class="lvl" href="#rank" id="lvl-pill" aria-label="Your rank"><b>1</b><span>Recruit</span><span class="mini"><i style="width:0"></i></span></a>
   <nav class="tabs" aria-label="Modes">
-    <a href="#today" style="--c:var(--c-today)">Today</a><a href="#warmup" style="--c:var(--c-warm)">Warm-up</a><a href="#drill" style="--c:var(--c-drill)">Drill</a><a href="#spar" style="--c:var(--c-spar)">Spar</a><a href="#live" style="--c:var(--c-live)">Live call</a><a href="#reps" style="--c:var(--c-reps)">Reps</a><a href="#rank" style="--c:var(--c-rank)">Rank</a><a href="#library" style="--c:var(--c-lib)">Library</a><a href="#know" style="--c:var(--c-know)">Knowledge</a><a href="#guide" style="--c:var(--c-guide)">Guide</a>
+    <a href="#today" style="--c:var(--c-today)">Today</a><a href="#warmup" style="--c:var(--c-warm)">Warm-up</a><a href="#drive" style="--c:var(--c-warm)">Drive</a><a href="#drill" style="--c:var(--c-drill)">Drill</a><a href="#spar" style="--c:var(--c-spar)">Spar</a><a href="#live" style="--c:var(--c-live)">Live call</a><a href="#reps" style="--c:var(--c-reps)">Reps</a><a href="#rank" style="--c:var(--c-rank)">Rank</a><a href="#library" style="--c:var(--c-lib)">Library</a><a href="#know" style="--c:var(--c-know)">Knowledge</a><a href="#guide" style="--c:var(--c-guide)">Guide</a>
   </nav>
 </div></header>
 
@@ -663,6 +663,27 @@ ol.callouts li{margin:6px 0}
 </section>
 
 <!-- WARM-UP -->
+<section class="view" id="v-drive" hidden>
+  <div class="h2row"><h2>Driving mode</h2></div>
+  <p class="lede">Hands-free practice for the car. Set it up while you're parked, press Start once, then put the phone down. It reads each situation, gives you time to answer out loud, reads the model answer, then gives you time to say it back. No looking, no tapping.</p>
+  <div class="panel" id="dv-setup">
+    <div class="grid-ctx"><label class="f">What to practise<select id="dv-deck"></select></label>
+    <label class="f">Thinking time<select id="dv-think"><option value="5">5 seconds</option><option value="8" selected>8 seconds</option><option value="12">12 seconds</option></select></label>
+    <label class="f">How many<select id="dv-n"><option value="10">10 (about 5 min)</option><option value="20" selected>20 (about 10 min)</option><option value="40">40 (about 20 min)</option></select></label>
+    <label class="f">Voice speed<select id="dv-rate"><option value="0.9">Slower</option><option value="1" selected>Normal</option><option value="1.15">Faster</option></select></label></div>
+    <label class="row small" style="margin-top:10px"><input type="checkbox" id="dv-due" checked> Start with the cards due for review</label>
+    <div class="row" style="margin-top:12px"><button class="btn primary" type="button" id="dv-go" style="font-size:20px;padding:16px 28px">Start driving mode</button></div>
+    <p class="small muted" style="margin:10px 0 0"><b>Safety:</b> set everything up before you move. Connect to the car's Bluetooth first. Once it's running, don't touch the phone. If you need to stop, wait until you're parked. Works best with the screen left on; the Dojo tries to keep it awake.</p>
+  </div>
+  <div id="dv-run" hidden style="position:fixed;inset:0;z-index:999;background:#0b0f14;color:#e9eef5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;cursor:pointer" role="button" aria-label="Pause or resume driving mode">
+    <div id="dv-count" style="font-size:22px;opacity:.7"></div>
+    <div id="dv-phase" style="font-size:44px;font-weight:800;margin:18px 0;line-height:1.15"></div>
+    <div style="font-size:16px;opacity:.6">Tap anywhere to pause (only when parked)</div>
+    <button class="btn" type="button" id="dv-stop" style="margin-top:40px;font-size:18px;padding:14px 26px">Stop</button>
+  </div>
+  <div class="panel" id="dv-done" hidden style="margin-top:14px"><div class="eyebrow">Last drive</div><div id="dv-sum" class="small" style="margin-top:8px"></div></div>
+</section>
+
 <section class="view" id="v-warmup" hidden>
   <div class="h2row"><h2>Warm-up</h2></div>
   <p class="lede">Five minutes before every block. Athletes warm up and so do you. The goal is to calm your nerves, drop your voice into your chest, and make the first dial before your brain finds a reason not to.</p>
@@ -1633,7 +1654,7 @@ function toast(m){document.querySelectorAll(".toast").forEach(t=>t.remove());con
 const today=()=>new Date().toISOString().slice(0,10);
 
 /* ============ ROUTING ============ */
-const VIEWS=["today","live","drill","spar","library","know","warmup","reps","rank","guide"];
+const VIEWS=["today","live","drill","spar","library","know","warmup","drive","reps","rank","guide"];
 function route(){let h=(location.hash||"#today").slice(1);
   if(typeof locked==="function"&&locked()&&h!=="live"&&h!=="warmup"){const st=S.sess;toast(`Locked in: ${st.target-sessCount().d} dials to go.`);history.replaceState(null,"","#live");h="live"}
   const v=VIEWS.includes(h)?h:"today";
@@ -1869,6 +1890,46 @@ $("#drill-deck").addEventListener("change",()=>setGame(gMode));$("#drill-rapid")
 $("#drill-listen").addEventListener("click",async()=>{const t=await tts();if(!t){toast("Audio isn't available in this view");return}
   const lines=[];deckCards().slice(0,30).forEach(c=>{lines.push({text:"They say: "+c.trig.replace(/[()]/g,""),voice:"airy"});lines.push({text:fill(c.say).replace(/\[[^\]]+\]/g,"…"),voice:"buttery"})});
   t.speak(lines).catch(()=>{});toast("Playing the deck. Repeat each answer out loud.")});
+
+/* ============ DRIVING MODE ============ */
+$("#dv-deck").innerHTML=$("#drill-deck").innerHTML;$("#dv-deck").value="top5";
+const DV={on:false,paused:false,rate:1,lock:null};
+const dvSleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function dvWait(ms){const end=Date.now()+ms;while(DV.on&&(Date.now()<end||DV.paused)){await dvSleep(200)}}
+function dvPhase(t){$("#dv-phase").textContent=t}
+async function dvSay(text,voice){if(!DV.on)return;while(DV.paused&&DV.on)await dvSleep(200);
+  const t=await tts();if(t){try{await t.speak(text,{voice,rate:DV.rate});return}catch(e){if(e&&e.code==="viewer_stopped"){dvEnd(false);return}}}
+  if(window.speechSynthesis){await new Promise(r=>{let done=false;const fin=()=>{if(!done){done=true;r()}};try{const u=new SpeechSynthesisUtterance(text);u.lang="en-GB";u.rate=DV.rate;u.pitch=voice==="airy"?1.15:0.95;u.onend=fin;u.onerror=fin;speechSynthesis.speak(u)}catch(e){fin()}setTimeout(fin,1500+text.length*95/DV.rate)});return}
+  await dvWait(1500+text.length*70)}
+function dvCards(){const d=$("#dv-deck").value||"all";let cards=all().filter(e=>d==="all"||d==="core"&&e.core||(d==="top5"?TOP5.includes(e.id):false)||d!=="top5"&&d!=="core"&&(d.startsWith("ct:")?ctOk(e,d.slice(3)):e.stage===d));
+  cards=cards.filter(c=>c.say&&c.say.length<600);const t=Date.now();
+  const due=$("#dv-due").checked?cards.filter(c=>S.srs[c.id]&&S.srs[c.id].due<=t):[];
+  const rest=shuffle(cards.filter(c=>!due.includes(c)));return shuffle(due).concat(rest)}
+function dvTrig(c){const tr=c.trig.trim();return /^['"‘“]/.test(tr)?"They say: "+tr.replace(/^['‘“"]|['’”"]$/g,""):tr.replace(/[()]/g,"")}
+async function dvRun(){const n=+$("#dv-n").value,think=+$("#dv-think").value*1000;let cards=dvCards();
+  if(!cards.length){toast("No cards in that deck");dvEnd(false);return}
+  while(cards.length<n)cards=cards.concat(shuffle(cards));cards=cards.slice(0,n);DV.done=[];
+  await dvSay("Driving mode. Eyes on the road. Answer out loud after each one.","buttery");
+  for(let i=0;i<cards.length&&DV.on;i++){const c=cards[i];$("#dv-count").textContent=`${i+1} of ${cards.length}`;
+    dvPhase("Listen");await dvSay(dvTrig(c),"airy");if(!DV.on)break;
+    dvPhase("Your answer");await dvWait(think);if(!DV.on)break;
+    dvPhase("Model answer");await dvSay(fill(c.say).replace(/\[[^\]]+\]/g,"…").replace(/\(([^)]*)\)/g,"$1."),"buttery");if(!DV.on)break;
+    dvPhase("Say it back");await dvWait(Math.min(14000,3000+c.say.length*55));DV.done.push(c);
+    if((i+1)%6===0&&i+1<cards.length&&typeof REFRAMES!=="undefined"){const r=REFRAMES[Math.floor(Math.random()*REFRAMES.length)];dvPhase("Reset");await dvSay(r[0],"buttery")}}
+  if(DV.on){dvPhase("Done");await dvSay(`That's ${DV.done.length} reps. Nice work. Now make a real call when you're parked.`,"buttery")}
+  dvEnd(true)}
+function dvEnd(fin){const was=DV.on;DV.on=false;DV.paused=false;try{tts().then(t=>t&&t.stop&&t.stop())}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}
+  try{DV.lock&&DV.lock.release()}catch(e){}DV.lock=null;$("#dv-run").hidden=true;
+  if(was&&DV.done&&DV.done.length){S.games=S.games||{done:0,pts:0,days:{}};S.games.days=S.games.days||{};S.games.days[today()]=(S.games.days[today()]||0)+1;S.drive=S.drive||{n:0,reps:0};S.drive.n++;S.drive.reps+=DV.done.length;save();
+    $("#dv-done").hidden=false;$("#dv-sum").innerHTML=`<p style="margin:0 0 6px">${DV.done.length} reps. Total in the car: ${S.drive.reps} reps over ${S.drive.n} drives.</p><p class="muted" style="margin:0 0 6px">When you're parked, rate any you stumbled on in Drill.</p><ol style="margin:0;padding-left:20px">${DV.done.map(c=>`<li>${esc(c.trig)}</li>`).join("")}</ol>`}}
+$("#dv-go").addEventListener("click",async()=>{if(DV.on)return;DV.on=true;DV.paused=false;DV.rate=+$("#dv-rate").value;
+  try{if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}}catch(e){}
+  $("#dv-run").hidden=false;$("#dv-done").hidden=true;dvPhase("Starting");
+  try{if(navigator.wakeLock)DV.lock=await navigator.wakeLock.request("screen")}catch(e){}
+  dvRun()});
+$("#dv-run").addEventListener("click",e=>{if(e.target.id==="dv-stop"){dvEnd(true);return}DV.paused=!DV.paused;
+  try{if(window.speechSynthesis){DV.paused?speechSynthesis.pause():speechSynthesis.resume()}}catch(e){}
+  tts().then(t=>{if(t){try{DV.paused?t.pause():t.resume()}catch(e){}}});dvPhase(DV.paused?"Paused. Tap to carry on":"Carrying on")});
 
 /* ============ VOICE ============ */
 let dict=null,dictOwner=null,ttsNs;
