@@ -329,6 +329,7 @@ ol.callouts li{margin:6px 0}
   <div class="newbie" id="newbie" hidden><span><b>New here?</b> Read the guide first. It takes about 5 minutes and shows you what everything does.</span><a class="btn primary sm" href="#guide">Open the guide</a></div>
   <div class="h2row"><h2>Today</h2><span class="small muted" id="today-date"></span></div>
   <p class="lede">Do the five steps in order, from top to bottom. Each one turns green when it's done. Most days take about 25 minutes plus your dialling block.</p>
+  <div class="panel" id="life-rep" style="margin-bottom:14px"></div>
   <div class="panel" id="rep-gate" style="margin-bottom:14px"><div class="eyebrow">The rep: practice vs real calls</div><div id="rep-view" style="margin-top:8px"></div><p class="small muted" style="margin:8px 0 0">Learning is not the rep. Practising is closer. The real call is the rep that produces market evidence. Calls → conversations → follow-ups → meetings → clients.</p></div>
   <div class="panel" id="next-sess" style="margin-bottom:14px">
     <div class="h2row"><div class="eyebrow">Your next calling session</div><span class="small muted" id="ns-ready"></span></div>
@@ -2566,7 +2567,7 @@ el.innerHTML=`<div class="row small" style="gap:14px;flex-wrap:wrap;margin-botto
 
 /* ============ PRACTICE STREAK ============ */
 const dayKey=off=>new Date(Date.now()-off*864e5).toISOString().slice(0,10);
-function dayUnits(d){const g=((S.games||{}).days||{})[d]||0,r=((S.revDays||{})[d]||0);return g+Math.floor(r/5)}
+function dayUnits(d){const g=((S.games||{}).days||{})[d]||0,r=((S.revDays||{})[d]||0),l=((S.life||{}).days||{})[d]?1:0;return g+Math.floor(r/5)+l}
 function realCalls(d){return (S.log||[]).filter(x=>x.d===d).length}
 function streakInfo(){S.sk=S.sk||{goal:3,frz:0,used:{},earned:0,done:{}};const k=S.sk,goal=k.goal||3;const met=d=>dayUnits(d)>=goal||realCalls(d)>=3||k.used[d];
   let n=0,changed=false;const todayMet=met(dayKey(0));
@@ -2587,7 +2588,15 @@ function renderStreak(){const el=$("#streak");if(!el)return;const t=dayKey(0),k=
   <div class="row" style="margin-top:10px;gap:4px;flex-wrap:nowrap">${days}</div>
   <p class="small muted" style="margin:8px 0 0">1 round = 1 game, 1 drive, or 5 flashcards. 3 real calls also count for the day (★). Every 7 days earns a freeze (❄) that saves your streak if you miss a day. Max 2.</p>`;
   const g=$("#sk-goal");if(g)g.onchange=()=>{S.sk.goal=+g.value;save();renderStreak()}}
-function renderToday(){try{renderCallOrder();renderSparWarm();renderRep()}catch(e){}const t=today(),L=S.log||[];const dials=L.filter(x=>x.d===t);
+
+/* ============ DAILY LIFE REPS ============ */
+const LIFE=[["Neutral ears","Use your bigger voice with a stranger: the shop till, the petrol station, a café order. More volume, more melody."],["Bedtime story","Read to the kids with real variety: voices, pace, volume, pauses. They'll tell you straight away if it's boring."],["3-2-1 answers","In one real conversation, answer with \"The one thing is…\", \"There are two types…\" or \"There are three steps…\". Then stop."],["Yes, and","Catch yourself once today: swap \"yes, but\" for \"yes, and\" at home or with a friend."],["Pause, don't um","In one conversation, when you feel an \"um\" coming, pause instead. Count one in your head."],["Slow nods","While someone talks, listen with your face: slow nods and real reactions, no \"yeah, yeah\"."],["Match, then lead","Match someone's pace and energy for the first minute, then lift it a notch and see if they follow."],["Lip trills","One song of lip trills: in the shower, or on the school run when it's safe."]];
+function renderLife(){const el=$("#life-rep");if(!el)return;S.life=S.life||{days:{}};const t=today();const n=Math.floor(new Date(t).getTime()/864e5);const k=(n+(S.life.skip||0))%LIFE.length;const [name,how]=LIFE[k];const done=S.life.days[t];
+  const wk=Object.keys(S.life.days).filter(d=>(new Date(t)-new Date(d))/864e5<7).length;
+  el.innerHTML=`<div class="h2row"><div class="eyebrow">Daily life rep</div><span class="small muted">${wk} of the last 7 days</span></div><p style="margin:8px 0 4px"><b>${name}.</b> ${how}</p><div class="row" style="gap:8px">${done?`<span class="small">✓ Done today (${esc(done)}). Counts towards your streak.</span>`:`<button class="btn primary sm" id="life-done">Done today</button><button class="btn sm ghost" id="life-skip">Give me a different one</button>`}</div>`;
+  const d=$("#life-done");if(d)d.onclick=()=>{S.life.days[t]=name;save();toast("Rep done. That counts towards your streak.");renderLife();try{renderStreak()}catch(e){}};
+  const s2=$("#life-skip");if(s2)s2.onclick=()=>{S.life.skip=(S.life.skip||0)+1;save();renderLife()}}
+function renderToday(){try{renderLife()}catch(e){}try{renderCallOrder();renderSparWarm();renderRep()}catch(e){}const t=today(),L=S.log||[];const dials=L.filter(x=>x.d===t);
   const warm=(S.warm||[]).filter(d=>d===t).length,rev=(S.revDays||{})[t]||0,games=((S.games||{}).days||{})[t]||0,due=dueCards().length,spars=(S.spars||[]).filter(s=>s.d===t).length,nv=dials.some(x=>x.nv);
   const drillPts=rev+games*5;
   const steps=[["Warm-up","--c-warm","#warmup","Breathe, voice into your chest, reframes, 60-second clock.",warm>0,warm>0?"Done":"5 min"],
