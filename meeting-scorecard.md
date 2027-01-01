@@ -1,0 +1,47 @@
+# Meeting scorecard
+
+How Claude scores Julian's sales meeting transcripts. Use the same three lenses for every meeting so the scores can be compared over time. Never copy prospect names, companies or contact details into this repo.
+
+## Lens 1: Claude's scorecard, each part out of 10
+
+1. Rapport and opening
+2. Agenda and frame
+3. Listening: emptying their bucket, summing up the meaning, reacting before the next question
+4. Discovery and numbers: current, goal, gap, read back correctly
+5. Handling objections
+6. Presenting: short, about outcomes, answers their direct question
+7. Close: terms read back, a clear yes or no, next meeting booked on the call
+8. Honesty and tone: only claims that are true and provable
+9. Follow-up after the meeting: persistence until a clear yes or no
+
+Overall out of 10 is a judgement, not an average.
+
+## Lens 2: Jordan Platten's CPS meeting strategy, each stage out of 10
+
+1. Pre-meeting prep: research the person, quiet room, recorded, notes ready
+2. Attention: an ice-breaker unique to them
+3. Frame: state how the meeting runs, then "How does that sound?"
+4. "What was the reason you accepted this meeting?"
+5. Identification: current situation, a conversation not an interview
+6. Dig the pain: follow-up questions and statements like "I bet that was stressful"
+7. A-B-Z numbers: goal, where they are now, then aim higher
+8. "What's stopping you getting there on your own?": they admit they need help
+9. Summary: their challenges, the gap, "Would you like me to walk you through how we bridge it?"
+10. Solve: an outcome statement under 2 minutes, let them ask, no presentation crutch
+11. Close: they ask for the price, state it, then silence. Get a binary yes or no
+12. Golden rule: never leave without the next meeting booked
+13. Final weapons held back: a guarantee, then a trial
+
+## Lens 3: Objection handling lesson, out of 10
+
+1. Spot the reason behind the objection: trust, need, urgency, budget, authority, understanding, fear of change, past experience, competition, timing
+2. Surface or root: dig below "too expensive" or "need to think"
+3. Repeat, acknowledge, reframe, then an open question
+4. Upstream: build trust early with proof and transparency
+
+## Each breakdown ends with
+
+- Why it did or didn't close
+- What was good
+- Things that were missed, including out-of-the-box ideas
+- Cards and Drill items to build, lettered for Julian to mark up
