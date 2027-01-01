@@ -481,6 +481,7 @@ table th{font-weight:600;color:var(--ink3)}
       <li><b>After:</b> send what they asked for the same day. Set follow-ups for day 2, 5 and 10 in Follow-ups. Score the recording in Progress.</li>
     </ol>
   </details>
+  <div class="panel" id="ready" style="margin-top:16px"></div>
   <div class="two" style="margin-top:16px">
     <div class="panel"><div class="eyebrow">Kill list: your biggest prospects</div><p class="small muted" style="margin:6px 0 8px">The few providers that would change your month. They're in your follow-ups too; here they stay in sight every day.</p><div id="kill-list"></div><form id="kill-f" class="row" style="margin-top:8px"><input id="kill-n" maxlength="60" placeholder="Provider or owner" style="flex:1;min-width:140px"><input id="kill-note" maxlength="80" placeholder="Next step (optional)" style="flex:1;min-width:140px"><button class="btn sm primary">Add</button></form></div>
     <div class="panel"><div class="eyebrow">Booked meetings: confirm, or offer the slot</div><div id="book-list" style="margin-top:8px"></div>
@@ -2306,7 +2307,7 @@ TRANSCRIPT:
 ${transcript.slice(-12000)}`);
     const sc=r.scores||{};
     const booked=/MEETING BOOKED|DEAL AGREED/.test(transcript);
-    S.spars=S.spars||[];S.spars.push({t:Date.now(),d:today(),diff:+$("#sp-diff").value,overall:+r.overall||0,scores:sc,booked});save();renderGame(true);
+    S.spars=S.spars||[];S.spars.push({t:Date.now(),d:today(),diff:+$("#sp-diff").value,mood:$("#sp-mood").value,ct:$("#sp-ct").value,overall:+r.overall||0,scores:sc,booked});save();renderGame(true);
     out.innerHTML=`<h3 style="margin-top:16px;font-size:22px">${esc(r.overall)}/10 · ${esc(r.outcome||"")}</h3>
      <div class="score">${Object.entries(sc).map(([k,v])=>`<div><strong>${esc(v)}</strong><span class="small muted">${esc(k)}</span></div>`).join("")}</div>
      <p><b>Best moment:</b> ${esc(r.best_moment||"")}</p>
@@ -2793,9 +2794,31 @@ function renderLife(){const el=$("#life-rep");if(!el)return;S.life=S.life||{days
 addEventListener("DOMContentLoaded",()=>{const b=document.getElementById("thsw");const lab=()=>b.textContent=document.documentElement.getAttribute("data-theme")==="dark"?"Light":"Dark";lab();b.onclick=()=>{const n=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",n);localStorage.setItem(k,n);lab()};
 const m=document.getElementById("msheet");document.getElementById("bt-more").onclick=e=>{e.stopPropagation();m.hidden=!m.hidden};document.addEventListener("click",e=>{if(!m.hidden&&!m.contains(e.target))m.hidden=true});m.querySelectorAll("a").forEach(a=>a.onclick=()=>m.hidden=true)})})();
 function pvDay(n){const d=new Date();d.setDate(d.getDate()-n);return d.toISOString().slice(0,10)}
+const READY_CARDS=[["im1","Impatient owner"],["em1","Emotional signal"],["nb1","Read the numbers back"],["su1","Summary before you solve"],["tr1","Lock the trial"]];
+function readyState(){const R=S.ready=S.ready||{offer:false,cards:{},mock:false};R.cards=R.cards||{};
+  const sp=(S.spars||[]).filter(x=>x.ct==="meeting"&&x.mood==="expert"&&x.diff===3);
+  const per={};sp.forEach(x=>per[x.d]=(per[x.d]||0)+1);const days=Object.values(per).filter(n=>n>=3).length;
+  let streak=0;for(let k=sp.length-1;k>=0&&(+sp[k].overall||0)>=6;k--)streak++;
+  const cardsN=READY_CARDS.filter(([id])=>R.cards[id]).length;const rb=S.rb||0;
+  const steps=[R.offer,days>=7&&streak>=3,rb>=10,cardsN===5,R.mock];
+  return {R,days,streak,rb,cardsN,steps,done:steps.filter(Boolean).length}}
+function renderReady(){const el=$("#ready");if(!el)return;const {R,days,streak,rb,cardsN,steps,done}=readyState();
+  const tick=b=>b?"✓ Done":"To do";
+  el.innerHTML=`<div class="eyebrow">Ready for the expert owner: ${done} of 5 done</div>
+  <ol class="small" style="margin:10px 0 0;padding-left:20px;display:grid;gap:10px">
+  <li><b>Finish the offer:</b> your fee, what you commit to, your guarantee. <label class="row" style="margin-top:4px"><input type="checkbox" data-ready="offer" ${R.offer?"checked":""}> Finished</label> <span class="muted">${tick(steps[0])}</span></li>
+  <li><b>Spar: sales meeting, Expert owner, Brutal.</b> 3 a day for a week, then 6+ three times in a row.<br>Days with 3 calls: <b>${Math.min(days,7)} of 7</b>. Scores of 6+ in a row: <b>${Math.min(streak,3)} of 3</b>. <a href="#spar">Open Spar ›</a> <span class="muted">${tick(steps[1])}</span></li>
+  <li><b>Read it back:</b> right answers <b>${Math.min(rb,10)} of 10</b>. <a href="#drill" data-readback="1">Open the round ›</a> <span class="muted">${tick(steps[2])}</span></li>
+  <li><b>Say these cards out loud from memory</b> (${cardsN} of 5):<div style="display:grid;gap:4px;margin-top:4px">${READY_CARDS.map(([id,n])=>`<label class="row"><input type="checkbox" data-readycard="${id}" ${R.cards[id]?"checked":""}> ${esc(n)}</label>`).join("")}</div></li>
+  <li><b>One recorded mock meeting</b> with a real person, using the Meeting game plan. Send Claude the transcript to score. <label class="row" style="margin-top:4px"><input type="checkbox" data-ready="mock" ${R.mock?"checked":""}> Done and sent</label> <span class="muted">${tick(steps[4])}</span></li>
+  </ol>`;
+  el.querySelectorAll("[data-ready]").forEach(c=>c.onchange=()=>{R[c.dataset.ready]=c.checked;save();renderReady();renderNYT()});
+  el.querySelectorAll("[data-readycard]").forEach(c=>c.onchange=()=>{R.cards[c.dataset.readycard]=c.checked;save();renderReady();renderNYT()});
+  const rl=el.querySelector("[data-readback]");if(rl)rl.addEventListener("click",()=>setTimeout(()=>{const b=document.querySelector('[data-g="readback"]');if(b)b.click()},150))}
 function renderNYT(){const el=$("#nyt");if(!el)return;const t=today(),L=S.log||[];const items=[];
   const due=(S.pipe||[]).filter(f=>{try{return pipeDue(f)}catch(e){return false}});if(due.length)items.push(["Follow-ups due",due.length,"#pipe"]);
   if(!L.some(x=>x.d===t))items.push(["Start today's dialling block","0 dials","#live"]);
+  try{const rd=readyState().done;if(rd<5)items.push(["Meeting readiness",rd+" of 5","#today"])}catch(e){}
   if(!((S.life||{}).days||{})[t])items.push(["Daily life rep","Not done","#life-rep"]);
   const wk=(S.warm||[]).some(w=>(w.d||w)===t);if(!wk)items.push(["Warm-up","Not done","#warmup"]);
   el.innerHTML=`<div class="eyebrow">Needs you today</div>`+(items.length?`<div class="nyt">${items.slice(0,5).map(([a,n,h])=>`<a href="${h}">${esc(a)}<span class="n">${esc(String(n))} ›</span></a>`).join("")}</div>`:`<p style="margin:8px 0 0"><b>All clear.</b> Nothing needs you right now.</p>`)}
@@ -2806,7 +2829,7 @@ function renderKPI(){const el=$("#kpis");if(!el)return;const L=S.log||[];const o
   el.innerHTML=k.map(([l,v,c])=>`<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="c">${c}</div></div>`).join("")}
 
 function tl(x){return String(x||"").replace(/^\(([^)]{1,60})\)\s*/,"$1 · ")}
-function renderToday(){try{renderNYT();renderKPI()}catch(e){}try{renderLife()}catch(e){}try{renderCallOrder();renderSparWarm();renderRep()}catch(e){}const t=today(),L=S.log||[];const dials=L.filter(x=>x.d===t);
+function renderToday(){try{renderNYT();renderKPI()}catch(e){}try{renderReady()}catch(e){}try{renderLife()}catch(e){}try{renderCallOrder();renderSparWarm();renderRep()}catch(e){}const t=today(),L=S.log||[];const dials=L.filter(x=>x.d===t);
   const warm=(S.warm||[]).filter(d=>d===t).length,rev=(S.revDays||{})[t]||0,games=((S.games||{}).days||{})[t]||0,due=dueCards().length,spars=(S.spars||[]).filter(s=>s.d===t).length,nv=dials.some(x=>x.nv);
   const drillPts=rev+games*5;
   const steps=[["Warm-up","--c-warm","#warmup","Breathe, voice into your chest, reframes, 60-second clock.",warm>0,warm>0?"Done":"5 min"],
@@ -3274,7 +3297,7 @@ function fmtK(n){return n>=1e6?"£"+(n/1e6).toFixed(n%1e6?2:0).replace(/\.?0+$/,
 function readbackDraw(){const g=$("#game"),G=gState,gap=(G.goal-G.cur)*G.price;const mo=G.per==="year"?Math.round((G.goal-G.cur)/12*10)/10:null;
   const line=`Let me check I've got this right. You're at ${G.cur} a ${G.per}, at about ${fmtK(G.price)} each, so roughly ${fmtK(G.cur*G.price)} a ${G.per}. You want ${G.goal}, which is ${fmtK(G.goal*G.price)}. So the gap is ${G.goal-G.cur} learners${mo?", about "+mo+" a month":""}, worth ${fmtK(gap)} a ${G.per}. Is that right?`;
   g.innerHTML=`<div class="gbar"><span><b>Read it back</b> <span class="muted small">Numbers, said right</span></span></div><div class="card"><div class="eyebrow">The owner says</div><div class="prompt" style="font-size:17px">"We're doing about ${G.cur} students a ${G.per} at the moment. Courses are around ${fmtK(G.price)} each. I want to get to ${G.goal} a ${G.per}."</div><p class="small muted">Say the read-back out loud: what they make now, the goal in money, and the gap. Then type the gap in pounds per ${G.per}.</p>${G.shown?`<div class="whycard" style="margin:8px 0">${G.ok?"<b>Right.</b> ":"<b>Not quite.</b> "}${esc(line)}</div><div class="row"><button class="btn primary" id="rb-again">Another one</button></div>`:`<div class="row"><input id="rb-in" inputmode="numeric" placeholder="e.g. 900000" style="flex:1;min-width:140px"><button class="btn primary" id="rb-go">Check</button></div>`}</div>`;
-  const b=$("#rb-go");if(b)b.onclick=()=>{const v=+($("#rb-in").value||"").replace(/[^0-9.km]/gi,"").replace(/k$/i,"e3").replace(/m$/i,"e6");G.ok=Math.abs(v-gap)<=gap*0.02;G.shown=true;gameDone(G.ok?10:2,G.ok?"Numbers read back right. That's trust earned.":"Write the numbers down as they say them.");readbackDraw()};
+  const b=$("#rb-go");if(b)b.onclick=()=>{const v=+($("#rb-in").value||"").replace(/[^0-9.km]/gi,"").replace(/k$/i,"e3").replace(/m$/i,"e6");G.ok=Math.abs(v-gap)<=gap*0.02;if(G.ok){S.rb=(S.rb||0)+1;save()}G.shown=true;gameDone(G.ok?10:2,G.ok?"Numbers read back right. That's trust earned.":"Write the numbers down as they say them.");readbackDraw()};
   const a=$("#rb-again");if(a)a.onclick=startReadback}
 function startStress(){gState={qs:STRESS,i:0,k:0,shown:false};stressQ()}
 function stressQ(){const g=$("#game"),{qs,i,k}=gState;if(i>=qs.length){gameDone(6,"5 stresses done: same words, different meanings");return}const [line,opts]=qs[i],[w,mean]=opts[k];
