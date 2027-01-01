@@ -39,6 +39,12 @@ Overall out of 10 is a judgement, not an average.
 3. Repeat, acknowledge, reframe, then an open question
 4. Upstream: build trust early with proof and transparency
 
+## Rules for breakdowns
+
+- The date in a transcript file header is when it was downloaded, not when the meeting happened. Ask Julian for the real date.
+- Quote the exact lines from the transcript as evidence for every score.
+- Give a word-for-word better line for each mistake.
+
 ## Each breakdown ends with
 
 - Why it did or didn't close
