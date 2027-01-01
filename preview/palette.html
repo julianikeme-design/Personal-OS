@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Call Dojo colours</title>
+<meta name="claude:search" content="A colour palette sheet for the Call Dojo training app. Shows sumi ink, vermilion and indigo swatches with hex codes, warm paper and charcoal grounds, and how the colours look on a sample app screen in light and dark. Similar to a brand colour guide.">
+<style>
+body{margin:0;background:#f4f2ee;color:#1b1a19;font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Inter,system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+.w{max-width:1100px;margin:0 auto;padding:32px max(16px,4vw) 56px}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;letter-spacing:-.03em;margin:0 0 6px}
+h1 i{display:inline-block;width:.42em;height:.42em;border-radius:50%;background:#d9412a;margin-right:.3em;vertical-align:.08em}
+.lede{color:#4f4b47;max-width:60ch;margin:0 0 28px;font-size:17px}
+h2{font-size:22px;letter-spacing:-.02em;margin:36px 0 12px}
+.sw{display:grid;grid-template-columns:2fr 1.3fr 1fr;gap:12px}
+@media(max-width:700px){.sw{grid-template-columns:1fr}}
+.s{border-radius:20px;padding:20px;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end}
+.s b{font-size:24px;letter-spacing:-.02em}.s span{opacity:.8;font-size:14px}.s p{margin:6px 0 0;font-size:15px}
+.gr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.gr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.g{border-radius:16px;padding:14px;min-height:110px;display:flex;flex-direction:column;justify-content:flex-end;border:.5px solid rgba(0,0,0,.08)}
+.g b{font-size:15px}.g span{font-size:13px;opacity:.75}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.demo{grid-template-columns:1fr}}
+.ph{border-radius:28px;padding:18px;overflow:hidden}
+.ph .hd{display:flex;align-items:center;gap:8px;font-weight:700;font-size:20px;letter-spacing:-.02em}
+.ph .hd i{width:10px;height:10px;border-radius:50%}
+.ph .hd small{font-weight:500;font-size:13px;opacity:.6}
+.ph h3{font-size:32px;letter-spacing:-.03em;margin:18px 0 0;display:flex;align-items:center;gap:10px}
+.ph h3 u{display:inline-block;width:28px;height:3px;border-radius:2px;text-decoration:none}
+.ph .card{border-radius:18px;padding:16px;margin-top:14px}
+.ph .row{display:flex;justify-content:space-between;padding:10px 12px;border-radius:12px;margin-top:8px;font-weight:500}
+.ph .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.ph .b{border-radius:12px;padding:10px 16px;font-weight:600;font-size:15px}
+.ph .tabs{display:flex;justify-content:space-around;margin:18px -18px -18px;padding:10px 0 14px;font-size:11px;font-weight:600}
+.ph a{font-weight:600;text-decoration:none}
+.note{font-size:14px;color:#8a847d;margin-top:10px}
+</style></head><body><div class="w">
+<h1><i></i>Call Dojo colours</h1>
+<p class="lede">Sumi ink and vermilion lead, as in a traditional dojo, with a hint of indigo. These could become the basis of your logo.</p>
+
+<h2>The three colours</h2>
+<div class="sw">
+ <div class="s" style="background:#1b1a19;color:#f4f2ee"><b>Sumi ink</b><span>#1B1A19</span><p>Calligraphy ink. Main buttons, titles, numbers and the app icon.</p></div>
+ <div class="s" style="background:#d9412a;color:#fff"><b>Vermilion</b><span>#D9412A</span><p>Dojo gates and name seals. Brand dot, rank, selected tab, brush-line.</p></div>
+ <div class="s" style="background:#27457f;color:#fff"><b>Indigo</b><span>#27457F</span><p>The training gi. A hint only: links and soft buttons.</p></div>
+</div>
+
+<h2>Grounds and dark mode</h2>
+<div class="gr">
+ <div class="g" style="background:#f4f2ee"><b>Washi paper</b><span>#F4F2EE · background</span></div>
+ <div class="g" style="background:#ffffff"><b>White</b><span>#FFFFFF · cards</span></div>
+ <div class="g" style="background:#0e0d0c;color:#f3efe8"><b>Charcoal</b><span>#0E0D0C · dark background</span></div>
+ <div class="g" style="background:#1c1a18;color:#f3efe8"><b>Dark card</b><span>#1C1A18 · dark cards</span></div>
+ <div class="g" style="background:#f3efe8"><b>Off-white</b><span>#F3EFE8 · dark-mode buttons</span></div>
+ <div class="g" style="background:#ff6a4d;color:#1b1a19"><b>Vermilion, night</b><span>#FF6A4D</span></div>
+ <div class="g" style="background:#9db3e8;color:#1b1a19"><b>Indigo, night</b><span>#9DB3E8</span></div>
+ <div class="g" style="background:#ebe8e2"><b>Stone</b><span>#EBE8E2 · boxes and rows</span></div>
+</div>
+
+<h2>Together on a screen</h2>
+<div class="demo">
+ <div class="ph" style="background:#f4f2ee;border:.5px solid rgba(0,0,0,.08)">
+  <div class="hd"><i style="background:#d9412a"></i>Call Dojo <small>Princeps Digital</small></div>
+  <h3>Today <u style="background:#d9412a"></u></h3>
+  <div class="card" style="background:#fff"><b>Needs you today</b>
+   <div class="row" style="background:#ebe8e2">Follow-ups due<span style="color:#d9412a">2 ›</span></div>
+   <div class="row" style="background:#ebe8e2">Daily life rep<span style="color:#d9412a">Not done ›</span></div>
+   <div class="btns"><span class="b" style="background:#1b1a19;color:#fff">Start dialling</span><span class="b" style="background:rgba(39,69,127,.09);color:#27457f">Warm-up</span></div>
+   <p style="margin:12px 0 0;font-size:14px">Read the <a style="color:#27457f">guide</a> first.</p>
+  </div>
+  <div class="tabs" style="background:rgba(255,255,255,.75);color:#8a847d"><span style="color:#d9412a">Today</span><span>Warm-up</span><span>Drill</span><span>Live call</span><span>More</span></div>
+ </div>
+ <div class="ph" style="background:#0e0d0c;color:#f3efe8">
+  <div class="hd"><i style="background:#ff6a4d"></i>Call Dojo <small>Princeps Digital</small></div>
+  <h3>Today <u style="background:#ff6a4d"></u></h3>
+  <div class="card" style="background:#1c1a18"><b>Needs you today</b>
+   <div class="row" style="background:#2a2724">Follow-ups due<span style="color:#ff6a4d">2 ›</span></div>
+   <div class="row" style="background:#2a2724">Daily life rep<span style="color:#ff6a4d">Not done ›</span></div>
+   <div class="btns"><span class="b" style="background:#f3efe8;color:#1b1a19">Start dialling</span><span class="b" style="background:rgba(157,179,232,.14);color:#9db3e8">Warm-up</span></div>
+   <p style="margin:12px 0 0;font-size:14px">Read the <a style="color:#9db3e8">guide</a> first.</p>
+  </div>
+  <div class="tabs" style="background:rgba(28,26,24,.8);color:#8f8880"><span style="color:#ff6a4d">Today</span><span>Warm-up</span><span>Drill</span><span>Live call</span><span>More</span></div>
+ </div>
+</div>
+<p class="note">Sample screen with example content. Left is light mode, right is dark mode.</p>
+</div></body></html>
