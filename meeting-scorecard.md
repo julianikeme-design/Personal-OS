@@ -51,3 +51,20 @@ Overall out of 10 is a judgement, not an average.
 - What was good
 - Things that were missed, including out-of-the-box ideas
 - Cards and Drill items to build, lettered for Julian to mark up
+
+## The process for every transcript
+
+1. Score it with all three lenses, quoting the transcript.
+2. Julian annotates with questions; Claude answers each one with the exact quotes and a better line.
+3. Build everything agreed into the Dojo: cards, rules, Spar moods, Drill rounds, the Meeting game plan.
+4. Add readiness steps if the meeting shows a new gap.
+5. Update the artifact, the checklist, then commit and push.
+
+Private parts of a recording (other calls, other people's details) are skipped and never repeated.
+
+## Meeting log
+
+| # | Date | Prospect (no names) | Outcome | Mine | CPS | Objections |
+|---|---|---|---|---|---|---|
+| 1 | 29 May 2023 | Chef school owner, £15k courses | Verbal yes to a trial, contract sent, no reply, no follow-up | 4 | 3 | 3 |
+| 2 | 31 May 2023 | AAT and bookkeeping provider, £40–£800 courses | Soft yes, contract to be sent. Outcome to confirm | 5 | 3 | 4 |
