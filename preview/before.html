@@ -1,4 +1,4 @@
-<meta name="theme-color" content="#14171f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Call Dojo"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%2314171f'/%3E%3Ctext x='90' y='118' font-family='Arial,sans-serif' font-size='84' font-weight='800' fill='%23fff' text-anchor='middle'%3ECD%3C/text%3E%3C/svg%3E"><link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%2314171f'/%3E%3Ctext x='90' y='118' font-family='Arial,sans-serif' font-size='84' font-weight='800' fill='%23fff' text-anchor='middle'%3ECD%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#1b1a19"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Call Dojo"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%231b1a19'/%3E%3Ctext x='90' y='118' font-family='Arial,sans-serif' font-size='84' font-weight='800' fill='%23fff' text-anchor='middle'%3ECD%3C/text%3E%3C/svg%3E"><link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%231b1a19'/%3E%3Ctext x='90' y='118' font-family='Arial,sans-serif' font-size='84' font-weight='800' fill='%23fff' text-anchor='middle'%3ECD%3C/text%3E%3C/svg%3E">
 <title>Princeps Call Dojo</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -342,6 +342,85 @@ ol.callouts li{margin:6px 0}
 @keyframes fu{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .view:not([hidden]){animation:fu .2s ease-out}
 @media (prefers-reduced-motion:reduce){.view:not([hidden]){animation:none}}
+/* ===== Apple-style design layer ===== */
+:root,:root[data-theme="light"]{
+  --bg:#f2f2f7;--surface:#ffffff;--surface2:#ececf1;--line:rgba(60,60,67,.14);
+  --ink:#1d1d1f;--ink2:#515154;--ink3:#86868b;
+  --accent:#27457f;--accent-ink:#ffffff;--accent-soft:rgba(39,69,127,.1);--brand:#d9412a;--brand-soft:rgba(217,65,42,.1);--sumi:#1b1a19;--wood:#b98a4e;
+  --live:#e5352b;--live-soft:rgba(255,59,48,.1);--good:#248a3d;--good-soft:rgba(52,199,89,.14);--warn:#c25700;--warn-soft:rgba(255,149,0,.14);
+  --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue","Inter",system-ui,sans-serif;
+  --body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Inter",system-ui,sans-serif;
+  --r:18px;--mat:rgba(255,255,255,.72);--sh:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05);
+  --c-today:#1d1d1f;--c-warm:#34c759;--c-drill:#27457f;--c-spar:#af52de;--c-live:#ff3b30;--c-reps:#ff9500;--c-rank:#ffcc00;--c-lib:#30b0c7;--c-guide:#8e8e93;--c-know:#ff2d55;
+  color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#000000;--surface:#1c1c1e;--surface2:#2c2c2e;--line:rgba(84,84,88,.5);
+  --ink:#f5f5f7;--ink2:#aeaeb2;--ink3:#8e8e93;
+  --accent:#8fa9e6;--accent-ink:#0d1526;--accent-soft:rgba(143,169,230,.18);--brand:#ff6a4d;--brand-soft:rgba(255,106,77,.16);--sumi:#f5f5f7;--wood:#d7ab6f;
+  --live:#ff453a;--live-soft:rgba(255,69,58,.18);--good:#30d158;--good-soft:rgba(48,209,88,.16);--warn:#ff9f0a;--warn-soft:rgba(255,159,10,.16);
+  --mat:rgba(28,28,30,.72);--sh:none;--c-today:#f5f5f7;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#000000;--surface:#1c1c1e;--surface2:#2c2c2e;--line:rgba(84,84,88,.5);
+  --ink:#f5f5f7;--ink2:#aeaeb2;--ink3:#8e8e93;
+  --accent:#8fa9e6;--accent-ink:#0d1526;--accent-soft:rgba(143,169,230,.18);--brand:#ff6a4d;--brand-soft:rgba(255,106,77,.16);--sumi:#f5f5f7;--wood:#d7ab6f;
+  --live:#ff453a;--live-soft:rgba(255,69,58,.18);--good:#30d158;--good-soft:rgba(48,209,88,.16);--warn:#ff9f0a;--warn-soft:rgba(255,159,10,.16);
+  --mat:rgba(28,28,30,.72);--sh:none;--c-today:#f5f5f7;color-scheme:dark}
+body{font-size:16px;line-height:1.47;letter-spacing:-.011em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2,h3{letter-spacing:-.022em;font-weight:700}
+body::before{background:var(--mat);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+header.bar{background:var(--mat);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid var(--line)}
+.brand h1{font-size:21px;font-weight:700;letter-spacing:-.02em}
+.brand span{text-transform:none;letter-spacing:0;font-size:13px;font-weight:500}
+nav.tabs{background:var(--surface2);border-radius:10px;padding:2px;gap:0}
+nav.tabs a{border-radius:8px;padding:6px 12px;font-size:13px;font-weight:500;color:var(--ink)}
+nav.tabs a::before{display:none}
+nav.tabs a[aria-current="page"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04)}
+main{padding-block:28px 80px}
+.view>.h2row h2::before{display:none}
+.h2row h2,.view>.h2row h2{font-size:clamp(30px,5vw,40px);font-weight:700;letter-spacing:-.03em;line-height:1.08}
+.lede{font-size:17px;color:var(--ink2);margin:8px 0 24px}
+.eyebrow{text-transform:none;letter-spacing:-.01em;font-size:15px;font-weight:600;color:var(--ink)}
+.small{font-size:15px}.small.muted,.muted{color:var(--ink3)}
+.panel,.card,.gcard,.kpi,.step,.tile,.modecard,.rung,.badge,.stat,.fc-card,.entry,.prep,.newbie{border:0!important;border-radius:var(--r);box-shadow:var(--sh)}
+.panel{padding:20px}
+.btn{border:0;background:var(--accent-soft);color:var(--accent);border-radius:12px;padding:10px 18px;font-weight:600;font-size:15px;min-height:40px;transition:transform .15s cubic-bezier(.2,.8,.2,1),filter .15s}
+.btn:hover{border-color:transparent;filter:brightness(.97)}
+.btn:active{transform:scale(.97)}
+.btn.sm{padding:7px 14px;font-size:14px;border-radius:10px;min-height:34px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.live{background:var(--live);color:#fff}
+.chip{border:0;background:var(--surface2);border-radius:999px;font-weight:500}
+input[type=text],input[type=number],input[type=search],input[type=url],input[type=date],input[type=time],input:not([type]),select,textarea{border:0!important;background:var(--surface2);border-radius:12px;padding:11px 14px;font-size:16px}
+input:focus,select:focus,textarea:focus{outline:none;box-shadow:0 0 0 4px var(--accent-soft),0 0 0 1px var(--accent)}
+label.f{font-size:13px;color:var(--ink3);font-weight:500}
+.modes{border:0;background:var(--surface2);border-radius:10px;padding:2px}
+.modes button{background:transparent;border-radius:8px;color:var(--ink);font-weight:500}
+.modes button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.stage,.trigbtn,.opt,.alt,.outcomes button{border-radius:12px}
+.lvl{border:0;background:var(--surface2);border-radius:999px}
+.msg{border-radius:18px}
+.whycard{border-radius:14px}
+details summary{list-style-position:outside}
+.toast{border-radius:14px;background:var(--mat);color:var(--ink);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.kpi .l{font-size:13px;font-weight:500;color:var(--ink3)}
+.kpi .v{font-family:var(--display);font-size:34px;font-weight:700;letter-spacing:-.03em}
+.nyt a{border:0;background:var(--surface2);border-radius:12px;font-weight:500}
+.thsw{border:0;background:var(--surface2);border-radius:999px}
+table th{font-weight:600;color:var(--ink3)}
+.btab{background:var(--mat);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--line)}
+.btab svg{width:24px;height:24px;margin-bottom:2px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:700px){.btab a,.btab button{font-size:10px;font-weight:500;color:var(--ink3)}.btab a[aria-current="page"]{color:var(--accent)}.btab i{display:none}}
+.msheet{background:var(--mat);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border:0;border-radius:20px 20px 0 0}
+.msheet a{border-bottom:.5px solid var(--line);font-weight:500}
+@keyframes fu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.view:not([hidden]){animation:fu .35s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){.btn:active{transform:none}}
+
+.brand h1::before{content:"";display:inline-block;width:.5em;height:.5em;border-radius:50%;background:var(--brand);margin-right:.35em;vertical-align:.08em}
+.lvl b{background:var(--brand)!important;color:var(--accent-ink)!important;font-weight:700}
+.lvl .mini i{background:var(--brand)!important}
+.btab a[aria-current="page"]{color:var(--accent)}
 </style>
 
 <header class="bar"><div class="wrap">
@@ -352,7 +431,7 @@ ol.callouts li{margin:6px 0}
   </nav>
 </div></header>
 
-<nav class="btab" aria-label="Main sections"><a href="#today" style="--c:var(--c-today)"><i></i>Today</a><a href="#warmup" style="--c:var(--c-warm)"><i></i>Warm-up</a><a href="#drill" style="--c:var(--c-drill)"><i></i>Drill</a><a href="#live" style="--c:var(--c-live)"><i></i>Live call</a><button id="bt-more"><i></i>More</button></nav>
+<nav class="btab" aria-label="Main sections"><a href="#today" style="--c:var(--c-today)"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Today</a><a href="#warmup" style="--c:var(--c-warm)"><svg viewBox="0 0 24 24"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 1.6 1 2.5 2 3 0-3 .5-5.5.5-8z"/></svg>Warm-up</a><a href="#drill" style="--c:var(--c-drill)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></svg>Drill</a><a href="#live" style="--c:var(--c-live)"><svg viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4.5-2 1.5a11 11 0 0 0 5.5 5.5l1.5-2 4.5 1.5v3a2 2 0 0 1-2 2A15.5 15.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg>Live call</a><button id="bt-more"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/></svg>More</button></nav>
 <div class="msheet" id="msheet" hidden><a href="#drive">Drive</a><a href="#spar">Spar</a><a href="#reps">Reps</a><a href="#rank">Rank</a><a href="#library">Library</a><a href="#know">Knowledge</a><a href="#guide">Guide</a></div>
 <main class="wrap">
 
