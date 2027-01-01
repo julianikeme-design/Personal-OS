@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Call Dojo design preview</title>
+<title>Call Dojo Apple-style preview</title>
 <style>
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#eef0f4;color:#14171f}
 .top{padding:16px;max-width:1100px;margin:0 auto}
@@ -16,20 +16,20 @@ iframe{width:390px;height:780px;border:1px solid #c9ced9;border-radius:24px;back
 ol{margin:6px 0 0;padding-left:20px;font-size:14px;line-height:1.5}
 </style></head><body>
 <div class="top">
-<h1>Call Dojo design preview</h1>
-<p>Left is the Dojo now. Right is the new version. <span class="key"></span>Red outlines show what's new. Nothing here is live.</p>
-<p>Sample data is filled in so the numbers show. Tap through both phones like normal.</p>
+<h1>Call Dojo: Apple-style preview</h1>
+<p>Left is the Dojo now. Right is the new version. Nothing here is live.</p>
+<p>Sample data is filled in so the numbers show. Tap through both phones like normal. Try the Light and Dark switch on the right.</p>
 <div class="row" id="views"><button data-h="today" aria-pressed="true">Today</button><button data-h="drill">Drill</button><button data-h="live">Live call</button><button data-h="library">Library</button></div>
-<details><summary><b>What changed on the right</b></summary><ol>
-<li><b>Needs you today</b> at the top of Today: follow-ups due, dialling, life rep and warm-up. It says "All clear" when there's nothing to do.</li>
-<li><b>Four big numbers:</b> dials, conversations, meetings this week and streak, each with a comparison.</li>
-<li><b>Bottom tab bar on phones:</b> Today, Warm-up, Drill, Live call and More. The crowded top menu is hidden on phones.</li>
-<li><b>Light and Dark switch</b> in the header. Light by default and remembered.</li>
-<li><b>Card labels without brackets:</b> "(Meeting) Set a calm agenda" now shows as "Meeting · Set a calm agenda". Not outlined, because it's on every card. See it in Library.</li>
-<li><b>Phone basics:</b> buttons at least 44px tall, 16px text in boxes so the iPhone doesn't zoom, clear focus rings and a sticky header. Not outlined.</li>
-<li><b>Gentle fade-up</b> when you change screen. Off if your phone is set to reduce motion.</li>
-</ol>
-<p style="font-size:14px;margin-top:8px"><b>Not in the preview, would come with "ship it":</b> install as an app with a home-screen icon, confirm before deleting anything, and removing brackets from the rest of the app's wording. Dates are already UK style.</p></details>
+<details open><summary><b>What changed on the right</b></summary><ol>
+<li><b>Type:</b> Apple's own system font on iPhone and Mac, bigger bold page titles and 16px body text. Section labels in normal case, not small capitals.</li>
+<li><b>Colours:</b> Apple's light grey background, white cards, Apple blue for actions. Dark mode is true black like iOS.</li>
+<li><b>Cards:</b> no outlines, rounder corners and a very soft shadow, like iOS grouped lists.</li>
+<li><b>Frosted glass</b> header, bottom tab bar, More sheet and pop-up messages.</li>
+<li><b>Tab bar icons</b> instead of coloured dots: calendar, flame, target, phone and more.</li>
+<li><b>Buttons:</b> filled blue for the main action, soft blue tint for the rest, and a small press-down feel.</li>
+<li><b>Segmented controls</b> for the top menu on desktop and the mode switches, like iOS.</li>
+<li><b>Boxes</b> filled grey with no border, and a blue glow when you type.</li>
+</ol></details>
 </div>
 <div class="cols">
 <div class="col"><b>Now</b><iframe id="a" title="Call Dojo now"></iframe></div>
@@ -41,6 +41,6 @@ try{if(!localStorage.getItem(LS)){const d=n=>{const x=new Date();x.setDate(x.get
 const add=(day,o,c)=>{for(let i=0;i<c;i++)L.push({d:d(day),t:Date.now()-day*864e5-i*6e4,o,org:"Sample Training Ltd",who:[]})};
 add(1,"noanswer",14);add(1,"convo",4);add(1,"meeting",1);add(2,"noanswer",10);add(2,"convo",3);add(0,"noanswer",6);add(0,"convo",2);add(0,"meeting",1);add(8,"meeting",1);
 localStorage.setItem(LS,JSON.stringify({log:L,pipe:[{id:"fx1",who:"Sample Academy",why:"Call back about September intake",month:d(0).slice(0,7),at:d(0)+"T10:00",d:d(3),done:false}],seen:true,guideSeen:true}))}}catch(e){}
-const go=h=>{a.src="before.html#"+h;b.src="after.html#"+h;document.querySelectorAll("#views button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.h===h))};
+const go=h=>{a.src="before.html#"+h;b.src="apple.html#"+h;document.querySelectorAll("#views button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.h===h))};
 document.querySelectorAll("#views button").forEach(x=>x.onclick=()=>go(x.dataset.h));go("today");
 </script></body></html>
